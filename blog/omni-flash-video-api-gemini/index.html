@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Générer de la vidéo avec l'API Gemini : Omni Flash remplace Veo 3.1 — Kallistesoft</title>
+<meta name="description" content="Veo 3.1 en préversion est arrêté. Ce que fait Gemini Omni Flash, ce qu'il coûte, ses limites et une liste de migration.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" hreflang="fr-CA" href="https://kallistesoft.ca/blog/omni-flash-video-api-gemini/">
+<link rel="alternate" hreflang="en-CA" href="https://kallistesoft.ca/en/blog/gemini-omni-flash-video-api/">
+<link rel="canonical" href="https://kallistesoft.ca/blog/omni-flash-video-api-gemini/">
+<meta property="og:title" content="Générer de la vidéo avec l'API Gemini : Omni Flash remplace Veo 3.1">
+<meta property="og:description" content="Veo 3.1 en préversion est arrêté. Ce que fait Gemini Omni Flash, ce qu'il coûte, ses limites et une liste de migration.">
+<meta property="og:url" content="https://kallistesoft.ca/blog/omni-flash-video-api-gemini/">
+<meta name="theme-color" content="#060d24" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=20261128">
+<script src="/assets/site.js?v=20261113" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Générer de la vidéo avec l'API Gemini : Omni Flash remplace Veo 3.1","datePublished":"2026-12-02","author":{"@type":"Organization","name":"Kallistesoft","url":"https://kallistesoft.ca/"},"publisher":{"@type":"Organization","name":"Kallistesoft"},"inLanguage":"fr-CA","mainEntityOfPage":"https://kallistesoft.ca/blog/omni-flash-video-api-gemini/"}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Kallistesoft, accueil"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#2f6bff"/><path d="M11 14V34M23 14 11 25.5M15 21.5 24 34M37 16.5C35.6 14.7 34 14 32.2 14 29.7 14 28 15.6 28 17.7 28 22.6 37 20.8 37 27.6 37 31.6 34.8 34 31.8 34 29.8 34 28.2 33.1 27 31.4" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>kalliste<span>soft</span></span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="hide-sm" href="/#services">Services</a>
+      <a class="hide-sm" href="/#realisations">Réalisations</a>
+      <a class="hide-sm" href="/#jeux">Jeux</a>
+      <a class="hide-sm" href="/#approche">Approche</a>
+      <a class="hide-sm" href="/audit-equipe/">Équipes</a>
+      <a class="hide-sm" href="/blog/">Blog</a>
+      <a class="lang" href="/en/blog/gemini-omni-flash-video-api/" hreflang="en" lang="en">EN</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Changer de thème" data-to-light="Passer au thème clair" data-to-dark="Passer au thème sombre"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    <a class="btn btn-primary btn-sm" href="/#contact">Contact</a>
+  </div>
+</header>
+
+<main class="legal">
+<h1>Générer de la vidéo avec l'API Gemini : Omni Flash remplace Veo 3.1</h1>
+<p class="updated">Par <a href="/a-propos/">Kallistesoft</a> · <time datetime="2026-12-02">2 décembre 2026</time> · Lecture : 3 min</p>
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 400 220" style="width:100%;height:auto;max-height:240px" role="img" aria-label="Illustration : un écran de lecture vidéo et un format vertical 9:16"><title>Illustration : un écran de lecture vidéo et un format vertical 9:16</title><rect x="70" y="50" width="220" height="124" rx="14" fill="none" stroke="currentColor" stroke-width="4"/><path d="M160 80l56 32-56 32z" fill="#2f6bff"/><rect x="310" y="70" width="40" height="84" rx="8" fill="none" stroke="#2f6bff" stroke-width="4"/><path d="M90 196h200" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="150" cy="196" r="7" fill="#2f6bff"/></svg><figcaption>Illustration : un écran de lecture vidéo et un format vertical 9:16</figcaption></figure>
+<p>Information vérifiée le 2 décembre 2026 dans la documentation officielle de l'API Gemini. Si vous avez construit un outil de vidéo générée sur Veo 3.1, un changement vous concerne : selon la <a href="https://aistudio.google.com/docs/video" target="_blank" rel="noopener">page Vidéo</a>, les modèles Veo 3.1 en préversion ont été arrêtés dans l'API Gemini le 22 octobre 2026. La page recommande de passer à Gemini Omni Flash.</p>
+
+<h2>Ce que fait Omni Flash</h2>
+<p>Selon la <a href="https://aistudio.google.com/docs/omni" target="_blank" rel="noopener">documentation</a>, <code>gemini-omni-1.2-flash</code> produit de la vidéo avec audio synchronisé natif, de 3 à 15 secondes (10 par défaut), en 16:9 ou 9:16. Les résolutions vont de 360p à 4K; le 1080p et le 4K sont obtenus par mise à l'échelle. Toutes les vidéos portent un filigrane SynthID, invisible mais détectable par programme. La <a href="https://aistudio.google.com/docs/models/gemini-omni-flash" target="_blank" rel="noopener">fiche du modèle</a> le classe comme stable, et non en préversion.</p>
+<p>Entrées possibles : texte, jusqu'à 6 images de référence, de courtes vidéos de référence, et des images de début et de fin pour l'interpolation (3 à 10 s). L'audio en entrée n'est pas pris en charge.</p>
+
+<h2>Un premier appel</h2>
+<p>Le modèle passe par l'API Interactions. L'exemple de la documentation :</p>
+<pre><code>import base64
+from google import genai
+
+client = genai.Client()
+interaction = client.interactions.create(
+    model="gemini-omni-1.2-flash",
+    input="A marble rolling on a chain-reaction track, one smooth shot."
+)
+with open("marble.mp4", "wb") as f:
+    f.write(base64.b64decode(interaction.output_video.data))</code></pre>
+<p>Pour retoucher ou prolonger le résultat, vous repassez <code>previous_interaction_id</code> : chaque tour produit une nouvelle vidéo. Une prolongation ajoute 3 à 10 secondes, jusqu'à 30 secondes au total.</p>
+
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 480 140" style="width:100%;height:auto;" role="img" aria-label="Texte et images de référence, première version, retouches par tour, vidéo finale"><title>Texte et images de référence, première version, retouches par tour, vidéo finale</title><rect x="10" y="40" width="106" height="56" rx="8" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="63" y="65" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">Texte +</text><text x="63" y="80" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">références</text><path d="M117 68h10" stroke="currentColor" stroke-width="2"/><rect x="128" y="40" width="106" height="56" rx="8" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="181" y="65" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">1re</text><text x="181" y="80" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">version</text><path d="M235 68h10" stroke="currentColor" stroke-width="2"/><rect x="246" y="40" width="106" height="56" rx="8" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="299" y="65" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">Retouches</text><text x="299" y="80" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">par tour</text><path d="M353 68h10" stroke="currentColor" stroke-width="2"/><rect x="364" y="40" width="106" height="56" rx="8" fill="#2f6bff" stroke="#2f6bff" stroke-width="2.5"/><text x="417" y="65" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">Vidéo</text><text x="417" y="80" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">finale</text></svg><figcaption>Texte et images de référence, première version, retouches par tour, vidéo finale</figcaption></figure>
+
+<h2>Ce que ça coûte</h2>
+<p>Selon la fiche du modèle, il n'y a pas de palier gratuit. Les tarifs, en dollars américains, sont d'environ 0,023 $ la seconde en 360p, 0,07 $ en 720p, 0,104 $ en 1080p et 0,209 $ en 4K. Un clip de 10 secondes en 720p revient donc à environ 0,70 $. Le calcul se fait vite : dix essais de 10 secondes en 360p coûtent environ 2,30 $, contre 7 $ en 720p. Une bonne habitude consiste à valider le scénario en basse résolution, puis à produire la version finale. Attention : une nouvelle génération ne redonne pas la même vidéo, il faut revoir le résultat final.</p>
+
+<h2>Limites à connaître</h2>
+<ul>
+<li><strong>Langue</strong> : seul l'anglais est pleinement pris en charge. Testez vos consignes en français avant de promettre un résultat à un client.</li>
+<li><strong>Paramètres absents</strong> : pas d'instructions système, de température ni de prompt négatif.</li>
+<li><strong>Régions</strong> : l'édition de vidéos téléversées n'est pas offerte dans l'EEE, en Suisse et au Royaume-Uni. Éditer vos propres générations reste possible partout.</li>
+<li><strong>Personnes et mineurs</strong> : le téléversement d'images de certaines personnes reconnaissables n'est pas pris en charge.</li>
+<li><strong>Fichiers lourds</strong> : au-delà de 4 Mo, la livraison par URI exige <code>store=true</code>, puis il faut attendre que le fichier soit <code>ACTIVE</code> avant de le télécharger.</li>
+<li><strong>Migration</strong> : <code>gemini-omni-1.1-flash</code> est redirigé vers la version 1.2 à partir du 3 décembre 2026, aux tarifs 1.2.</li>
+</ul>
+
+<h2>Quoi en faire dans une petite entreprise</h2>
+<p>Le format 9:16 convient aux courtes vidéos verticales pour les réseaux sociaux : démonstration d'un produit, fond animé, ouverture d'un message. Gardez un humain dans la boucle : relisez chaque clip, vérifiez qu'il ne montre rien de faux sur votre produit, et indiquez que le contenu est généré lorsque c'est pertinent. Le filigrane SynthID aide à l'identifier, mais ne remplace pas votre propre transparence. Pour un tournage réel (équipe, produit, lieu), l'IA ne remplace pas la caméra, et une vidéo générée ne devrait jamais prétendre montrer un vrai client ou un vrai chantier.</p>
+
+<h2>Liste de contrôle avant de migrer</h2>
+<ul>
+<li>Chercher dans le code les identifiants <code>veo-3.1-*</code> et les remplacer.</li>
+<li>Adapter vos appels à l'API Interactions.</li>
+<li>Retirer les paramètres non pris en charge.</li>
+<li>Recalculer le budget à la seconde, par résolution.</li>
+<li>Journaliser les identifiants d'interaction pour les retouches.</li>
+</ul>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://aistudio.google.com/docs/omni" target="_blank" rel="noopener">Gemini API — Gemini Omni Flash (get started)</a></li>
+<li><a href="https://aistudio.google.com/docs/models/gemini-omni-flash" target="_blank" rel="noopener">Gemini API — Gemini Omni Flash model page</a></li>
+<li><a href="https://aistudio.google.com/docs/video" target="_blank" rel="noopener">Gemini API — Video overview</a></li>
+</ul>
+
+<h2>À lire aussi</h2>
+<ul>
+<li><a href="/blog/gemini-2-5-retrait-1er-decembre/">Gemini 2.5 Pro et Flash : ce qui change le 1er décembre</a></li>
+<li><a href="/blog/integrer-llm-application/">Ajouter une fonction LLM à votre application</a></li>
+<li><a href="/blog/">Tous les articles du blog</a></li>
+</ul>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 KallisteSoft inc. · <a href="tel:+14389239562">438-923-9562</a></span>
+    <nav>
+      <a href="/brick-shatter/">Brick Shatter</a>
+      <a href="/block-daily/">Block Daily</a>
+      <a href="/unarrow/">Unarrow</a>
+      <a href="/void-raid/">Void Raid</a>
+      <a href="/neon-pop/">Neon Pop</a>
+      <a href="/neon-snake/">Neon Snake</a>
+      <a href="/neon-stack/">Neon Stack</a>
+      <a href="/audit-equipe/">Audit d'équipe</a>
+      <a href="/confidentialite/">Confidentialité</a>
+      <a href="/a-propos/">À propos</a>
+      <a href="https://www.instagram.com/kallistesoft/" rel="noopener" target="_blank">Instagram</a>
+      <a href="https://www.tiktok.com/@kallistesoft" rel="noopener" target="_blank">TikTok</a>
+      <a href="mailto:contact@kallistesoft.ca">Contact</a>
+      <a href="/en/" hreflang="en">English</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
