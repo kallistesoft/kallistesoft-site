@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iOS 27: The SDK 27 Requirement Arrives in April 2027. Is Your App Ready? — Kallistesoft</title>
+<meta name="description" content="Apple will require the iOS 27 SDK from April 2027: scene life cycle, deprecated APIs and a five-step plan.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" hreflang="fr-CA" href="https://kallistesoft.ca/blog/ios-27-sdk-avril-2027/">
+<link rel="alternate" hreflang="en-CA" href="https://kallistesoft.ca/en/blog/ios-27-sdk-april-2027/">
+<link rel="canonical" href="https://kallistesoft.ca/en/blog/ios-27-sdk-april-2027/">
+<meta property="og:title" content="iOS 27: The SDK 27 Requirement Arrives in April 2027. Is Your App Ready?">
+<meta property="og:description" content="Apple will require the iOS 27 SDK from April 2027: scene life cycle, deprecated APIs and a five-step plan.">
+<meta property="og:url" content="https://kallistesoft.ca/en/blog/ios-27-sdk-april-2027/">
+<meta name="theme-color" content="#060d24" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=20261128">
+<script src="/assets/site.js?v=20261113" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"iOS 27: The SDK 27 Requirement Arrives in April 2027. Is Your App Ready?","datePublished":"2026-12-04","author":{"@type":"Organization","name":"Kallistesoft","url":"https://kallistesoft.ca/"},"publisher":{"@type":"Organization","name":"Kallistesoft"},"inLanguage":"en-CA","mainEntityOfPage":"https://kallistesoft.ca/en/blog/ios-27-sdk-april-2027/"}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/en/" aria-label="Kallistesoft, home"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#2f6bff"/><path d="M11 14V34M23 14 11 25.5M15 21.5 24 34M37 16.5C35.6 14.7 34 14 32.2 14 29.7 14 28 15.6 28 17.7 28 22.6 37 20.8 37 27.6 37 31.6 34.8 34 31.8 34 29.8 34 28.2 33.1 27 31.4" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>kalliste<span>soft</span></span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a class="hide-sm" href="/en/#services">Services</a>
+      <a class="hide-sm" href="/en/#work">Work</a>
+      <a class="hide-sm" href="/en/#games">Games</a>
+      <a class="hide-sm" href="/en/#approach">Approach</a>
+      <a class="hide-sm" href="/en/team-audit/">Teams</a>
+      <a class="hide-sm" href="/en/blog/">Blog</a>
+      <a class="lang" href="/blog/ios-27-sdk-avril-2027/" hreflang="fr" lang="fr">FR</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Change theme" data-to-light="Switch to light theme" data-to-dark="Switch to dark theme"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    <a class="btn btn-primary btn-sm" href="/en/#contact">Contact</a>
+  </div>
+</header>
+
+<main class="legal">
+<h1>iOS 27: The SDK 27 Requirement Arrives in April 2027. Is Your App Ready?</h1>
+<p class="updated">By <a href="/en/about/">Kallistesoft</a> · <time datetime="2026-12-04">December 4, 2026</time> · 3 min read</p>
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 400 220" style="width:100%;height:auto;max-height:240px" role="img" aria-label="Illustration: a phone with a list of screens and a compliance check mark"><title>Illustration: a phone with a list of screens and a compliance check mark</title><rect x="140" y="30" width="120" height="160" rx="18" fill="none" stroke="currentColor" stroke-width="4"/><path d="M175 48h50" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><rect x="160" y="70" width="80" height="26" rx="6" fill="none" stroke="#2f6bff" stroke-width="4"/><rect x="160" y="108" width="80" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><rect x="160" y="146" width="80" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="300" cy="62" r="14" fill="none" stroke="#2f6bff" stroke-width="4"/><path d="M293 62l5 5 9-10" fill="none" stroke="#2f6bff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>Illustration: a phone with a list of screens and a compliance check mark</figcaption></figure>
+<p>Information checked on December 4, 2026 on <a href="https://developer.apple.com/news?id=k1mtkt1k" target="_blank" rel="noopener">Apple Developer News</a> and in the <a href="https://developer.apple.com/documentation/ios-ipados-release-notes/ios-ipados-27-release-notes" target="_blank" rel="noopener">iOS 27 release notes</a>. Our previous article covered the 2026 deadlines (SDK 26, iOS 13 minimum). This is the sequel: what Apple has announced for 2027, and what can break as soon as you build with Xcode 27.</p>
+
+<h2>The deadline: April 2027</h2>
+<p>In its September 9, 2026 announcement, Apple says that starting April 2027, apps uploaded to App Store Connect must be built with the iOS 27 and iPadOS 27 SDK or later. The same minimum applies to tvOS, visionOS and watchOS; the announcement gives no exact day and no minimum for macOS. At the time of checking, the "Upcoming requirements" page does not list this deadline yet, so the announcement is the source.</p>
+<p>A few months is not always enough for a small team that depends on a contractor or on third-party libraries, especially over the holidays. Start now, while nothing is urgent: the work is mostly build fixes and testing, not new features, and it is easier to schedule in small pieces than in one rush in March.</p>
+
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 480 130" style="width:100%;height:auto;" role="img" aria-label="SDK milestones: SDK 27 becomes mandatory in April 2027"><title>SDK milestones: SDK 27 becomes mandatory in April 2027</title><path d="M30 70h420" stroke="currentColor" stroke-width="3"/><circle cx="60" cy="70" r="7" fill="currentColor"/><circle cx="190" cy="70" r="7" fill="currentColor"/><circle cx="330" cy="70" r="9" fill="#2f6bff"/><circle cx="440" cy="70" r="7" fill="currentColor"/><text x="60" y="48" text-anchor="middle" font-size="11" fill="currentColor">Apr 28, 2026</text><text x="60" y="98" text-anchor="middle" font-size="10" fill="currentColor">SDK 26</text><text x="190" y="48" text-anchor="middle" font-size="11" fill="currentColor">Sep 9, 2026</text><text x="190" y="98" text-anchor="middle" font-size="10" fill="currentColor">Xcode 27 RC</text><text x="330" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">April 2027</text><text x="330" y="98" text-anchor="middle" font-size="10" fill="currentColor">SDK 27 required</text><text x="440" y="48" text-anchor="middle" font-size="11" fill="currentColor">… 2027</text></svg><figcaption>SDK milestones: SDK 27 becomes mandatory in April 2027</figcaption></figure>
+
+<h2>What the release notes say</h2>
+<table>
+<thead><tr><th>Change (SDK 27)</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td>Apps built with the latest SDK must adopt the scene-based life cycle or they fail to launch</td><td>Migrate UIKit apps to <code>UIScene</code> before anything else</td></tr>
+<tr><td><code>canOpenURL:</code> is deprecated</td><td>Try to open the URL and handle the failure; prefer universal links over custom schemes</td></tr>
+<tr><td>On Demand Resources and <code>NSBundleResourceRequest</code> are deprecated</td><td>Move to Background Assets</td></tr>
+<tr><td>The SwiftUI <code>FileDocument</code> protocol is deprecated</td><td>Use <code>ReadableDocument</code> or <code>Document</code></td></tr>
+<tr><td>iPad apps with <code>UIRequiresFullScreen</code>: window resizing gets special handling</td><td>Test resizing on iPad and in iPhone Mirroring</td></tr>
+</tbody>
+</table>
+
+<h2>Scene life cycle first</h2>
+<p>This is the only item on the list that stops the app from launching. If your project still has an <code>AppDelegate</code> that creates the window, <a href="https://developer.apple.com/documentation/uikit/transitioning-to-the-uikit-scene-based-life-cycle" target="_blank" rel="noopener">Apple's transition guide</a> explains the steps. A SwiftUI app already built on <code>App</code> and <code>WindowGroup</code> is usually affected less: confirm it with an Xcode 27 build.</p>
+<p>A replacement for <code>canOpenURL:</code>:</p>
+<pre><code>if let url = URL(string: "https://example.ca/product/42") {
+    UIApplication.shared.open(url) { ok in
+        if !ok { showFallback() }
+    }
+}</code></pre>
+
+<h2>Other dates worth noting</h2>
+<ul>
+<li>macOS 26 is the last release that supports Intel Macs and Rosetta; macOS 27 is Apple silicon only. Apple suggests setting the build architecture to arm64 only, then rebuilding and resubmitting.</li>
+<li>If your app has social media features, you must say so in App Store Connect and answer the new age rating questions.</li>
+</ul>
+
+<h2>A five-step plan</h2>
+<ol>
+<li>Install Xcode 27 and build without changing anything: note the warnings and failures.</li>
+<li>Migrate to scenes, then rerun your tests.</li>
+<li>Replace the deprecated APIs listed above.</li>
+<li>Update third-party libraries (ads, analytics, payments) and confirm they build with SDK 27.</li>
+<li>Ship a TestFlight build well before April.</li>
+</ol>
+
+<h2>Common pitfalls</h2>
+<ul>
+<li>Waiting for the last month: one rejected review costs a week.</li>
+<li>Testing only in the simulator: iPads and multitasking behave differently on real hardware.</li>
+<li>Forgetting CI: the build image needs Xcode 27.</li>
+</ul>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://developer.apple.com/news?id=k1mtkt1k" target="_blank" rel="noopener">Apple Developer News — App Store submissions now open for the latest OS releases</a></li>
+<li><a href="https://developer.apple.com/documentation/ios-ipados-release-notes/ios-ipados-27-release-notes" target="_blank" rel="noopener">Apple Developer — iOS &amp; iPadOS 27 Release Notes</a></li>
+<li><a href="https://developer.apple.com/news/upcoming-requirements/" target="_blank" rel="noopener">Apple Developer — Upcoming requirements</a></li>
+<li><a href="https://developer.apple.com/app-store/submitting/" target="_blank" rel="noopener">Apple Developer — Submitting apps to the App Store</a></li>
+</ul>
+
+<h2>Related reading</h2>
+<ul>
+<li><a href="/en/blog/android-16-ios-26-store-requirements/">Android 16 and iOS 26: what the stores now require</a></li>
+<li><a href="/en/blog/publish-first-mobile-app/">Publishing your first mobile app on Google Play and the App Store</a></li>
+<li><a href="/en/blog/">All blog articles</a></li>
+</ul>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 KallisteSoft inc. · <a href="tel:+14389239562">438-923-9562</a></span>
+    <nav>
+      <a href="/en/brick-shatter/">Brick Shatter</a>
+      <a href="/en/block-daily/">Block Daily</a>
+      <a href="/en/unarrow/">Unarrow</a>
+      <a href="/en/void-raid/">Void Raid</a>
+      <a href="/en/neon-pop/">Neon Pop</a>
+      <a href="/en/neon-snake/">Neon Snake</a>
+      <a href="/en/neon-stack/">Neon Stack</a>
+      <a href="/en/team-audit/">Team audit</a>
+      <a href="/en/privacy/">Privacy</a>
+      <a href="/en/about/">About</a>
+      <a href="https://www.instagram.com/kallistesoft/" rel="noopener" target="_blank">Instagram</a>
+      <a href="https://www.tiktok.com/@kallistesoft" rel="noopener" target="_blank">TikTok</a>
+      <a href="mailto:contact@kallistesoft.ca">Contact</a>
+      <a href="/" hreflang="fr">Français</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
