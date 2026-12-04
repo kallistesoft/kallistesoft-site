@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code en équipe : permissions, hooks et ce qui a changé cette semaine — Kallistesoft</title>
+<meta name="description" content="Règles de permission versionnées, hooks PreToolUse et les changements des versions 2.1.333 à 2.1.336.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" hreflang="fr-CA" href="https://kallistesoft.ca/blog/claude-code-permissions-hooks-equipe/">
+<link rel="alternate" hreflang="en-CA" href="https://kallistesoft.ca/en/blog/claude-code-permissions-hooks-team/">
+<link rel="canonical" href="https://kallistesoft.ca/blog/claude-code-permissions-hooks-equipe/">
+<meta property="og:title" content="Claude Code en équipe : permissions, hooks et ce qui a changé cette semaine">
+<meta property="og:description" content="Règles de permission versionnées, hooks PreToolUse et les changements des versions 2.1.333 à 2.1.336.">
+<meta property="og:url" content="https://kallistesoft.ca/blog/claude-code-permissions-hooks-equipe/">
+<meta name="theme-color" content="#060d24" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=20261128">
+<script src="/assets/site.js?v=20261113" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Claude Code en équipe : permissions, hooks et ce qui a changé cette semaine","datePublished":"2026-12-04","author":{"@type":"Organization","name":"Kallistesoft","url":"https://kallistesoft.ca/"},"publisher":{"@type":"Organization","name":"Kallistesoft"},"inLanguage":"fr-CA","mainEntityOfPage":"https://kallistesoft.ca/blog/claude-code-permissions-hooks-equipe/"}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Kallistesoft, accueil"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#2f6bff"/><path d="M11 14V34M23 14 11 25.5M15 21.5 24 34M37 16.5C35.6 14.7 34 14 32.2 14 29.7 14 28 15.6 28 17.7 28 22.6 37 20.8 37 27.6 37 31.6 34.8 34 31.8 34 29.8 34 28.2 33.1 27 31.4" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>kalliste<span>soft</span></span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="hide-sm" href="/#services">Services</a>
+      <a class="hide-sm" href="/#realisations">Réalisations</a>
+      <a class="hide-sm" href="/#jeux">Jeux</a>
+      <a class="hide-sm" href="/#approche">Approche</a>
+      <a class="hide-sm" href="/audit-equipe/">Équipes</a>
+      <a class="hide-sm" href="/blog/">Blog</a>
+      <a class="lang" href="/en/blog/claude-code-permissions-hooks-team/" hreflang="en" lang="en">EN</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Changer de thème" data-to-light="Passer au thème clair" data-to-dark="Passer au thème sombre"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    <a class="btn btn-primary btn-sm" href="/#contact">Contact</a>
+  </div>
+</header>
+
+<main class="legal">
+<h1>Claude Code en équipe : permissions, hooks et ce qui a changé cette semaine</h1>
+<p class="updated">Par <a href="/a-propos/">Kallistesoft</a> · <time datetime="2026-12-04">4 décembre 2026</time> · Lecture : 3 min</p>
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 400 220" style="width:100%;height:auto;max-height:240px" role="img" aria-label="Illustration : une fenêtre de terminal et un bouclier"><title>Illustration : une fenêtre de terminal et un bouclier</title><rect x="60" y="50" width="280" height="120" rx="12" fill="none" stroke="currentColor" stroke-width="4"/><path d="M60 82h280" stroke="currentColor" stroke-width="3"/><circle cx="80" cy="66" r="4" fill="currentColor"/><circle cx="96" cy="66" r="4" fill="currentColor"/><path d="M88 108l22 16-22 16" fill="none" stroke="#2f6bff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M126 142h54" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M290 100v34M274 112l16-12 16 12" fill="none" stroke="#2f6bff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0"/><path d="M280 98l30 12v16c0 14-12 22-30 28-18-6-30-14-30-28v-16z" fill="none" stroke="#2f6bff" stroke-width="4" stroke-linejoin="round"/></svg><figcaption>Illustration : une fenêtre de terminal et un bouclier</figcaption></figure>
+<p>Information vérifiée le 4 décembre 2026 dans le <a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">journal des modifications</a> et la documentation de Claude Code. Un agent de programmation qui lit votre code et exécute des commandes est utile, à condition de savoir ce qu'il a le droit de faire. Quatre versions publiées entre le 30 novembre et le 3 décembre touchent justement ce sujet.</p>
+
+<h2>Ce qui a changé (versions 2.1.333 à 2.1.336)</h2>
+<ul>
+<li><strong>2.1.336 (3 décembre)</strong> : le mode auto examine davantage de commandes Bash et PowerShell. Des hooks et une barre d'état peuvent venir des paramètres d'une organisation dans la console d'administration Enterprise. Un nouveau paramètre, <code>allowedAdminConsoleOrgUUIDs</code>, encadre l'application de ces paramètres.</li>
+<li><strong>2.1.335 (3 décembre)</strong> : les approbations de l'utilisation de l'ordinateur prennent fin après 2 heures sans usage (30 minutes pour le presse-papiers et les raccourcis système), et toujours après 24 heures. Quand une organisation désactive les serveurs MCP locaux, ils sont arrêtés sauf s'ils figurent sur la liste autorisée de l'administrateur. Un événement de hook <code>Interrupt</code> est ajouté.</li>
+<li><strong>2.1.334 (1<sup>er</sup> décembre)</strong> : correctifs du bac à sable (par exemple, des demandes d'approbation inutiles pour <code>npm install</code> quand les paramètres gérés interdisent le réseau).</li>
+<li><strong>2.1.333 (30 novembre)</strong> : <code>--allowedTools</code> et <code>--tools</code> arrêtent le lancement sur certaines listes à valeurs multiples; mettez la liste dans une seule valeur, comme <code>--allowedTools "Read,Edit,Write"</code>.</li>
+</ul>
+<p>Plusieurs de ces changements visent les organisations qui utilisent la console Enterprise. Pour une petite équipe, l'essentiel se règle dans un fichier versionné.</p>
+
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 480 150" style="width:100%;height:auto;" role="img" aria-label="Les règles de permission et les hooks s'appliquent avant l'exécution d'une commande"><title>Les règles de permission et les hooks s'appliquent avant l'exécution d'une commande</title><rect x="10" y="40" width="130" height="60" rx="8" fill="none" stroke="currentColor" stroke-width="2.5"/><text x="75" y="66" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">Règles</text><text x="75" y="84" text-anchor="middle" font-size="10" fill="currentColor">deny, ask, allow</text><path d="M140 70h40" stroke="currentColor" stroke-width="2.5"/><path d="M174 64l8 6-8 6" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="185" y="40" width="130" height="60" rx="8" fill="none" stroke="#2f6bff" stroke-width="3"/><text x="250" y="66" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">Hook PreToolUse</text><text x="250" y="84" text-anchor="middle" font-size="10" fill="currentColor">script : exit 2 = blocage</text><path d="M315 70h40" stroke="currentColor" stroke-width="2.5"/><path d="M349 64l8 6-8 6" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="360" y="40" width="110" height="60" rx="8" fill="none" stroke="currentColor" stroke-width="2.5"/><text x="415" y="66" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">Exécution</text><text x="415" y="84" text-anchor="middle" font-size="10" fill="currentColor">ou refus</text><text x="240" y="132" text-anchor="middle" font-size="11" fill="currentColor">Le plus restrictif l'emporte : deny, defer, ask, allow</text></svg><figcaption>Les règles de permission et les hooks s'appliquent avant l'exécution d'une commande</figcaption></figure>
+
+<h2>Des règles partagées dans le dépôt</h2>
+<p>La <a href="https://code.claude.com/docs/en/permissions" target="_blank" rel="noopener">documentation des permissions</a> précise qu'on peut versionner les paramètres pour toute l'équipe. Exemple tiré de la documentation :</p>
+<pre><code>{
+  "permissions": {
+    "allow": ["Bash(npm run *)", "Bash(git commit *)"],
+    "deny": ["Bash(git push *)"]
+  }
+}</code></pre>
+<p>Trois règles à retenir : un refus l'emporte toujours sur une autorisation plus précise; une règle <code>ask</code> aussi; et un nom d'outil seul, comme <code>Bash</code>, dans <code>deny</code> retire l'outil complètement.</p>
+
+<h2>Les hooks pour ce que les règles ne couvrent pas</h2>
+<p>Selon le <a href="https://code.claude.com/docs/en/hooks-guide" target="_blank" rel="noopener">guide des hooks</a>, un hook <code>PreToolUse</code> s'exécute avant l'appel d'un outil et peut le bloquer : un script qui se termine avec le code 2 refuse l'action et renvoie son message d'erreur à Claude. Le guide donne l'exemple d'un script qui refuse les commandes contenant <code>rm -rf</code>. Quand plusieurs hooks répondent, la réponse la plus restrictive s'applique.</p>
+
+<h2>Liste de contrôle pour une équipe</h2>
+<ol>
+<li>Versionner <code>.claude/settings.json</code> avec des règles <code>allow</code> étroites (<code>Bash(git log *)</code>, pas <code>Bash(git *)</code>).</li>
+<li>Refuser <code>git push</code> et toute commande qui touche la production.</li>
+<li>Ne jamais mettre de secrets dans le dépôt; les refuser en lecture avec une règle <code>Read</code>.</li>
+<li>Relire les approbations « Oui, et ne plus demander » : elles s'enregistrent dans <code>.claude/settings.local.json</code>.</li>
+<li>Lire le journal des modifications à chaque mise à jour : les valeurs par défaut évoluent vite.</li>
+</ol>
+
+<h2>Pièges</h2>
+<ul>
+<li>Une règle trop large : <code>Bash(git * main)</code> correspond aussi à <code>git -c</code>, qui peut exécuter un programme. Claude Code avertit au démarrage d'un <code>*</code> avant la sous-commande.</li>
+<li>Croire qu'un exécuteur d'environnement est transparent : <code>npx</code> ou <code>docker exec</code> ne sont pas retirés avant la correspondance; écrivez une règle complète.</li>
+<li>Compter sur le mode auto comme seule protection : il réduit les demandes, il ne remplace pas la relecture du code.</li>
+</ul>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code — Changelog</a></li>
+<li><a href="https://code.claude.com/docs/en/permissions" target="_blank" rel="noopener">Claude Code — Configure permissions</a></li>
+<li><a href="https://code.claude.com/docs/en/hooks-guide" target="_blank" rel="noopener">Claude Code — Automate actions with hooks</a></li>
+</ul>
+
+<h2>À lire aussi</h2>
+<ul>
+<li><a href="/blog/ia-assistant-programmation/">Programmer avec une IA sans perdre le contrôle</a></li>
+<li><a href="/blog/ci-cd-petite-equipe/">CI/CD pour une petite équipe</a></li>
+<li><a href="/blog/">Tous les articles du blogue</a></li>
+</ul>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 KallisteSoft inc. · <a href="tel:+14389239562">438-923-9562</a></span>
+    <nav>
+      <a href="/brick-shatter/">Brick Shatter</a>
+      <a href="/block-daily/">Block Daily</a>
+      <a href="/unarrow/">Unarrow</a>
+      <a href="/void-raid/">Void Raid</a>
+      <a href="/neon-pop/">Neon Pop</a>
+      <a href="/neon-snake/">Neon Snake</a>
+      <a href="/neon-stack/">Neon Stack</a>
+      <a href="/audit-equipe/">Audit d'équipe</a>
+      <a href="/confidentialite/">Confidentialité</a>
+      <a href="/a-propos/">À propos</a>
+      <a href="https://www.instagram.com/kallistesoft/" rel="noopener" target="_blank">Instagram</a>
+      <a href="https://www.tiktok.com/@kallistesoft" rel="noopener" target="_blank">TikTok</a>
+      <a href="mailto:contact@kallistesoft.ca">Contact</a>
+      <a href="/en/" hreflang="en">English</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
