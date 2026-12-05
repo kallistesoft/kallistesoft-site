@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Android 18 bêta 1 : ce qu'il faut tester dès maintenant — Kallistesoft</title>
+<meta name="description" content="Première bêta d'Android 18 (API 38) : mémoire des services, MessageQueue sans verrou, classes scellées, URI implicites. Une liste de tests pour votre application.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" hreflang="fr-CA" href="https://kallistesoft.ca/blog/android-18-beta-1-a-tester/">
+<link rel="alternate" hreflang="en-CA" href="https://kallistesoft.ca/en/blog/android-18-beta-1-what-to-test/">
+<link rel="canonical" href="https://kallistesoft.ca/blog/android-18-beta-1-a-tester/">
+<meta property="og:title" content="Android 18 bêta 1 : ce qu'il faut tester dès maintenant">
+<meta property="og:description" content="Première bêta d'Android 18 (API 38) : mémoire des services, MessageQueue sans verrou, classes scellées, URI implicites. Une liste de tests pour votre application.">
+<meta property="og:url" content="https://kallistesoft.ca/blog/android-18-beta-1-a-tester/">
+<meta name="theme-color" content="#060d24" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=20261128">
+<script src="/assets/site.js?v=20261113" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Android 18 bêta 1 : ce qu'il faut tester dès maintenant","datePublished":"2026-12-05","author":{"@type":"Organization","name":"Kallistesoft","url":"https://kallistesoft.ca/"},"publisher":{"@type":"Organization","name":"Kallistesoft"},"inLanguage":"fr-CA","mainEntityOfPage":"https://kallistesoft.ca/blog/android-18-beta-1-a-tester/"}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Kallistesoft, accueil"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#2f6bff"/><path d="M11 14V34M23 14 11 25.5M15 21.5 24 34M37 16.5C35.6 14.7 34 14 32.2 14 29.7 14 28 15.6 28 17.7 28 22.6 37 20.8 37 27.6 37 31.6 34.8 34 31.8 34 29.8 34 28.2 33.1 27 31.4" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>kalliste<span>soft</span></span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="hide-sm" href="/#services">Services</a>
+      <a class="hide-sm" href="/#realisations">Réalisations</a>
+      <a class="hide-sm" href="/#jeux">Jeux</a>
+      <a class="hide-sm" href="/#approche">Approche</a>
+      <a class="hide-sm" href="/audit-equipe/">Équipes</a>
+      <a class="hide-sm" href="/blog/">Blog</a>
+      <a class="lang" href="/en/blog/android-18-beta-1-what-to-test/" hreflang="en" lang="en">EN</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Changer de thème" data-to-light="Passer au thème clair" data-to-dark="Passer au thème sombre"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    <a class="btn btn-primary btn-sm" href="/#contact">Contact</a>
+  </div>
+</header>
+
+<main class="legal">
+<h1>Android 18 bêta 1 : ce qu'il faut tester dès maintenant</h1>
+<p class="updated">Par <a href="/a-propos/">Kallistesoft</a> · <time datetime="2026-12-05">5 décembre 2026</time> · Lecture : 3 min</p>
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 400 220" style="width:100%;height:auto;max-height:240px" role="img" aria-label="Illustration : un téléphone avec un écran bleu, en cours de test"><title>Illustration : un téléphone avec un écran bleu, en cours de test</title><rect x="120" y="30" width="160" height="160" rx="22" fill="none" stroke="currentColor" stroke-width="4"/><rect x="140" y="60" width="120" height="80" rx="8" fill="#2f6bff"/><circle cx="200" cy="165" r="9" fill="none" stroke="currentColor" stroke-width="4"/><path d="M60 110h40M300 110h40M60 80h30M310 140h30" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg><figcaption>Illustration : un téléphone avec un écran bleu, en cours de test</figcaption></figure>
+<p>Information vérifiée le 5 décembre 2026 sur le blogue officiel des développeurs Android. Google a publié le 4 décembre la <a href="https://developer.android.com/blog/posts/the-first-beta-of-android-18" target="_blank" rel="noopener">première bêta d'Android 18</a> (API 38). C'est la version majeure annuelle, celle qui contient les changements de comportement susceptibles de casser des applications. Voici ce qui mérite un test cette semaine, sans attendre février.</p>
+
+<h2>Le calendrier</h2>
+<p>Les bêtas seront publiées environ aux deux semaines, en parallèle de la fin de la bêta d'Android 17 QPR3. Google vise la « stabilité de la plateforme » en février : API finales et comportements pour l'essentiel arrêtés. Il restera ensuite plusieurs mois avant la version finale. Selon l'annonce, la version trimestrielle du deuxième trimestre est la seule de la série à introduire des changements incompatibles prévus.</p>
+
+<h2>Ce qui touche toutes les applications</h2>
+<ul>
+<li><strong>MessageQueue sans verrou</strong> : l'ancienne implémentation est retirée, quel que soit le <code>targetSdkVersion</code>. Si votre code (ou un SDK) lit par réflexion des champs privés comme <code>mMessages</code>, ils retournent <code>null</code>. Les moniteurs du fil principal doivent passer par la journalisation du <code>Looper</code> ou <code>ProfilingManager</code>.</li>
+<li><strong>Classes scellées vérifiées par ART</strong> : une classe <code>sealed</code> dont les sous-classes ne respectent pas les règles est rejetée avec une <code>VerifyError</code>. Surveillez le chargement dynamique de DEX, les <code>ClassLoader</code> personnalisés et les simulacres (mocks) de types scellés dans les tests instrumentés.</li>
+<li><strong>Limites souples de mémoire</strong> pour les processus qui exécutent un service sans interface : dépasser la limite ne tue pas l'application, mais le noyau évince des pages inactives, ce qui peut ralentir une tâche dont l'ensemble de travail est trop gros. Le déploiement est graduel pendant la bêta.</li>
+<li><strong>Ramasse-miettes basé sur le temps</strong>, activé par défaut : évitez les appels manuels à <code>System.gc()</code> et n'utilisez pas <code>Runtime.totalMemory()</code> pour deviner le moment d'une collecte.</li>
+</ul>
+
+<h2>Ce qui touche les applications qui ciblent l'API 38</h2>
+<ul>
+<li><strong>Octrois d'URI implicites supprimés</strong> : avec <code>ACTION_SEND</code> ou <code>ACTION_IMAGE_CAPTURE</code>, le système n'ajoute plus automatiquement l'accès en lecture (ou en écriture) à l'URI. Ajoutez vous-même <code>FLAG_GRANT_READ_URI_PERMISSION</code> (et <code>FLAG_GRANT_WRITE_URI_PERMISSION</code> pour la capture). La bêta 1 n'applique pas encore la règle; <code>StrictMode.detectImplicitUriPermissionGrant()</code> repère les cas.</li>
+<li><strong>Synchronisation sur des classes « valeur »</strong> : un <code>synchronized</code> sur un <code>Integer</code> ou un <code>Boolean</code> lève une exception. Utilisez un <code>private final Object lock = new Object()</code>.</li>
+</ul>
+
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 480 140" style="width:100%;height:auto;" role="img" aria-label="Calendrier d'Android 18 : bêta 1, bêtas aux deux semaines, stabilité de la plateforme en février, version finale"><title>Calendrier d'Android 18 : bêta 1, bêtas aux deux semaines, stabilité de la plateforme en février, version finale</title><rect x="13" y="40" width="100" height="56" rx="8" fill="#2f6bff" stroke="#2f6bff" stroke-width="2.5"/><text x="63" y="65" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">Bêta 1</text><text x="63" y="80" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">4 décembre</text><path d="M114 68h10" stroke="currentColor" stroke-width="2"/><rect x="125" y="40" width="100" height="56" rx="8" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="175" y="65" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">Bêtas aux</text><text x="175" y="80" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">deux semaines</text><path d="M226 68h10" stroke="currentColor" stroke-width="2"/><rect x="237" y="40" width="100" height="56" rx="8" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="287" y="65" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">Stabilité</text><text x="287" y="80" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">février</text><path d="M338 68h10" stroke="currentColor" stroke-width="2"/><rect x="349" y="40" width="100" height="56" rx="8" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="399" y="65" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">Version</text><text x="399" y="80" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">finale 2027</text></svg><figcaption>Calendrier d'Android 18 d'après l'annonce du 4 décembre 2026 : les API finales arrivent en février.</figcaption></figure>
+
+<h2>Liste de tests pour cette semaine</h2>
+<ol>
+<li>Installer la bêta sur un Pixel admissible ou une image d'émulateur 64 bits.</li>
+<li>Lancer l'application et ses SDK tiers; chercher les <code>VerifyError</code> et les <code>null</code> inattendus.</li>
+<li>Pour les services de synchronisation ou de téléchargement, inspecter l'état :</li>
+</ol>
+<pre><code>adb shell am memory-limiter status
+adb shell dumpsys meminfo &lt;paquet&gt;</code></pre>
+<ol start="4">
+<li>Activer <code>StrictMode</code> en débogage pour repérer les octrois d'URI implicites.</li>
+<li>Signaler les anomalies par la page de rétroaction officielle : plus tôt, plus de chances d'être entendu.</li>
+</ol>
+<p>Prudence : une limite de mémoire imposée à la main avec <code>am memory-limiter manual</code> fixe aussi la limite stricte, et un seuil sous votre ensemble de travail peut terminer le processus. Ne l'utilisez que sur un appareil de test.</p>
+
+<h2>Notre avis</h2>
+<p>Pour la plupart des applications, les changements sont discrets. Les risques réels se concentrent dans les SDK qui font de la réflexion, le code chargé dynamiquement et les services d'arrière-plan gourmands. Ne basculez pas votre <code>targetSdk</code> à 38 pour l'instant : testez d'abord, puis planifiez la mise à jour après la stabilité de février. La date d'exigence de Google Play pour cette version n'est pas annoncée; consultez notre article sur l'<a href="/blog/android-api-36-google-play/">API 36</a> pour le processus.</p>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://developer.android.com/blog/posts/the-first-beta-of-android-18" target="_blank" rel="noopener">Android Developers Blog — The first beta of Android 18</a></li>
+<li><a href="https://developer.android.com/about/versions/18" target="_blank" rel="noopener">Android 18 — page des développeurs</a></li>
+<li><a href="https://developer.android.com/about/versions/18/features-and-changes" target="_blank" rel="noopener">Android 18 — fonctions et changements</a></li>
+<li><a href="https://developer.android.com/topic/performance/memory/app-memory-budgets" target="_blank" rel="noopener">Android — budgets de mémoire des applications</a></li>
+</ul>
+
+<h2>À lire aussi</h2>
+<ul>
+<li><a href="/blog/android-api-36-google-play/">Android : ce que l'obligation de cibler l'API 36 change pour votre app</a></li>
+<li><a href="/blog/android-16-ios-26-exigences-stores/">Android 16 et iOS 26 : ce que les stores exigent maintenant de vos applications</a></li>
+<li><a href="/blog/">Tous les articles du blogue</a></li>
+</ul>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 KallisteSoft inc. · <a href="tel:+14389239562">438-923-9562</a></span>
+    <nav>
+      <a href="/brick-shatter/">Brick Shatter</a>
+      <a href="/block-daily/">Block Daily</a>
+      <a href="/unarrow/">Unarrow</a>
+      <a href="/void-raid/">Void Raid</a>
+      <a href="/neon-pop/">Neon Pop</a>
+      <a href="/neon-snake/">Neon Snake</a>
+      <a href="/neon-stack/">Neon Stack</a>
+      <a href="/audit-equipe/">Audit d'équipe</a>
+      <a href="/confidentialite/">Confidentialité</a>
+      <a href="/a-propos/">À propos</a>
+      <a href="https://www.instagram.com/kallistesoft/" rel="noopener" target="_blank">Instagram</a>
+      <a href="https://www.tiktok.com/@kallistesoft" rel="noopener" target="_blank">TikTok</a>
+      <a href="mailto:contact@kallistesoft.ca">Contact</a>
+      <a href="/en/" hreflang="en">English</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
