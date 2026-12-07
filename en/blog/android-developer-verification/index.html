@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Android developer verification: what your studio should do before 2027 — Kallistesoft</title>
+<meta name="description" content="Accounts, package names, signing keys and deadlines: how to get your studio ready for Android developer verification.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" hreflang="fr-CA" href="https://kallistesoft.ca/blog/verification-developpeurs-android/">
+<link rel="alternate" hreflang="en-CA" href="https://kallistesoft.ca/en/blog/android-developer-verification/">
+<link rel="canonical" href="https://kallistesoft.ca/en/blog/android-developer-verification/">
+<meta property="og:title" content="Android developer verification: what your studio should do before 2027">
+<meta property="og:description" content="Accounts, package names, signing keys and deadlines: how to get your studio ready for Android developer verification.">
+<meta property="og:url" content="https://kallistesoft.ca/en/blog/android-developer-verification/">
+<meta name="theme-color" content="#060d24" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=20261128">
+<script src="/assets/site.js?v=20261113" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Android developer verification: what your studio should do before 2027","datePublished":"2026-12-07","author":{"@type":"Organization","name":"Kallistesoft","url":"https://kallistesoft.ca/"},"publisher":{"@type":"Organization","name":"Kallistesoft"},"inLanguage":"en-CA","mainEntityOfPage":"https://kallistesoft.ca/en/blog/android-developer-verification/"}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/en/" aria-label="Kallistesoft, home"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#2f6bff"/><path d="M11 14V34M23 14 11 25.5M15 21.5 24 34M37 16.5C35.6 14.7 34 14 32.2 14 29.7 14 28 15.6 28 17.7 28 22.6 37 20.8 37 27.6 37 31.6 34.8 34 31.8 34 29.8 34 28.2 33.1 27 31.4" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>kalliste<span>soft</span></span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a class="hide-sm" href="/en/#services">Services</a>
+      <a class="hide-sm" href="/en/#work">Work</a>
+      <a class="hide-sm" href="/en/#games">Games</a>
+      <a class="hide-sm" href="/en/#approach">Approach</a>
+      <a class="hide-sm" href="/en/team-audit/">Teams</a>
+      <a class="hide-sm" href="/en/blog/">Blog</a>
+      <a class="lang" href="/blog/verification-developpeurs-android/" hreflang="fr" lang="fr">FR</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Change theme" data-to-light="Switch to light theme" data-to-dark="Switch to dark theme"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    <a class="btn btn-primary btn-sm" href="/en/#contact">Contact</a>
+  </div>
+</header>
+
+<main class="legal">
+<h1>Android developer verification: what your studio should do before 2027</h1>
+<p class="updated">By <a href="/en/about/">Kallistesoft</a> · <time datetime="2026-12-07">December 7, 2026</time> · 3 min read</p>
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 400 220" style="width:100%;height:auto;max-height:240px" role="img" aria-label="Illustration: a shield with a check mark, a symbol of verification"><title>Illustration: a shield with a check mark, a symbol of verification</title><path d="M200 30 120 62v52c0 40 32 68 80 84 48-16 80-44 80-84V62Z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path d="M165 118l26 26 46-52" fill="none" stroke="#2f6bff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>Illustration: a shield with a check mark, a symbol of verification</figcaption></figure>
+<p>Android now expects apps to come from developers whose identity is verified, first in a few regions and then worldwide in 2027. For a studio publishing on Google Play most of the work is already done; for everyone else, some steps remain. <em>Information checked on December 7, 2026</em> on the official <a href="https://developer.android.com/developer-verification" target="_blank" rel="noopener">Android developer verification</a> and <a href="https://developer.android.com/developer-verification/guides/faq" target="_blank" rel="noopener">FAQ</a> pages.</p>
+<h2>What is in force</h2>
+<p>Since September 30, 2026, protections apply to users installing apps from participating stores in Brazil, Indonesia, Singapore and Thailand, on certified Android devices running Android 8 (API 26) or higher. Google states that verification will expand globally to all apps on certified devices in 2027. Stores not on the list are not covered yet, but Google recommends preparing anyway. The FAQ adds that enforcement applies to the mobile and tablet form factors in the selected regions, while registering your apps across all form factors is recommended to future-proof them.</p>
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 400 130" style="width:100%;height:auto" role="img" aria-label="Path: verified account, registered package, distribution"><title>Path: verified account, registered package, distribution</title><rect x="15" y="45" width="100" height="60" rx="8" fill="none" stroke="currentColor" stroke-width="2.5"/><text x="65.0" y="79.0" text-anchor="middle" font-size="12" fill="currentColor">1. Account</text><rect x="150" y="45" width="100" height="60" rx="8" fill="#2f6bff"/><text x="200.0" y="79.0" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">2. Package + key</text><rect x="285" y="45" width="100" height="60" rx="8" fill="none" stroke="currentColor" stroke-width="2.5"/><text x="335.0" y="79.0" text-anchor="middle" font-size="12" fill="currentColor">3. Distribute</text><path d="M117 75h30M252 75h30" stroke="currentColor" stroke-width="3" fill="none"/><path d="M142 69l7 6-7 6M277 69l7 6-7 6" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>Path: verified account, registered package, distribution</figcaption></figure>
+<h2>Which path applies to you?</h2>
+<ul>
+<li><strong>You publish on Google Play</strong>: the Play Console is the single place to manage this. Google says Play registers 99% of apps automatically; with Play App Signing, your eligible apps are recognised automatically. Apps distributed outside Play still need manual registration.</li>
+<li><strong>You distribute only outside Play</strong> (an APK on your site, an alternative store): use the Android Developer Console. The full distribution account carries a US$25 fee, as stated by Google.</li>
+<li><strong>Hobbyists and students</strong>: a limited distribution account lets you share an app with up to 50 devices, with no government ID and no fee.</li>
+<li><strong>Enterprise apps</strong> on managed devices: they don't need to meet the requirements, though Google still advises registering them.</li>
+</ul>
+<h2>What does not change</h2>
+<p>Installing through ADB remains possible without verification, for development and testing. Power users can install apps from unverified developers through an "advanced flow": enable developer mode, confirm they are not being coached, restart, wait one day, then authenticate. Verification collects no information about app content, which matters if you build under an NDA.</p>
+<h2>Studio checklist</h2>
+<table>
+<thead><tr><th>Step</th><th>Detail</th></tr></thead>
+<tbody>
+<tr><td>Account type</td><td>Organization: plan for a D-U-N-S number (up to 28 days)</td></tr>
+<tr><td>Inventory</td><td>List every package name, including old ones</td></tr>
+<tr><td>Signing keys</td><td>Back them up; a lost key blocks package registration</td></tr>
+<tr><td>Status</td><td>Check it in Play Console or Android Studio (Panda 4 or later)</td></tr>
+<tr><td>Automation</td><td>Registration APIs plug into a CI/CD pipeline</td></tr>
+</tbody>
+</table>
+<h2>Pitfalls</h2>
+<ul>
+<li>Waiting for 2027: the D-U-N-S number alone can take four weeks.</li>
+<li>Forgetting apps delivered to a client under the client's package name: decide who holds the account.</li>
+<li>Keeping a signing key on a single machine with no secure copy.</li>
+<li>Assuming alternative-store apps are safe: the global date is coming.</li>
+</ul>
+<h2>Our advice</h2>
+<p>Start with the packages you ship most often, since their updates are the ones users would miss. Inventory your packages this week and check their status in the console. It is an hour of work now, against a blocked update later. If you build apps for clients, write down who owns the developer account and the keys.</p>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://developer.android.com/developer-verification" target="_blank" rel="noopener">Android Developers — Android developer verification</a></li>
+<li><a href="https://developer.android.com/developer-verification/guides/faq" target="_blank" rel="noopener">Android Developers — Verification FAQ</a></li>
+<li><a href="https://developer.android.com/developer-verification/guides/limited-distribution" target="_blank" rel="noopener">Android Developers — Limited distribution accounts</a></li>
+<li><a href="https://android-developers.googleblog.com/2026/06/android-developer-verification.html" target="_blank" rel="noopener">Android Developers Blog — Building a safer ecosystem together</a></li>
+</ul>
+<h2>Related reading</h2>
+<ul>
+<li><a href="/en/blog/android-api-36-google-play/">Android: targeting API 36 for Google Play</a></li>
+<li><a href="/en/blog/publish-first-mobile-app/">Publishing your first mobile app</a></li>
+<li><a href="/en/blog/">All blog articles</a></li>
+</ul>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 KallisteSoft inc. · <a href="tel:+14389239562">438-923-9562</a></span>
+    <nav>
+      <a href="/en/brick-shatter/">Brick Shatter</a>
+      <a href="/en/block-daily/">Block Daily</a>
+      <a href="/en/unarrow/">Unarrow</a>
+      <a href="/en/void-raid/">Void Raid</a>
+      <a href="/en/neon-pop/">Neon Pop</a>
+      <a href="/en/neon-snake/">Neon Snake</a>
+      <a href="/en/neon-stack/">Neon Stack</a>
+      <a href="/en/team-audit/">Team audit</a>
+      <a href="/en/privacy/">Privacy</a>
+      <a href="/en/about/">About</a>
+      <a href="https://www.instagram.com/kallistesoft/" rel="noopener" target="_blank">Instagram</a>
+      <a href="https://www.tiktok.com/@kallistesoft" rel="noopener" target="_blank">TikTok</a>
+      <a href="mailto:contact@kallistesoft.ca">Contact</a>
+      <a href="/" hreflang="fr">Français</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
