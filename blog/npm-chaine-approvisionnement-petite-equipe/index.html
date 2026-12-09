@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dépendances npm : sécuriser sa chaîne d'approvisionnement en petite équipe — Kallistesoft</title>
+<meta name="description" content="npm ci, scripts d'installation, jetons et publication approuvée : des réglages concrets d'après OWASP et la documentation npm.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" hreflang="fr-CA" href="https://kallistesoft.ca/blog/npm-chaine-approvisionnement-petite-equipe/">
+<link rel="alternate" hreflang="en-CA" href="https://kallistesoft.ca/en/blog/npm-supply-chain-small-team/">
+<link rel="canonical" href="https://kallistesoft.ca/blog/npm-chaine-approvisionnement-petite-equipe/">
+<meta property="og:title" content="Dépendances npm : sécuriser sa chaîne d'approvisionnement en petite équipe">
+<meta property="og:description" content="npm ci, scripts d'installation, jetons et publication approuvée : des réglages concrets d'après OWASP et la documentation npm.">
+<meta property="og:url" content="https://kallistesoft.ca/blog/npm-chaine-approvisionnement-petite-equipe/">
+<meta name="theme-color" content="#060d24" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=20261128">
+<script src="/assets/site.js?v=20261113" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Dépendances npm : sécuriser sa chaîne d'approvisionnement en petite équipe","datePublished":"2026-12-09","author":{"@type":"Organization","name":"Kallistesoft","url":"https://kallistesoft.ca/"},"publisher":{"@type":"Organization","name":"Kallistesoft"},"inLanguage":"fr-CA","mainEntityOfPage":"https://kallistesoft.ca/blog/npm-chaine-approvisionnement-petite-equipe/"}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Kallistesoft, accueil"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#2f6bff"/><path d="M11 14V34M23 14 11 25.5M15 21.5 24 34M37 16.5C35.6 14.7 34 14 32.2 14 29.7 14 28 15.6 28 17.7 28 22.6 37 20.8 37 27.6 37 31.6 34.8 34 31.8 34 29.8 34 28.2 33.1 27 31.4" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>kalliste<span>soft</span></span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="hide-sm" href="/#services">Services</a>
+      <a class="hide-sm" href="/#realisations">Réalisations</a>
+      <a class="hide-sm" href="/#jeux">Jeux</a>
+      <a class="hide-sm" href="/#approche">Approche</a>
+      <a class="hide-sm" href="/audit-equipe/">Équipes</a>
+      <a class="hide-sm" href="/blog/">Blog</a>
+      <a class="lang" href="/en/blog/npm-supply-chain-small-team/" hreflang="en" lang="en">EN</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Changer de thème" data-to-light="Passer au thème clair" data-to-dark="Passer au thème sombre"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    <a class="btn btn-primary btn-sm" href="/#contact">Contact</a>
+  </div>
+</header>
+
+<main class="legal">
+<h1>Dépendances npm : sécuriser sa chaîne d'approvisionnement en petite équipe</h1>
+<p class="updated">Par <a href="/a-propos/">Kallistesoft</a> · <time datetime="2026-12-09">9 décembre 2026</time> · Lecture : 3 min</p>
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 400 220" style="width:100%;height:auto; max-height:240px" role="img" aria-label="Illustration : un maillon de chaîne mis en évidence et un cadenas"><title>Illustration : un maillon de chaîne mis en évidence et un cadenas</title><path d="M110 110a30 30 0 0 1 30-30h40a30 30 0 0 1 0 60h-10M290 110a30 30 0 0 1-30 30h-40a30 30 0 0 1 0-60h10" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><rect x="170" y="150" width="60" height="44" rx="8" fill="#2f6bff"/><path d="M182 150v-12a18 18 0 0 1 36 0v12" fill="none" stroke="#2f6bff" stroke-width="5"/></svg><figcaption>Illustration : un maillon de chaîne mis en évidence et un cadenas</figcaption></figure>
+<p>Information vérifiée le 9 décembre 2026. Un projet web moyen tire des centaines de paquets que personne de votre équipe n'a lus. Quelques réglages réduisent le risque sans ralentir personne. Ils viennent de la <a href="https://cheatsheetseries.owasp.org/cheatsheets/NPM_Security_Cheat_Sheet.html" target="_blank" rel="noopener">fiche OWASP sur la sécurité de npm</a> et de la <a href="https://docs.npmjs.com/trusted-publishers" target="_blank" rel="noopener">documentation de npm</a>. Les défaillances de la chaîne d'approvisionnement logicielle figurent d'ailleurs dans l'<a href="https://owasp.org/Top10/2025/" target="_blank" rel="noopener">OWASP Top 10 2025</a>.</p>
+
+<h2>Côté consommateur : installer sans surprise</h2>
+<ul>
+<li><strong>Installer depuis le fichier de verrouillage.</strong> Avec <code>npm ci</code>, tout écart entre <code>package.json</code> et le verrou fait échouer l'installation (<code>yarn install --frozen-lockfile</code> chez Yarn). Utilisez-le en CI et en production, pas <code>npm install</code>.</li>
+<li><strong>Bloquer les scripts d'installation.</strong> OWASP recommande <code>ignore-scripts=true</code> dans le <code>.npmrc</code>, puis d'autoriser au cas par cas les paquets qui en ont besoin, par exemple avec <code>@lavamoat/allow-scripts</code>. Dans un monorepo à espaces de travail, placez le fichier à la racine : npm ne lit pas celui d'un sous-dossier.</li>
+<li><strong>Vérifier avant d'ajouter.</strong> <code>npm view &lt;paquet&gt;</code> montre mainteneurs, versions et dépôt. Soyez particulièrement méfiant des noms suggérés par une IA : le paquet n'existe peut-être pas, ou a été enregistré par quelqu'un d'autre.</li>
+<li><strong>Éviter la confusion de dépendances.</strong> Donnez à vos paquets internes un nom à portée (<code>@votreorg/…</code>) et associez cette portée à votre registre privé.</li>
+</ul>
+<pre><code># .npmrc (racine du projet)
+ignore-scripts=true
+@votreorg:registry=https://registre-prive.example.com</code></pre>
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 480 130" style="width:100%;height:auto;" role="img" aria-label="Schéma : installer depuis le verrou, publier depuis le CI sans jeton"><title>Schéma : installer depuis le verrou, publier depuis le CI sans jeton</title><g><rect x="10" y="40" width="100" height="56" rx="8" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="60.0" y="65.0" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">package-lock</text><text x="60.0" y="80.0" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">+ npm ci</text><rect x="130" y="40" width="100" height="56" rx="8" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="180.0" y="65.0" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">Scripts</text><text x="180.0" y="80.0" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">désactivés</text><rect x="250" y="40" width="100" height="56" rx="8" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="300.0" y="65.0" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">CI + OIDC</text><text x="300.0" y="80.0" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">sans jeton</text><rect x="370" y="40" width="100" height="56" rx="8" fill="#2f6bff" stroke="#2f6bff" stroke-width="2.5"/><text x="420.0" y="65.0" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">Paquet</text><text x="420.0" y="80.0" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">publié</text><path d="M111 68h18M231 68h18M351 68h18" stroke="currentColor" stroke-width="2"/></g></svg><figcaption>Schéma : installer depuis le verrou, publier depuis le CI sans jeton</figcaption></figure>
+<h2>Côté publication : plus de jeton à voler</h2>
+<p>Si vous publiez un paquet, la publication approuvée (« trusted publishing ») remplace les jetons durables par OpenID Connect : le CI prouve son identité à npm pour chaque exécution. Selon la documentation, il faut npm 11.5.1 ou plus, Node 22.14.0 ou plus, un exécuteur hébergé (GitHub Actions, GitLab CI/CD ou CircleCI) et, avec GitHub, la permission <code>id-token: write</code>.</p>
+<pre><code>permissions:
+  id-token: write
+  contents: read
+steps:
+  - uses: actions/checkout@v6
+  - uses: actions/setup-node@v6
+    with: { node-version: '24', registry-url: 'https://registry.npmjs.org' }
+  - run: npm ci
+  - run: npm publish</code></pre>
+<p>Ensuite, dans les paramètres du paquet, activez « Require two-factor authentication and disallow tokens ». OWASP précise aussi que les jetons classiques ont été révoqués : si vous devez encore utiliser un jeton, choisissez un jeton granulaire, limité aux paquets nécessaires, à courte durée. Les jetons en lecture seule servent à installer des dépendances privées.</p>
+
+<h2>Pièges à éviter</h2>
+<ul>
+<li>La configuration de publication approuvée n'est pas validée à l'enregistrement : les erreurs n'apparaissent qu'à la publication, et la première doit réussir dans les 2 jours.</li>
+<li>Le champ <code>repository.url</code> de <code>package.json</code> doit correspondre exactement au dépôt GitHub.</li>
+<li>Les exécuteurs auto-hébergés ne sont pas encore pris en charge.</li>
+<li>La publication approuvée ne sert pas à <code>npm install</code> : les dépendances privées exigent un jeton en lecture seule.</li>
+<li>Publier sans vérifier le contenu : utilisez la liste <code>files</code> et <code>npm publish --dry-run</code>.</li>
+</ul>
+
+<h2>Liste de contrôle pour la semaine</h2>
+<ol>
+<li>Remplacer <code>npm install</code> par <code>npm ci</code> dans le CI.</li>
+<li>Ajouter <code>ignore-scripts=true</code> et noter les exceptions.</li>
+<li>Lister vos jetons avec <code>npm token list</code> et révoquer ceux qui ne servent plus.</li>
+<li>Configurer la publication approuvée pour chaque paquet publié.</li>
+<li>Activer l'authentification à deux facteurs sur tous les comptes de l'équipe.</li>
+</ol>
+<p>Ces mesures ne rendent pas un projet invulnérable, mais elles ferment les portes les plus courantes à faible coût.</p>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/NPM_Security_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP — NPM Security Cheat Sheet</a></li>
+<li><a href="https://docs.npmjs.com/trusted-publishers" target="_blank" rel="noopener">npm Docs — Trusted publishing</a></li>
+<li><a href="https://docs.npmjs.com/cli/v11/commands/npm-ci" target="_blank" rel="noopener">npm Docs — npm ci</a></li>
+<li><a href="https://owasp.org/Top10/2025/" target="_blank" rel="noopener">OWASP Top 10:2025</a></li>
+</ul>
+
+<h2>À lire aussi</h2>
+<ul>
+<li><a href="/blog/owasp-top-10-2025-liste-de-controle/">OWASP Top 10 2025 : une liste de contrôle pour petites équipes</a></li>
+<li><a href="/blog/ci-cd-petite-equipe/">CI/CD pour une petite équipe</a></li>
+<li><a href="/blog/">Tous les articles du blog</a></li>
+</ul>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 KallisteSoft inc. · <a href="tel:+14389239562">438-923-9562</a></span>
+    <nav>
+      <a href="/brick-shatter/">Brick Shatter</a>
+      <a href="/block-daily/">Block Daily</a>
+      <a href="/unarrow/">Unarrow</a>
+      <a href="/void-raid/">Void Raid</a>
+      <a href="/neon-pop/">Neon Pop</a>
+      <a href="/neon-snake/">Neon Snake</a>
+      <a href="/neon-stack/">Neon Stack</a>
+      <a href="/audit-equipe/">Audit d'équipe</a>
+      <a href="/confidentialite/">Confidentialité</a>
+      <a href="/a-propos/">À propos</a>
+      <a href="https://www.instagram.com/kallistesoft/" rel="noopener" target="_blank">Instagram</a>
+      <a href="https://www.tiktok.com/@kallistesoft" rel="noopener" target="_blank">TikTok</a>
+      <a href="mailto:contact@kallistesoft.ca">Contact</a>
+      <a href="/en/" hreflang="en">English</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
