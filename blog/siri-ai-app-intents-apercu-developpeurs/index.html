@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siri AI : l'aperçu pour développeurs et ce que votre app peut en faire — Kallistesoft</title>
+<meta name="description" content="Ce qu'Apple a annoncé le 3 novembre pour Siri AI et App Intents, les limites, et comment préparer votre app.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" hreflang="fr-CA" href="https://kallistesoft.ca/blog/siri-ai-app-intents-apercu-developpeurs/">
+<link rel="alternate" hreflang="en-CA" href="https://kallistesoft.ca/en/blog/siri-ai-app-intents-developer-preview/">
+<link rel="canonical" href="https://kallistesoft.ca/blog/siri-ai-app-intents-apercu-developpeurs/">
+<meta property="og:title" content="Siri AI : l'aperçu pour développeurs et ce que votre app peut en faire">
+<meta property="og:description" content="Ce qu'Apple a annoncé le 3 novembre pour Siri AI et App Intents, les limites, et comment préparer votre app.">
+<meta property="og:url" content="https://kallistesoft.ca/blog/siri-ai-app-intents-apercu-developpeurs/">
+<meta name="theme-color" content="#060d24" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=20261128">
+<script src="/assets/site.js?v=20261113" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Siri AI : l'aperçu pour développeurs et ce que votre app peut en faire","datePublished":"2026-12-10","author":{"@type":"Organization","name":"Kallistesoft","url":"https://kallistesoft.ca/"},"publisher":{"@type":"Organization","name":"Kallistesoft"},"inLanguage":"fr-CA","mainEntityOfPage":"https://kallistesoft.ca/blog/siri-ai-app-intents-apercu-developpeurs/"}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Kallistesoft, accueil"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#2f6bff"/><path d="M11 14V34M23 14 11 25.5M15 21.5 24 34M37 16.5C35.6 14.7 34 14 32.2 14 29.7 14 28 15.6 28 17.7 28 22.6 37 20.8 37 27.6 37 31.6 34.8 34 31.8 34 29.8 34 28.2 33.1 27 31.4" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>kalliste<span>soft</span></span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="hide-sm" href="/#services">Services</a>
+      <a class="hide-sm" href="/#realisations">Réalisations</a>
+      <a class="hide-sm" href="/#jeux">Jeux</a>
+      <a class="hide-sm" href="/#approche">Approche</a>
+      <a class="hide-sm" href="/audit-equipe/">Équipes</a>
+      <a class="hide-sm" href="/blog/">Blog</a>
+      <a class="lang" href="/en/blog/siri-ai-app-intents-developer-preview/" hreflang="en" lang="en">EN</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Changer de thème" data-to-light="Passer au thème clair" data-to-dark="Passer au thème sombre"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    <a class="btn btn-primary btn-sm" href="/#contact">Contact</a>
+  </div>
+</header>
+
+<main class="legal">
+<h1>Siri AI : l'aperçu pour développeurs et ce que votre app peut en faire</h1>
+<p class="updated">Par <a href="/a-propos/">Kallistesoft</a> · <time datetime="2026-12-10">10 décembre 2026</time> · Lecture : 3 min</p>
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 400 220" style="width:100%;height:auto;max-height:240px" role="img" aria-label="Illustration : un cercle d'assistant relié à des blocs d'actions d'application"><title>Illustration : un cercle d'assistant relié à des blocs d'actions d'application</title><path d="M200 38a72 72 0 1 1-1 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="200" cy="110" r="26" fill="#2f6bff"/><path d="M120 110H60M280 110h60M200 40V12M200 180v28" stroke="#2f6bff" stroke-width="4" stroke-linecap="round"/><rect x="30" y="94" width="30" height="32" rx="7" fill="none" stroke="currentColor" stroke-width="4"/><rect x="340" y="94" width="30" height="32" rx="7" fill="none" stroke="currentColor" stroke-width="4"/></svg><figcaption>Illustration : un cercle d'assistant relié à des blocs d'actions d'application</figcaption></figure>
+<p>Information vérifiée le 10 décembre 2026. Le 3 novembre, Apple a ouvert à tous les développeurs un aperçu de Siri AI. Selon l'<a href="https://developer.apple.com/news/?id=gdk2umrf" target="_blank" rel="noopener">annonce officielle</a>, n'importe quelle app peut y brancher son contenu et ses actions grâce à App Intents. Voici ce que dit Apple, ce qu'il reste flou et comment vous préparer sans rien livrer trop tôt.</p>
+
+<h2>Ce qui est annoncé</h2>
+<ul>
+<li><strong>Un aperçu, pas une version finale.</strong> Il commence avec les bêtas d'iOS 27.3, iPadOS 27.3, macOS 27.3 et visionOS 27.3.</li>
+<li><strong>App Intents comme porte d'entrée.</strong> Votre app expose ses actions; Siri AI les exécute à partir d'une demande en langage naturel, avec la compréhension du contexte personnel et la conscience de l'écran.</li>
+<li><strong>Les « skills ».</strong> Pour les demandes complexes, ils permettent d'enseigner à Siri AI comment enchaîner plusieurs actions en une seule expérience.</li>
+<li><strong>Spotlight.</strong> Siri AI peut présenter toute entité de l'index sémantique de Spotlight, même hors des schémas existants.</li>
+</ul>
+
+<h2>Limites à connaître</h2>
+<ul>
+<li>Il faut un appareil compatible avec Apple Intelligence, réglé sur une langue prise en charge. Le français figure parmi les langues offertes, avec l'anglais, le japonais, le coréen, le portugais et l'espagnol.</li>
+<li>Siri AI est actuellement indisponible dans l'UE sur iOS, iPadOS et watchOS, et inaccessible aux moins de 13 ans.</li>
+<li>L'envoi à l'App Store ouvrira au printemps; les premières livraisons aux clients sont prévues « dans quelques mois ».</li>
+<li>Certaines fonctions côté serveur ont des limites quotidiennes. Apple écrit qu'un accès élargi sera offert « moyennant des frais à l'avenir », sans donner de prix, et promet de publier plus tard les conditions d'utilisation.</li>
+</ul>
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 480 130" style="width:100%;height:auto;" role="img" aria-label="Schéma : demande de l'utilisateur, Siri AI, intention de l'app, résultat"><title>Schéma : demande de l'utilisateur, Siri AI, intention de l'app, résultat</title><rect x="10" y="40" width="100" height="56" rx="8" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="60" y="65" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">Demande</text><text x="60" y="80" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">en mots à soi</text><rect x="130" y="40" width="100" height="56" rx="8" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="180" y="65" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">Siri AI</text><text x="180" y="80" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">contexte + écran</text><rect x="250" y="40" width="100" height="56" rx="8" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="300" y="65" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">App Intent</text><text x="300" y="80" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">action de l'app</text><rect x="370" y="40" width="100" height="56" rx="8" fill="#2f6bff" stroke="#2f6bff" stroke-width="2.5"/><text x="420" y="65" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">Résultat</text><text x="420" y="80" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">dans l'app</text><path d="M111 68h18M231 68h18M351 68h18" stroke="currentColor" stroke-width="2"/></svg><figcaption>Schéma : demande de l'utilisateur, Siri AI, intention de l'app, résultat</figcaption></figure>
+<h2>Par quoi commencer</h2>
+<p>Le travail utile ne dépend pas encore de Siri : il consiste à rendre vos actions claires et appelables hors de l'écran. Un exemple d'intention App Intents standard (ce code n'est pas propre à l'aperçu) :</p>
+<pre><code>import AppIntents
+
+struct SuivreCommandeIntent: AppIntent {
+    static var title: LocalizedStringResource = "Suivre une commande"
+
+    @Parameter(title: "Numéro de commande")
+    var numero: String
+
+    func perform() async throws -&gt; some IntentResult &amp; ProvidesDialog {
+        let statut = try await Commandes.statut(numero)
+        return .result(dialog: "Votre commande est \(statut).")
+    }
+}</code></pre>
+<ol>
+<li><strong>Inventorier</strong> les trois à cinq actions que vos clients répètent : suivre, réserver, recommander, consulter un solde.</li>
+<li><strong>Écrire de petites intentions</strong> à un seul effet, avec des paramètres explicites et des erreurs lisibles.</li>
+<li><strong>Tester sur un appareil bêta</strong>, pas sur le téléphone de production de l'équipe.</li>
+<li><strong>Décider du risque</strong> : une action qui paie ou supprime doit demander une confirmation, quoi que dise l'assistant.</li>
+</ol>
+
+<h2>Pièges</h2>
+<ul>
+<li>Promettre à vos clients une fonction qui ne peut pas encore être publiée.</li>
+<li>Exposer des données sensibles sans réfléchir à qui peut les demander et depuis quel écran.</li>
+<li>Ignorer le marché européen si une partie de votre clientèle y vit.</li>
+<li>Bâtir une logique métier dans l'intention : gardez-la dans votre couche de service, que l'app et l'intention partagent.</li>
+</ul>
+
+<h2>Autre échéance Apple à noter</h2>
+<p>Depuis le 19 novembre, App Store Connect ajoute deux descripteurs au questionnaire de classification par âge : Shared Location et Dating and Relationships. Selon les <a href="https://developer.apple.com/help/app-store-connect/release-notes/" target="_blank" rel="noopener">notes de version</a>, vous devez répondre à chaque mise à jour, et pour toutes les apps d'ici le 12 janvier 2027. Au Brésil, ces réponses attribuent automatiquement les cotes A16 et A18.</p>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://developer.apple.com/news/?id=gdk2umrf" target="_blank" rel="noopener">Apple Developer News — Siri AI is now open to all developers (3 novembre 2026)</a></li>
+<li><a href="https://developer.apple.com/documentation/appintents/siri-ai-developer-preview" target="_blank" rel="noopener">Apple — Siri AI Developer Preview (documentation)</a></li>
+<li><a href="https://developer.apple.com/documentation/appintents" target="_blank" rel="noopener">Apple — documentation App Intents</a></li>
+<li><a href="https://developer.apple.com/help/app-store-connect/release-notes/" target="_blank" rel="noopener">Apple — notes de version d'App Store Connect</a></li>
+</ul>
+
+<h2>À lire aussi</h2>
+<ul>
+<li><a href="/blog/ios-27-sdk-avril-2027/">iOS 27 : le SDK 27 sera exigé en avril 2027</a></li>
+<li><a href="/blog/integrer-llm-application/">Ajouter une fonction d'IA à votre application</a></li>
+<li><a href="/blog/">Tous les articles du blog</a></li>
+</ul>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 KallisteSoft inc. · <a href="tel:+14389239562">438-923-9562</a></span>
+    <nav>
+      <a href="/brick-shatter/">Brick Shatter</a>
+      <a href="/block-daily/">Block Daily</a>
+      <a href="/unarrow/">Unarrow</a>
+      <a href="/void-raid/">Void Raid</a>
+      <a href="/neon-pop/">Neon Pop</a>
+      <a href="/neon-snake/">Neon Snake</a>
+      <a href="/neon-stack/">Neon Stack</a>
+      <a href="/audit-equipe/">Audit d'équipe</a>
+      <a href="/confidentialite/">Confidentialité</a>
+      <a href="/a-propos/">À propos</a>
+      <a href="https://www.instagram.com/kallistesoft/" rel="noopener" target="_blank">Instagram</a>
+      <a href="https://www.tiktok.com/@kallistesoft" rel="noopener" target="_blank">TikTok</a>
+      <a href="mailto:contact@kallistesoft.ca">Contact</a>
+      <a href="/en/" hreflang="en">English</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
