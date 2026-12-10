@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passkeys: Passwordless Sign-In, Step by Step — Kallistesoft</title>
+<meta name="description" content="How passkeys work, WebAuthn autofill on the web, Android, and the pitfalls to avoid.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" hreflang="fr-CA" href="https://kallistesoft.ca/blog/passkeys-connexion-sans-mot-de-passe/">
+<link rel="alternate" hreflang="en-CA" href="https://kallistesoft.ca/en/blog/passkeys-passwordless-sign-in-guide/">
+<link rel="canonical" href="https://kallistesoft.ca/en/blog/passkeys-passwordless-sign-in-guide/">
+<meta property="og:title" content="Passkeys: Passwordless Sign-In, Step by Step">
+<meta property="og:description" content="How passkeys work, WebAuthn autofill on the web, Android, and the pitfalls to avoid.">
+<meta property="og:url" content="https://kallistesoft.ca/en/blog/passkeys-passwordless-sign-in-guide/">
+<meta name="theme-color" content="#060d24" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=20261128">
+<script src="/assets/site.js?v=20261113" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Passkeys: Passwordless Sign-In, Step by Step","datePublished":"2026-12-10","author":{"@type":"Organization","name":"Kallistesoft","url":"https://kallistesoft.ca/"},"publisher":{"@type":"Organization","name":"Kallistesoft"},"inLanguage":"en-CA","mainEntityOfPage":"https://kallistesoft.ca/en/blog/passkeys-passwordless-sign-in-guide/"}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/en/" aria-label="Kallistesoft, home"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#2f6bff"/><path d="M11 14V34M23 14 11 25.5M15 21.5 24 34M37 16.5C35.6 14.7 34 14 32.2 14 29.7 14 28 15.6 28 17.7 28 22.6 37 20.8 37 27.6 37 31.6 34.8 34 31.8 34 29.8 34 28.2 33.1 27 31.4" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>kalliste<span>soft</span></span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a class="hide-sm" href="/en/#services">Services</a>
+      <a class="hide-sm" href="/en/#work">Work</a>
+      <a class="hide-sm" href="/en/#games">Games</a>
+      <a class="hide-sm" href="/en/#approach">Approach</a>
+      <a class="hide-sm" href="/en/team-audit/">Teams</a>
+      <a class="hide-sm" href="/en/blog/">Blog</a>
+      <a class="lang" href="/blog/passkeys-connexion-sans-mot-de-passe/" hreflang="fr" lang="fr">FR</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Change theme" data-to-light="Switch to light theme" data-to-dark="Switch to dark theme"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    <a class="btn btn-primary btn-sm" href="/en/#contact">Contact</a>
+  </div>
+</header>
+
+<main class="legal">
+<h1>Passkeys: Passwordless Sign-In, Step by Step</h1>
+<p class="updated">By <a href="/en/about/">Kallistesoft</a> · <time datetime="2026-12-10">December 10, 2026</time> · 3 min read</p>
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 400 220" style="width:100%;height:auto;max-height:240px" role="img" aria-label="Illustration: a phone unlocked by a fingerprint, with a key"><title>Illustration: a phone unlocked by a fingerprint, with a key</title><rect x="140" y="40" width="120" height="140" rx="16" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="200" cy="95" r="22" fill="#2f6bff"/><path d="M200 117v28M200 133h16M200 145h12" stroke="#2f6bff" stroke-width="5" stroke-linecap="round"/><path d="M90 110a110 110 0 0 1 0 0M80 80c-10 20-10 40 0 60M310 80c10 20 10 40 0 60" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg><figcaption>Illustration: a phone unlocked by a fingerprint, with a key</figcaption></figure>
+<p>Information checked on December 10, 2026. Passwords remain the weakest door into an app. Passkeys replace them with public-key cryptography: per <a href="https://developer.android.com/identity/passkeys" target="_blank" rel="noopener">Android's documentation</a>, a data breach at the provider does not compromise accounts, and the method relies on standard protocols not subject to phishing. Here is how to add them without breaking your existing sign-in.</p>
+
+<h2>How it works</h2>
+<p>At creation, the app requests options from your server, then asks the device's credential manager to generate a key pair. The public key goes to your server; the private key stays on the device, in a provider such as Google Password Manager. At sign-in, the server sends a challenge, the user confirms with the device unlock, and the signed assertion goes back to the server.</p>
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 480 130" style="width:100%;height:auto;" role="img" aria-label="Diagram: server challenge, unlock, signature, verification"><title>Diagram: server challenge, unlock, signature, verification</title><rect x="10" y="40" width="100" height="56" rx="8" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="60" y="65" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">Server</text><text x="60" y="80" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">sends challenge</text><rect x="130" y="40" width="100" height="56" rx="8" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="180" y="65" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">Device</text><text x="180" y="80" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">unlock</text><rect x="250" y="40" width="100" height="56" rx="8" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="300" y="65" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">Signature</text><text x="300" y="80" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">private key</text><rect x="370" y="40" width="100" height="56" rx="8" fill="#2f6bff" stroke="#2f6bff" stroke-width="2.5"/><text x="420" y="65" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">Server</text><text x="420" y="80" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">verifies, signs in</text><path d="M111 68h18M231 68h18M351 68h18" stroke="currentColor" stroke-width="2"/></svg><figcaption>Diagram: server challenge, unlock, signature, verification</figcaption></figure>
+<p>The server must check two things: the challenge matches the one it stored, and the signature verifies with the public key. The documentation recommends a server-side WebAuthn library rather than home-grown code; <a href="https://developers.google.com/identity/passkeys/developer-guides/server-introduction" target="_blank" rel="noopener">Google's server guide</a> covers the details.</p>
+
+<h2>Why bother</h2>
+<p>Android's documentation lists four benefits: a smoother sign-in using fingerprint, face or screen lock instead of typing; resistance to phishing; passkeys that sync across devices, so users keep one experience on several platforms; and, through Restore Credentials, seamless sign-in on a new device. For a small business, the practical gain, in my experience as a senior developer, is fewer "forgot password" emails and fewer account-takeover incidents to handle.</p>
+
+<h2>On the web: autofill</h2>
+<p>According to <a href="https://web.dev/articles/passkey-form-autofill" target="_blank" rel="noopener">web.dev</a>, conditional UI shows passkeys in the username field's autofill suggestions next to saved passwords, so one form serves both kinds of users.</p>
+<pre><code>&lt;input type="text" name="username"
+       autocomplete="username webauthn" autofocus&gt;
+
+const credential = await navigator.credentials.get({
+  publicKey: options,
+  signal: abortController.signal,
+  mediation: 'conditional'
+});</code></pre>
+<p>Feature-detect first: <code>PublicKeyCredential.getClientCapabilities()</code> should report <code>conditionalGet</code> as true. On the server, web.dev asks for a fresh, short-lived challenge per attempt, an empty <code>allowCredentials</code> array and an <code>rpId</code> identical to the one used at creation.</p>
+
+<h2>On Android</h2>
+<p>The Credential Manager API handles passkeys on devices running Android 9 (API 28) and higher. Passkeys also work across Android, Windows, macOS and iOS, and in Chrome, Edge and Safari.</p>
+
+<h2>Pitfalls and good practice</h2>
+<ul>
+<li><strong>Don't force migration.</strong> Keep passwords alongside at first, then offer to create a passkey after a successful sign-in ("conditional create").</li>
+<li><strong>Reusing a challenge.</strong> Each attempt needs a new, single-use challenge.</li>
+<li><strong>A different rpId.</strong> If it does not match the creation value exactly, sign-in fails.</li>
+<li><strong>Orphaned passkeys.</strong> If the server returns 404 for an unknown credential ID, call <code>PublicKeyCredential.signalUnknownCredential()</code> so the provider can remove it.</li>
+<li><strong>Stacking a second factor.</strong> Web.dev says it is generally unnecessary after a passkey sign-in.</li>
+<li><strong>Neglecting account recovery.</strong> Plan a path for users who lose every device.</li>
+</ul>
+
+<h2>This week's plan</h2>
+<ol>
+<li>Pick a WebAuthn library for your server language.</li>
+<li>Add a public-key table, several per account.</li>
+<li>Enable autofill on the existing form.</li>
+<li>Measure the share of passkey sign-ins before going further, then decide whether to nudge more users.</li>
+</ol>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://developer.android.com/identity/passkeys" target="_blank" rel="noopener">Android Developers — Passkeys</a></li>
+<li><a href="https://web.dev/articles/passkey-form-autofill" target="_blank" rel="noopener">web.dev — Passkey form autofill</a></li>
+<li><a href="https://developers.google.com/identity/passkeys/developer-guides/server-introduction" target="_blank" rel="noopener">Google — Server-side passkey implementation</a></li>
+<li><a href="https://www.w3.org/TR/webauthn-3/" target="_blank" rel="noopener">W3C — Web Authentication Level 3</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Authentication_API" target="_blank" rel="noopener">MDN — Web Authentication API</a></li>
+</ul>
+
+<h2>Related reading</h2>
+<ul>
+<li><a href="/en/blog/owasp-top-10-2025-checklist/">OWASP Top 10 2025: a checklist for small teams</a></li>
+<li><a href="/en/blog/npm-supply-chain-small-team/">npm Dependencies: Securing Your Supply Chain</a></li>
+<li><a href="/en/blog/">All blog articles</a></li>
+</ul>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 KallisteSoft inc. · <a href="tel:+14389239562">438-923-9562</a></span>
+    <nav>
+      <a href="/en/brick-shatter/">Brick Shatter</a>
+      <a href="/en/block-daily/">Block Daily</a>
+      <a href="/en/unarrow/">Unarrow</a>
+      <a href="/en/void-raid/">Void Raid</a>
+      <a href="/en/neon-pop/">Neon Pop</a>
+      <a href="/en/neon-snake/">Neon Snake</a>
+      <a href="/en/neon-stack/">Neon Stack</a>
+      <a href="/en/team-audit/">Team audit</a>
+      <a href="/en/privacy/">Privacy</a>
+      <a href="/en/about/">About</a>
+      <a href="https://www.instagram.com/kallistesoft/" rel="noopener" target="_blank">Instagram</a>
+      <a href="https://www.tiktok.com/@kallistesoft" rel="noopener" target="_blank">TikTok</a>
+      <a href="mailto:contact@kallistesoft.ca">Contact</a>
+      <a href="/" hreflang="fr">Français</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
