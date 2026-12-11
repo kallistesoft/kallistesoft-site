@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Android Studio : migrer vos écrans XML vers Compose avec un agent IA — Kallistesoft</title>
+<meta name="description" content="Android Studio Rabbit 3 convertit des mises en page XML en écrans Compose avec un agent IA : ce que l'outil fait, ses limites et un plan d'essai.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" hreflang="fr-CA" href="https://kallistesoft.ca/blog/android-studio-migrer-views-vers-compose/">
+<link rel="alternate" hreflang="en-CA" href="https://kallistesoft.ca/en/blog/android-studio-migrate-views-to-compose/">
+<link rel="canonical" href="https://kallistesoft.ca/blog/android-studio-migrer-views-vers-compose/">
+<meta property="og:title" content="Android Studio : migrer vos écrans XML vers Compose avec un agent IA">
+<meta property="og:description" content="Android Studio Rabbit 3 convertit des mises en page XML en écrans Compose avec un agent IA : ce que l'outil fait, ses limites et un plan d'essai.">
+<meta property="og:url" content="https://kallistesoft.ca/blog/android-studio-migrer-views-vers-compose/">
+<meta name="theme-color" content="#060d24" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=20261128">
+<script src="/assets/site.js?v=20261113" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Android Studio : migrer vos écrans XML vers Compose avec un agent IA","datePublished":"2026-12-11","author":{"@type":"Organization","name":"Kallistesoft","url":"https://kallistesoft.ca/"},"publisher":{"@type":"Organization","name":"Kallistesoft"},"inLanguage":"fr-CA","mainEntityOfPage":"https://kallistesoft.ca/blog/android-studio-migrer-views-vers-compose/"}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Kallistesoft, accueil"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#2f6bff"/><path d="M11 14V34M23 14 11 25.5M15 21.5 24 34M37 16.5C35.6 14.7 34 14 32.2 14 29.7 14 28 15.6 28 17.7 28 22.6 37 20.8 37 27.6 37 31.6 34.8 34 31.8 34 29.8 34 28.2 33.1 27 31.4" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>kalliste<span>soft</span></span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="hide-sm" href="/#services">Services</a>
+      <a class="hide-sm" href="/#realisations">Réalisations</a>
+      <a class="hide-sm" href="/#jeux">Jeux</a>
+      <a class="hide-sm" href="/#approche">Approche</a>
+      <a class="hide-sm" href="/audit-equipe/">Équipes</a>
+      <a class="hide-sm" href="/blog/">Blog</a>
+      <a class="lang" href="/en/blog/android-studio-migrate-views-to-compose/" hreflang="en" lang="en">EN</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Changer de thème" data-to-light="Passer au thème clair" data-to-dark="Passer au thème sombre"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    <a class="btn btn-primary btn-sm" href="/#contact">Contact</a>
+  </div>
+</header>
+
+<main class="legal">
+<h1>Android Studio : migrer vos écrans XML vers Compose avec un agent IA</h1>
+<p class="updated">Par <a href="/a-propos/">Kallistesoft</a> · <time datetime="2026-12-11">11 décembre 2026</time> · Lecture : 3 min</p>
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 400 220" style="width:100%;height:auto;max-height:240px" role="img" aria-label="Illustration : du code qui devient un écran vérifié"><title>Illustration : du code qui devient un écran vérifié</title><rect x="90" y="45" width="220" height="130" rx="12" fill="none" stroke="currentColor" stroke-width="5"/><path d="M130 85l-24 25 24 25M270 85l24 25-24 25" fill="none" stroke="#2f6bff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M212 80l-24 60" stroke="#2f6bff" stroke-width="6" stroke-linecap="round"/><circle cx="320" cy="55" r="14" fill="#2f6bff"/></svg><figcaption>Illustration : du code qui devient un écran vérifié</figcaption></figure>
+<p>Information vérifiée le 11 décembre 2026. Selon le <a href="https://developer.android.com/blog/posts/migrate-views-ui-to-jetpack-compose" target="_blank" rel="noopener">blogue Android Developers du 9 décembre</a>, Android Studio Rabbit 3 peut convertir une mise en page XML en écran Jetpack Compose avec l'agent IA que vous utilisez déjà. Voici ce que l'outil fait, ce qu'il ne fait pas et comment l'essayer sans risque.</p>
+
+<h2>Pourquoi maintenant</h2>
+<p>Google rapporte que plus de 72 % des 1 000 principales applications utilisent Compose en production et que, depuis Google I/O 2026, Android est « <a href="https://developer.android.com/develop/ui/compose/first" target="_blank" rel="noopener">Compose first</a> » : l'équipe se consacre à Compose, tandis que la boîte à outils Views est en mode maintenance. Vos écrans XML fonctionnent toujours, mais les nouvelles API visent Compose. Pour un studio, la question n'est plus « si », mais « dans quel ordre ».</p>
+
+<h2>Ce que la migration couvre</h2>
+<ul>
+<li><strong>Mises en page, styles et thèmes :</strong> le XML devient des fonctions <code>@Composable</code> avec aperçus; vos thèmes sont associés à votre thème Compose.</li>
+<li><strong>Le code autour :</strong> Activity, Fragment, adaptateur RecyclerView ou vue personnalisée sont reliés aux nouveaux composables, avec la liaison de vues et la logique d'interaction.</li>
+<li><strong>Les tests :</strong> les tests unitaires et d'interface existants sont adaptés. L'agent est conçu pour les conserver, pas pour les supprimer ou les désactiver.</li>
+<li><strong>La configuration de build :</strong> les dépendances Compose sont ajoutées si le module n'en a pas.</li>
+</ul>
+
+<h2>Le flux de travail</h2>
+<p>Clic droit sur un fichier de mise en page, puis <strong>Migrate to Compose</strong>, ou <strong>Code &gt; Migrate Project to Compose</strong> pour obtenir une feuille de route priorisée. L'agent écrit d'abord un plan (état, interactions, dessin personnalisé, animations) et attend votre approbation avant de toucher au code. Il compare ensuite des captures d'écran avant et après, consignées dans un rapport d'audit visuel; si les écrans diffèrent, il doit vous dire en quoi plutôt que de déclarer le travail terminé.</p>
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 520 120" style="width:100%;height:auto;" role="img" aria-label="Schéma : plan, approbation, conversion, comparaison de captures, déploiement derrière un drapeau"><title>Schéma : plan, approbation, conversion, comparaison de captures, déploiement derrière un drapeau</title><g fill="none" stroke="#2f6bff" stroke-width="2.5"><rect x="8" y="35" width="88" height="50" rx="8"/><rect x="112" y="35" width="88" height="50" rx="8"/><rect x="216" y="35" width="88" height="50" rx="8"/><rect x="320" y="35" width="88" height="50" rx="8"/><rect x="424" y="35" width="88" height="50" rx="8"/></g><g fill="currentColor" font-size="11" font-weight="600" text-anchor="middle"><text x="52" y="64">Plan</text><text x="156" y="64">Votre OK</text><text x="260" y="64">Conversion</text><text x="364" y="55">Captures</text><text x="364" y="70">comparées</text><text x="468" y="55">Drapeau</text><text x="468" y="70">de fonction</text></g><g stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"><path d="M98 60h12M202 60h12M306 60h12M410 60h12"/></g></svg><figcaption>Flux simplifié d'une migration : vous validez le plan avant toute modification.</figcaption></figure>
+
+<h2>Déployer sans casser</h2>
+<p>Compose et Views <a href="https://developer.android.com/develop/ui/compose/migrate/interoperability-apis" target="_blank" rel="noopener">cohabitent</a> : migrez un écran à la fois. Google propose deux voies : placer l'écran Compose derrière un drapeau de fonction (le XML reste en repli) ou remplacer directement la mise en page, l'agent nettoyant alors le XML. Pour un client, la première est plus prudente :</p>
+<pre><code>// Exemple illustratif
+if (flags.isEnabled("compose_settings")) {
+    SettingsScreen()      // nouvel écran Compose
+} else {
+    LegacySettingsView()  // XML conservé en repli
+}</code></pre>
+
+<h2>Quoi relire dans le plan</h2>
+<p>Le plan est l'étape qui vaut le plus votre temps. Vérifiez comment l'état migre (un <code>ViewModel</code> existant doit rester la source de vérité, pas être dupliqué dans le composable), si les écrans à dessin personnalisé ou animés sont traités à part, et si les chaînes, les descriptions de contenu et les libellés d'accessibilité sont repris tels quels. Ajoutez vos commentaires directement dans le plan : l'agent est conçu pour les intégrer avant de modifier quoi que ce soit. Ce travail de relecture est le même que pour le code d'un collègue débutant, et c'est une bonne chose.</p>
+
+<h2>Pièges à surveiller</h2>
+<ul>
+<li><strong>Tout migrer d'un coup.</strong> Google suggère de commencer par deux ou trois écrans autonomes, comme les réglages ou « À propos ».</li>
+<li><strong>Faire confiance aux captures seules.</strong> Elles ne couvrent ni le lecteur d'écran, ni la rotation, ni les grandes polices : testez-les à la main.</li>
+<li><strong>Sauter la révision.</strong> Le résultat est du Kotlin dans votre dépôt; il passe par la même revue de code et la même intégration continue.</li>
+<li><strong>Ignorer les conventions.</strong> Comparez le résultat à votre système de design avant d'étendre.</li>
+<li><strong>Oublier le changement d'agent.</strong> Selon Google, après le 17 décembre 2026, Gemini sera retiré des paramètres de fournisseur de l'agent intégré, qui passe à l'agent Antigravity; les modèles locaux comme Gemma restent possibles.</li>
+</ul>
+
+<h2>Plan pour la semaine</h2>
+<ol>
+<li>Installer Android Studio Rabbit 3 et choisir l'agent dans <em>Settings &gt; Tools &gt; AI &gt; Agents</em>.</li>
+<li>Choisir deux écrans simples et lancer la migration en mode plan.</li>
+<li>Lire le rapport d'audit visuel, puis tester l'accessibilité à la main.</li>
+<li>Livrer derrière un drapeau et mesurer les plantages avant d'élargir.</li>
+</ol>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://developer.android.com/blog/posts/migrate-views-ui-to-jetpack-compose" target="_blank" rel="noopener">Android Developers Blog — Migrate your Views UI to Jetpack Compose with Android Studio</a></li>
+<li><a href="https://developer.android.com/develop/ui/compose/first" target="_blank" rel="noopener">Android Developers — Compose first</a></li>
+<li><a href="https://developer.android.com/develop/ui/compose/migrate/interoperability-apis" target="_blank" rel="noopener">Android Developers — Interoperability APIs</a></li>
+<li><a href="https://developer.android.com/studio" target="_blank" rel="noopener">Android Studio — téléchargement</a></li>
+</ul>
+
+<h2>À lire aussi</h2>
+<ul>
+<li><a href="/blog/ia-assistant-programmation/">Assistant IA de programmation : comment bien l'utiliser</a></li>
+<li><a href="/blog/claude-code-permissions-hooks-equipe/">Claude Code en équipe : permissions, hooks et nouveautés</a></li>
+<li><a href="/blog/">Tous les articles du blog</a></li>
+</ul>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 KallisteSoft inc. · <a href="tel:+14389239562">438-923-9562</a></span>
+    <nav>
+      <a href="/brick-shatter/">Brick Shatter</a>
+      <a href="/block-daily/">Block Daily</a>
+      <a href="/unarrow/">Unarrow</a>
+      <a href="/void-raid/">Void Raid</a>
+      <a href="/neon-pop/">Neon Pop</a>
+      <a href="/neon-snake/">Neon Snake</a>
+      <a href="/neon-stack/">Neon Stack</a>
+      <a href="/audit-equipe/">Audit d'équipe</a>
+      <a href="/confidentialite/">Confidentialité</a>
+      <a href="/a-propos/">À propos</a>
+      <a href="https://www.instagram.com/kallistesoft/" rel="noopener" target="_blank">Instagram</a>
+      <a href="https://www.tiktok.com/@kallistesoft" rel="noopener" target="_blank">TikTok</a>
+      <a href="mailto:contact@kallistesoft.ca">Contact</a>
+      <a href="/en/" hreflang="en">English</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
