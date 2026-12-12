@@ -21,5 +21,8 @@ for url in $(grep -oE '<loc>[^<]+</loc>' sitemap.xml | sed -E 's#<loc>https://ka
   case "$url" in ""|*/) path="${path}index.html" ;; esac
   [ -f "$path" ] || { echo "FAIL sitemap.xml lists a missing page: /$url"; fail=1; }
 done
+for f in $(grep -rL --include="*.html" "rel=\"canonical\"" . | grep -v "^\./404\.html$" | grep -v "^\./node_modules/"); do
+  echo "FAIL $f has no <link rel=\"canonical\"> (tracking-parameter URLs become duplicates in Search Console)"; fail=1
+done
 [ "$fail" = 0 ] && echo "check: all passed"
 exit "$fail"
