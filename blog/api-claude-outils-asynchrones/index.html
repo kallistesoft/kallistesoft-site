@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API Claude : les outils asynchrones pour les tâches longues — Kallistesoft</title>
+<meta name="description" content="Comment répondre tout de suite à un outil lent, laisser Claude continuer et envoyer le résultat plus tard, avec les précautions de sécurité.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" hreflang="fr-CA" href="https://kallistesoft.ca/blog/api-claude-outils-asynchrones/">
+<link rel="alternate" hreflang="en-CA" href="https://kallistesoft.ca/en/blog/claude-api-async-tools/">
+<link rel="canonical" href="https://kallistesoft.ca/blog/api-claude-outils-asynchrones/">
+<meta property="og:title" content="API Claude : les outils asynchrones pour les tâches longues">
+<meta property="og:description" content="Comment répondre tout de suite à un outil lent, laisser Claude continuer et envoyer le résultat plus tard, avec les précautions de sécurité.">
+<meta property="og:url" content="https://kallistesoft.ca/blog/api-claude-outils-asynchrones/">
+<meta name="theme-color" content="#060d24" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=20261128">
+<script src="/assets/site.js?v=20261113" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"API Claude : les outils asynchrones pour les tâches longues","datePublished":"2026-12-15","author":{"@type":"Organization","name":"Kallistesoft","url":"https://kallistesoft.ca/"},"publisher":{"@type":"Organization","name":"Kallistesoft"},"inLanguage":"fr-CA","mainEntityOfPage":"https://kallistesoft.ca/blog/api-claude-outils-asynchrones/"}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Kallistesoft, accueil"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#2f6bff"/><path d="M11 14V34M23 14 11 25.5M15 21.5 24 34M37 16.5C35.6 14.7 34 14 32.2 14 29.7 14 28 15.6 28 17.7 28 22.6 37 20.8 37 27.6 37 31.6 34.8 34 31.8 34 29.8 34 28.2 33.1 27 31.4" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>kalliste<span>soft</span></span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="hide-sm" href="/#services">Services</a>
+      <a class="hide-sm" href="/#realisations">Réalisations</a>
+      <a class="hide-sm" href="/#jeux">Jeux</a>
+      <a class="hide-sm" href="/#approche">Approche</a>
+      <a class="hide-sm" href="/audit-equipe/">Équipes</a>
+      <a class="hide-sm" href="/blog/">Blog</a>
+      <a class="lang" href="/en/blog/claude-api-async-tools/" hreflang="en" lang="en">EN</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Changer de thème" data-to-light="Passer au thème clair" data-to-dark="Passer au thème sombre"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    <a class="btn btn-primary btn-sm" href="/#contact">Contact</a>
+  </div>
+</header>
+
+<main class="legal">
+<h1>API Claude : les outils asynchrones pour les tâches longues</h1>
+<p class="updated">Par <a href="/a-propos/">Kallistesoft</a> · <time datetime="2026-12-15">15 décembre 2026</time> · Lecture : 3 min</p>
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 400 220" style="width:100%;height:auto;max-height:240px" role="img" aria-label="Illustration : une tâche longue qui s&#x27;exécute pendant que la conversation continue"><title>Illustration : une tâche longue qui s&#x27;exécute pendant que la conversation continue</title><rect x="40" y="40" width="130" height="40" rx="8" fill="#2f6bff"/><rect x="40" y="90" width="130" height="40" rx="8" fill="#2f6bff" opacity=".6"/><path d="M190 60h60M190 110h20" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="270" cy="110" r="10" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="4 5"/><rect x="260" y="40" width="110" height="40" rx="8" fill="none" stroke="currentColor" stroke-width="4"/><path d="M40 170h330" stroke="currentColor" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/></svg><figcaption>Illustration : une tâche longue qui s&#x27;exécute pendant que la conversation continue</figcaption></figure>
+<p>Information vérifiée le 15 décembre 2026 dans la documentation d'Anthropic. Votre agent lance une suite de tests qui dure quatre minutes, puis l'utilisateur pose une question simple. Sans mécanisme particulier, Claude ne peut rien faire d'autre avant la fin des tests. Les outils asynchrones de l'API Messages, annoncés dans les <a href="https://platform.claude.com/docs/en/release-notes/overview" target="_blank" rel="noopener">notes de version</a> du 9 décembre 2026, règlent ce cas précis.</p>
+<h2>Le principe</h2>
+<p>Selon la <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools" target="_blank" rel="noopener">documentation</a>, votre application répond tout de suite à l'appel d'outil lent avec un résultat « en cours », Claude continue de travailler (autres outils, message à l'utilisateur), puis vous envoyez le vrai résultat plus tard. L'API ne garde aucune connexion ouverte et ne chronomètre rien : c'est votre application qui exécute le travail, suit les appels en cours et attend.</p>
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 386 140" style="width:100%;height:auto;" role="img" aria-label="Appel d&#x27;outil lent, résultat « running », attente, puis résultat final"><title>Appel d&#x27;outil lent, résultat « running », attente, puis résultat final</title><rect x="10" y="40" width="84" height="60" rx="8" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="52.0" y="65" text-anchor="middle" font-size="10.5" font-weight="600" fill="currentColor">Claude appelle</text><text x="52.0" y="79" text-anchor="middle" font-size="10.5" font-weight="600" fill="currentColor">l’outil lent</text><path d="M95 70h8" stroke="currentColor" stroke-width="2"/><rect x="104" y="40" width="84" height="60" rx="8" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="146.0" y="65" text-anchor="middle" font-size="10.5" font-weight="600" fill="currentColor">Réponse</text><text x="146.0" y="79" text-anchor="middle" font-size="10.5" font-weight="600" fill="currentColor">status: running</text><path d="M189 70h8" stroke="currentColor" stroke-width="2"/><rect x="198" y="40" width="84" height="60" rx="8" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="240.0" y="65" text-anchor="middle" font-size="10.5" font-weight="600" fill="currentColor">Claude travaille</text><text x="240.0" y="79" text-anchor="middle" font-size="10.5" font-weight="600" fill="currentColor">ou attend</text><path d="M283 70h8" stroke="currentColor" stroke-width="2"/><rect x="292" y="40" width="84" height="60" rx="8" fill="#2f6bff" stroke="#2f6bff" stroke-width="2.5"/><text x="334.0" y="65" text-anchor="middle" font-size="10.5" font-weight="600" fill="#fff">Résultat</text><text x="334.0" y="79" text-anchor="middle" font-size="10.5" font-weight="600" fill="#fff">final envoyé</text></svg><figcaption>Appel d&#x27;outil lent, résultat « running », attente, puis résultat final</figcaption></figure>
+<h2>Mise en place</h2>
+<p>Il faut un modèle compatible (la page liste notamment Sonnet 5.5, Opus 5.5 et Haiku 5.5) et l'outil d'attente, déclaré dans <code>tools</code> à chaque requête de la conversation, selon la <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/make-tool-calls-async" target="_blank" rel="noopener">page de mise en œuvre</a> :</p>
+<pre><code>{ "type": "wait_20261101", "name": "wait", "max_wait_seconds": 600 }</code></pre>
+<p>Ensuite, répondez au premier appel avec :</p>
+<pre><code>{ "type": "tool_result", "tool_use_id": "toolu_01",
+  "content": "Job 12 démarré. Les tests sont en cours.",
+  "status": "running" }</code></pre>
+<p>Quand les tests se terminent, envoyez un second <code>tool_result</code> pour le même identifiant, sans <code>status</code> (résultat final). Pour vérifier le support dans le code, lisez <code>capabilities.async_tools.supported</code> dans l'API des modèles.</p>
+<h2>Les règles à respecter</h2>
+<ul>
+<li>Seuls les outils personnalisés peuvent être asynchrones, pas les outils serveur, le connecteur MCP ni l'outil bash d'Anthropic. Donnez un outil personnalisé à votre agent pour les commandes lentes.</li>
+<li>La documentation précise que <code>max_wait_seconds</code> n'est pas appliqué par l'API : fixez votre propre limite.</li>
+<li>Attendez une réponse de Claude entre deux résultats d'un même appel, et ne gardez qu'un résultat par appel dans chaque message.</li>
+<li>Gardez la définition de l'outil dans toutes les requêtes suivantes, sinon l'API renvoie une erreur 400.</li>
+<li>Claude peut terminer son tour pendant qu'un appel court : continuez la boucle jusqu'à ce qu'aucun appel ne soit en cours.</li>
+</ul>
+<h2>Le piège de sécurité</h2>
+<p>La page sur la <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-async-tool-output-safely" target="_blank" rel="noopener">sécurité des sorties asynchrones</a> avertit qu'un texte venu de l'extérieur (courriel, billet, journal de compilation) peut se faire passer pour le résultat d'un appel. Principes retenus :</p>
+<ul>
+<li>Pour une étape risquée (déploiement, remboursement), appliquez l'approbation dans <strong>votre code</strong>, pas dans l'interprétation de Claude. L'exemple de la documentation : un outil <code>issue_refund</code> ne reçoit qu'un identifiant et renvoie <code>failed</code> s'il n'y a pas d'approbation enregistrée.</li>
+<li>Traitez toute sortie d'outil comme non fiable et indiquez sa provenance.</li>
+<li>Un message ne contenant que des résultats tardifs n'est pas l'approbation de l'utilisateur.</li>
+</ul>
+<h2>Quand s'en passer</h2>
+<p>Pour un outil qui répond en quelques secondes, la documentation recommande un résultat ordinaire : envoyer le résultat plus tard coûte généralement une requête supplémentaire. Les outils asynchrones sont pour les tâches de plusieurs minutes : tests, compilations, travaux sur un autre système.</p>
+<h2>Exemple en trois requêtes</h2>
+<p>La documentation décrit un agent de programmation avec un outil <code>run_tests</code> de quatre minutes. Requête 1 : la tâche de l'utilisateur, et Claude appelle l'outil. Requête 2 : votre résultat « running »; Claude annonce que les tests tournent, puis appelle <code>wait</code>. Requête 3, à la fin des tests : la réponse à <code>wait</code> (« A result arrived. ») et le résultat final de l'outil. Entre les requêtes 2 et 3, votre application laisse l'appel <code>wait</code> sans réponse jusqu'à la fin des tests, à l'arrivée d'un message de l'utilisateur ou à votre propre limite de temps.</p>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools" target="_blank" rel="noopener">Claude Docs — Async tools</a></li>
+<li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/make-tool-calls-async" target="_blank" rel="noopener">Claude Docs — Make tool calls async</a></li>
+<li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-async-tool-output-safely" target="_blank" rel="noopener">Claude Docs — Handle async tool output safely</a></li>
+<li><a href="https://platform.claude.com/docs/en/release-notes/overview" target="_blank" rel="noopener">Claude Docs — Release notes</a></li>
+</ul>
+<h2>À lire aussi</h2>
+<ul>
+<li><a href="/blog/integrer-llm-application/">Ajouter une fonction d&#x27;IA à votre application</a></li>
+<li><a href="/blog/claude-api-cache-de-prompt/">Réduire la facture de l&#x27;API Claude avec le cache de prompt</a></li>
+<li><a href="/blog/">Tous les articles du blogue</a></li>
+</ul>
+</main>
+
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 KallisteSoft inc. · <a href="tel:+14389239562">438-923-9562</a></span>
+    <nav>
+      <a href="/brick-shatter/">Brick Shatter</a>
+      <a href="/block-daily/">Block Daily</a>
+      <a href="/unarrow/">Unarrow</a>
+      <a href="/void-raid/">Void Raid</a>
+      <a href="/neon-pop/">Neon Pop</a>
+      <a href="/neon-snake/">Neon Snake</a>
+      <a href="/neon-stack/">Neon Stack</a>
+      <a href="/audit-equipe/">Audit d'équipe</a>
+      <a href="/confidentialite/">Confidentialité</a>
+      <a href="/a-propos/">À propos</a>
+      <a href="https://www.instagram.com/kallistesoft/" rel="noopener" target="_blank">Instagram</a>
+      <a href="https://www.tiktok.com/@kallistesoft" rel="noopener" target="_blank">TikTok</a>
+      <a href="mailto:contact@kallistesoft.ca">Contact</a>
+      <a href="/en/" hreflang="en">English</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

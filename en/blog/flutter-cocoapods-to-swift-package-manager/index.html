@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flutter 3.50: Moving From CocoaPods to Swift Package Manager — Kallistesoft</title>
+<meta name="description" content="What changed in Flutter 3.50, how to migrate your iOS and macOS apps to Swift Package Manager, and the pitfalls to avoid.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" hreflang="fr-CA" href="https://kallistesoft.ca/blog/flutter-3-50-cocoapods-vers-swift-package-manager/">
+<link rel="alternate" hreflang="en-CA" href="https://kallistesoft.ca/en/blog/flutter-cocoapods-to-swift-package-manager/">
+<link rel="canonical" href="https://kallistesoft.ca/en/blog/flutter-cocoapods-to-swift-package-manager/">
+<meta property="og:title" content="Flutter 3.50: Moving From CocoaPods to Swift Package Manager">
+<meta property="og:description" content="What changed in Flutter 3.50, how to migrate your iOS and macOS apps to Swift Package Manager, and the pitfalls to avoid.">
+<meta property="og:url" content="https://kallistesoft.ca/en/blog/flutter-cocoapods-to-swift-package-manager/">
+<meta name="theme-color" content="#060d24" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=20261128">
+<script src="/assets/site.js?v=20261113" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Flutter 3.50: Moving From CocoaPods to Swift Package Manager","datePublished":"2026-12-15","author":{"@type":"Organization","name":"Kallistesoft","url":"https://kallistesoft.ca/"},"publisher":{"@type":"Organization","name":"Kallistesoft"},"inLanguage":"en-CA","mainEntityOfPage":"https://kallistesoft.ca/en/blog/flutter-cocoapods-to-swift-package-manager/"}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/en/" aria-label="Kallistesoft, home"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#2f6bff"/><path d="M11 14V34M23 14 11 25.5M15 21.5 24 34M37 16.5C35.6 14.7 34 14 32.2 14 29.7 14 28 15.6 28 17.7 28 22.6 37 20.8 37 27.6 37 31.6 34.8 34 31.8 34 29.8 34 28.2 33.1 27 31.4" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>kalliste<span>soft</span></span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a class="hide-sm" href="/en/#services">Services</a>
+      <a class="hide-sm" href="/en/#work">Work</a>
+      <a class="hide-sm" href="/en/#games">Games</a>
+      <a class="hide-sm" href="/en/#approach">Approach</a>
+      <a class="hide-sm" href="/en/team-audit/">Teams</a>
+      <a class="hide-sm" href="/en/blog/">Blog</a>
+      <a class="lang" href="/blog/flutter-3-50-cocoapods-vers-swift-package-manager/" hreflang="fr" lang="fr">FR</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Change theme" data-to-light="Switch to light theme" data-to-dark="Switch to dark theme"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    <a class="btn btn-primary btn-sm" href="/en/#contact">Contact</a>
+  </div>
+</header>
+
+<main class="legal">
+<h1>Flutter 3.50: Moving From CocoaPods to Swift Package Manager</h1>
+<p class="updated">By <a href="/en/about/">Kallistesoft</a> · <time datetime="2026-12-15">December 15, 2026</time> · 3 min read</p>
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 400 220" style="width:100%;height:auto;max-height:240px" role="img" aria-label="Illustration: an old dependency manager replaced by a new one"><title>Illustration: an old dependency manager replaced by a new one</title><rect x="40" y="50" width="120" height="120" rx="16" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="10 8"/><path d="M175 110h60" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M225 98l14 12-14 12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="250" y="50" width="120" height="120" rx="16" fill="#2f6bff"/><path d="M280 110l22 22 44-44" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>Illustration: an old dependency manager replaced by a new one</figcaption></figure>
+<p>Information checked on December 15, 2026 in the official Flutter blog and documentation. If you ship an iOS or macOS app built with Flutter, there is a change in your build chain: CocoaPods is being phased out in favour of Swift Package Manager (SwiftPM).</p>
+<h2>What changed</h2>
+<p>Flutter 3.50 and Dart 3.14 were announced on November 11, 2026 (see the <a href="https://flutter.dev/blog/whats-new-in-flutter-3-50" target="_blank" rel="noopener">release post</a>). According to that post, the CocoaPods trunk becomes read-only in December 2026; the <a href="https://docs.flutter.dev/packages-and-plugins/swift-package-manager/for-app-developers" target="_blank" rel="noopener">SwiftPM documentation page</a> gives the date as December 2, 2026. In other words, it has already happened.</p>
+<ul>
+<li>SwiftPM has been on by default since Flutter 3.44.</li>
+<li>Since 3.50, turning it off prints a warning on every Flutter CLI command.</li>
+<li>A future release will remove the opt-out flag, and eventually the CocoaPods fallback.</li>
+</ul>
+<p>For now, Flutter automatically falls back to CocoaPods for any plugin that does not yet support SwiftPM. That safety net is temporary.</p>
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 386 140" style="width:100%;height:auto;" role="img" aria-label="The migration path: upgrade, check plugins, remove CocoaPods, validate"><title>The migration path: upgrade, check plugins, remove CocoaPods, validate</title><rect x="10" y="40" width="84" height="60" rx="8" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="52.0" y="65" text-anchor="middle" font-size="10.5" font-weight="600" fill="currentColor">Upgrade</text><text x="52.0" y="79" text-anchor="middle" font-size="10.5" font-weight="600" fill="currentColor">Flutter 3.50</text><path d="M95 70h8" stroke="currentColor" stroke-width="2"/><rect x="104" y="40" width="84" height="60" rx="8" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="146.0" y="65" text-anchor="middle" font-size="10.5" font-weight="600" fill="currentColor">Check</text><text x="146.0" y="79" text-anchor="middle" font-size="10.5" font-weight="600" fill="currentColor">plugins</text><path d="M189 70h8" stroke="currentColor" stroke-width="2"/><rect x="198" y="40" width="84" height="60" rx="8" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="240.0" y="65" text-anchor="middle" font-size="10.5" font-weight="600" fill="currentColor">Remove</text><text x="240.0" y="79" text-anchor="middle" font-size="10.5" font-weight="600" fill="currentColor">CocoaPods</text><path d="M283 70h8" stroke="currentColor" stroke-width="2"/><rect x="292" y="40" width="84" height="60" rx="8" fill="#2f6bff" stroke="#2f6bff" stroke-width="2.5"/><text x="334.0" y="65" text-anchor="middle" font-size="10.5" font-weight="600" fill="#fff">Validate</text><text x="334.0" y="79" text-anchor="middle" font-size="10.5" font-weight="600" fill="#fff">flutter run</text></svg><figcaption>The migration path: upgrade, check plugins, remove CocoaPods, validate</figcaption></figure>
+<h2>Migrate in six steps</h2>
+<ol>
+<li>Upgrade with <code>flutter upgrade</code>.</li>
+<li>If you turned SwiftPM off to work around a build problem, turn it back on and test: <code>flutter config --enable-swift-package-manager</code> (and remove <code>enable-swift-package-manager: false</code> from <code>pubspec.yaml</code> if it is there).</li>
+<li>Run the app. In Xcode, confirm that the “Run Prepare Flutter Framework Script” pre-action runs.</li>
+<li>Check each plugin on pub.dev or in its repository: the docs do not offer a command to test SwiftPM support. Plugin authors have their own <a href="https://docs.flutter.dev/packages-and-plugins/swift-package-manager/for-plugin-authors" target="_blank" rel="noopener">guide</a>.</li>
+<li>Only if every plugin is compatible, remove CocoaPods:</li>
+</ol>
+<pre><code>cd ios
+pod deintegrate
+cd ..
+# delete ios/Podfile, Podfile.lock, Pods/, .symlinks/
+flutter clean &amp;&amp; flutter pub get &amp;&amp; flutter run</code></pre>
+<p>Also delete the <code>#include</code> lines that point to CocoaPods in <code>ios/Flutter/Debug.xcconfig</code> and <code>Release.xcconfig</code>. Do the same under <code>macos/</code>.</p>
+<h2>Other 3.50 changes worth knowing</h2>
+<table>
+<thead><tr><th>Area</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td>Material and Cupertino</td><td>The <code>flutter/material.dart</code> and <code>cupertino.dart</code> imports are deprecated. Run <code>dart fix --apply --code=migrate_design_widgets</code>.</td></tr>
+<tr><td>Web</td><td>Wasm runs in Safari 26.2+ and Firefox 147+ on opt-in (<code>wasmAllowList</code>). <code>dart:html</code>, <code>dart:js</code> and <code>package:js</code> are deprecated.</td></tr>
+<tr><td>Android</td><td>New projects: Gradle 9.5.0, Android Gradle Plugin 9.3.1, Kotlin Gradle Plugin 2.4.20, Java 17 minimum.</td></tr>
+<tr><td>Intel Macs</td><td>No longer tested; the CLI warns. A future release will require Apple Silicon.</td></tr>
+</tbody>
+</table>
+<h2>Common pitfalls</h2>
+<ul>
+<li><strong>“requires minimum platform version” error</strong>: a plugin needs a newer iOS version. Raise “Minimum Deployments” in Xcode, then run <code>flutter build ios --config-only</code>.</li>
+<li><strong>Hand-edited Podfile</strong>: the docs say to remove those edits manually before deleting CocoaPods.</li>
+<li><strong>Pre-action missing on a flavor</strong>: check the scheme of every variant.</li>
+<li><strong>Automatic integration fails</strong>: a manual integration exists, adding the <code>FlutterGeneratedPluginSwiftPackage</code> folder in Xcode.</li>
+</ul>
+<h2>What to do this week</h2>
+<p>For a small team, set aside a dedicated slot on a branch, with a test build on a real device before you publish. Write down the plugins that still depend on CocoaPods: those are the ones to watch or replace.</p>
+<h2>iOS bonus</h2>
+<p>The release post also reports touch latency cut by 16 ms on 60 Hz devices and 8 ms on 120 Hz (ProMotion) ones, and the native binding generators (FFIgen for Objective-C, JNIgen for Java and Kotlin) are now stable. None of this is mandatory, but it is a good reason to upgrade at the same time.</p>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://flutter.dev/blog/whats-new-in-flutter-3-50" target="_blank" rel="noopener">Flutter — What's new in Flutter 3.50</a></li>
+<li><a href="https://docs.flutter.dev/packages-and-plugins/swift-package-manager/for-app-developers" target="_blank" rel="noopener">Flutter — Swift Package Manager for app developers</a></li>
+<li><a href="https://docs.flutter.dev/packages-and-plugins/swift-package-manager/for-plugin-authors" target="_blank" rel="noopener">Flutter — Swift Package Manager for plugin authors</a></li>
+</ul>
+<h2>Related reading</h2>
+<ul>
+<li><a href="/en/blog/flutter-vs-native/">Flutter or native: how to choose</a></li>
+<li><a href="/en/blog/ios-27-sdk-april-2027/">iOS 27: the SDK required from April 2027</a></li>
+<li><a href="/en/blog/">All blog articles</a></li>
+</ul>
+</main>
+
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 KallisteSoft inc. · <a href="tel:+14389239562">438-923-9562</a></span>
+    <nav>
+      <a href="/en/brick-shatter/">Brick Shatter</a>
+      <a href="/en/block-daily/">Block Daily</a>
+      <a href="/en/unarrow/">Unarrow</a>
+      <a href="/en/void-raid/">Void Raid</a>
+      <a href="/en/neon-pop/">Neon Pop</a>
+      <a href="/en/neon-snake/">Neon Snake</a>
+      <a href="/en/neon-stack/">Neon Stack</a>
+      <a href="/en/team-audit/">Team audit</a>
+      <a href="/en/privacy/">Privacy</a>
+      <a href="/en/about/">About</a>
+      <a href="https://www.instagram.com/kallistesoft/" rel="noopener" target="_blank">Instagram</a>
+      <a href="https://www.tiktok.com/@kallistesoft" rel="noopener" target="_blank">TikTok</a>
+      <a href="mailto:contact@kallistesoft.ca">Contact</a>
+      <a href="/" hreflang="fr">Français</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
