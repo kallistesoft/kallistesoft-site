@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /canimmikit/audio/
 
 Sitemap: https://kallistesoft.ca/sitemap.xml
