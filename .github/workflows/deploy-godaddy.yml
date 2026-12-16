@@ -18,6 +18,12 @@ jobs:
           mkdir site
           rsync -a --exclude site --exclude .git --exclude .github --exclude README.md --exclude tools \
             --exclude CNAME --exclude .nojekyll ./ site/
+      # CanImmiKit audio gate (.htaccess): the app's access value comes from a repo secret, never the public repo.
+      # Left as the placeholder when the secret is missing, which refuses every download (fails closed).
+      - env:
+          ACCESS: ${{ secrets.CANIMMIKIT_AUDIO_ACCESS }}
+        run: |
+          if [ -n "$ACCESS" ]; then sed -i "s/__CANIMMIKIT_AUDIO_ACCESS__/$ACCESS/" site/.htaccess; fi
       - uses: actions/upload-artifact@v4
         with:
           name: site
