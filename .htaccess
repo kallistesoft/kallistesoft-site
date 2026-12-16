@@ -78,3 +78,15 @@ RewriteRule ^(en/)?neon-breaker(/.*)?$ https://kallistesoft.ca/$1brick-shatter/ 
 <Files "stats-lib.php">
   Require all denied
 </Files>
+
+# CanImmiKit listening clips (canimmikit repo DECISIONS D137): HE-AAC files named <clip id>-<script hash>.m4a, so
+# a changed clip gets a new name and every file can be cached for good. The app downloads them; not for search.
+<IfModule mod_mime.c>
+  AddType audio/mp4 .m4a
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "^ld-[a-z]-[0-9]{3}-[0-9a-f]{16}\.m4a$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+    Header set X-Robots-Tag "noindex"
+  </FilesMatch>
+</IfModule>
