@@ -5,6 +5,13 @@ ErrorDocument 404 /404.html
 # http:// and www. → https://kallistesoft.ca (GitHub Pages used to do this;
 # cPanel's Force HTTPS switch doesn't cover this domain).
 RewriteEngine On
+
+# CanImmiKit listening clips: only the app may download them (canimmikit repo D140). The deploy writes the app's
+# access value in place of the placeholder (repo secret CANIMMIKIT_AUDIO_ACCESS); without the secret the
+# placeholder stays and every download is refused.
+RewriteCond %{REQUEST_URI} ^/canimmikit/audio/
+RewriteCond %{HTTP:X-CanImmiKit-Audio} !^__CANIMMIKIT_AUDIO_ACCESS__$
+RewriteRule ^ - [F,L]
 RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} ^www\.kallistesoft\.ca$ [NC]
 RewriteRule ^ https://kallistesoft.ca%{REQUEST_URI} [R=301,L]
@@ -79,14 +86,12 @@ RewriteRule ^(en/)?neon-breaker(/.*)?$ https://kallistesoft.ca/$1brick-shatter/ 
   Require all denied
 </Files>
 
-# CanImmiKit listening clips (canimmikit repo DECISIONS D137): HE-AAC files named <clip id>-<script hash>.m4a, so
-# a changed clip gets a new name and every file can be cached for good. The app downloads them; not for search.
-<IfModule mod_mime.c>
-  AddType audio/mp4 .m4a
-</IfModule>
+# CanImmiKit listening clips (canimmikit repo DECISIONS D137, D140): AES-encrypted files named
+# <clip id>-<hash>.bin, so a changed clip gets a new name and every file can be cached for good (privately: the
+# download needs the app's header). Not for search.
 <IfModule mod_headers.c>
-  <FilesMatch "^ld-[a-z]-[0-9]{3}-[0-9a-f]{16}\.m4a$">
-    Header set Cache-Control "public, max-age=31536000, immutable"
+  <FilesMatch "^ld-[a-z]-[0-9]{3}-[0-9a-f]{16}\.bin$">
+    Header set Cache-Control "private, max-age=31536000, immutable"
     Header set X-Robots-Tag "noindex"
   </FilesMatch>
 </IfModule>
