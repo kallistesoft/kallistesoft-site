@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Android CLI et skills : donner à votre agent IA des outils Android officiels — Kallistesoft</title>
+<meta name="description" content="Ce que la mise à jour du 15 décembre 2026 d'Android CLI ajoute (previews Compose, Crashlytics, profilage), 40 skills et un essai prudent.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" hreflang="fr-CA" href="https://kallistesoft.ca/blog/android-cli-agents-ia-skills-compose/">
+<link rel="alternate" hreflang="en-CA" href="https://kallistesoft.ca/en/blog/android-cli-ai-agents-skills-compose/">
+<link rel="canonical" href="https://kallistesoft.ca/blog/android-cli-agents-ia-skills-compose/">
+<meta property="og:title" content="Android CLI et skills : donner à votre agent IA des outils Android officiels">
+<meta property="og:description" content="Ce que la mise à jour du 15 décembre 2026 d'Android CLI ajoute (previews Compose, Crashlytics, profilage), 40 skills et un essai prudent.">
+<meta property="og:url" content="https://kallistesoft.ca/blog/android-cli-agents-ia-skills-compose/">
+<meta name="theme-color" content="#060d24" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=20261128">
+<script src="/assets/site.js?v=20261113" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Android CLI et skills : donner à votre agent IA des outils Android officiels","datePublished":"2026-12-17","author":{"@type":"Organization","name":"Kallistesoft","url":"https://kallistesoft.ca/"},"publisher":{"@type":"Organization","name":"Kallistesoft"},"inLanguage":"fr-CA","mainEntityOfPage":"https://kallistesoft.ca/blog/android-cli-agents-ia-skills-compose/"}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Kallistesoft, accueil"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#2f6bff"/><path d="M11 14V34M23 14 11 25.5M15 21.5 24 34M37 16.5C35.6 14.7 34 14 32.2 14 29.7 14 28 15.6 28 17.7 28 22.6 37 20.8 37 27.6 37 31.6 34.8 34 31.8 34 29.8 34 28.2 33.1 27 31.4" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>kalliste<span>soft</span></span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="hide-sm" href="/#services">Services</a>
+      <a class="hide-sm" href="/#realisations">Réalisations</a>
+      <a class="hide-sm" href="/#jeux">Jeux</a>
+      <a class="hide-sm" href="/#approche">Approche</a>
+      <a class="hide-sm" href="/audit-equipe/">Équipes</a>
+      <a class="hide-sm" href="/blog/">Blog</a>
+      <a class="lang" href="/en/blog/android-cli-ai-agents-skills-compose/" hreflang="en" lang="en">EN</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Changer de thème" data-to-light="Passer au thème clair" data-to-dark="Passer au thème sombre"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    <a class="btn btn-primary btn-sm" href="/#contact">Contact</a>
+  </div>
+</header>
+
+<main class="legal">
+<h1>Android CLI et skills : donner à votre agent IA des outils Android officiels</h1>
+<p class="updated">Par <a href="/a-propos/">Kallistesoft</a> · <time datetime="2026-12-17">17 décembre 2026</time> · Lecture : 3 min</p>
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 400 220" style="width:100%;height:auto;max-height:240px" role="img" aria-label="Illustration : un terminal, un agent et un écran d'application"><title>Illustration : un terminal, un agent et un écran d'application</title><rect x="40" y="50" width="120" height="120" rx="14" fill="none" stroke="currentColor" stroke-width="4"/><path d="M62 90l22 18-22 18" fill="none" stroke="#2f6bff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M96 128h34" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M168 110h50" stroke="#2f6bff" stroke-width="5" stroke-linecap="round"/><rect x="230" y="60" width="80" height="100" rx="14" fill="#2f6bff"/><rect x="244" y="78" width="52" height="8" rx="4" fill="#fff"/><rect x="244" y="96" width="36" height="8" rx="4" fill="#fff" opacity=".7"/><rect x="244" y="114" width="44" height="8" rx="4" fill="#fff" opacity=".7"/><circle cx="270" cy="142" r="6" fill="#fff"/><path d="M322 110h28" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg><figcaption>Illustration : un terminal, un agent et un écran d'application</figcaption></figure>
+<p>Information vérifiée le 17 décembre 2026 sur le blogue officiel des développeurs Android. Le 15 décembre, Google a publié une mise à jour d'<strong>Android CLI</strong>, une interface en ligne de commande conçue pour les agents IA, et élargi ses « skills » Android à plus de 40. Voici ce que ça change, et comment l'essayer sans perdre le contrôle de votre code.</p>
+
+<h2>Ce qui est nouveau</h2>
+<p>Selon <a href="https://developer.android.com/blog/posts/android-cli-skills-compose-previews-crashlytics-profiling" target="_blank" rel="noopener">l'annonce</a>, Android CLI donne à un agent (Claude Code, Codex, Antigravity ou autre) un accès direct à la chaîne d'outils Android, avec des commandes descriptives et des sorties structurées.</p>
+<table>
+<thead><tr><th>Commande</th><th>À quoi elle sert</th></tr></thead>
+<tbody>
+<tr><td><code>android preview</code></td><td>Lister et rendre des Compose Previews en PNG, sans émulateur ni IDE</td></tr>
+<tr><td><code>android signals</code></td><td>Amener les plantages et ANR de Firebase Crashlytics dans le contexte de l'agent</td></tr>
+<tr><td><code>android input</code></td><td>Toucher, défiler et saisir du texte avec des sélecteurs d'accessibilité (<code>text=Submit</code>)</td></tr>
+<tr><td><code>android profiler</code></td><td>Enregistrer des traces Perfetto et des vidages de tas JVM</td></tr>
+<tr><td><code>android analyze</code></td><td>Inspecter un .apk, .aab, .aar ou .jar (taille DEX, optimisations R8)</td></tr>
+<tr><td><code>android device remote</code> / <code>hub</code></td><td>Réserver un appareil réel; refléter vos appareils adb dans une fenêtre</td></tr>
+</tbody></table>
+<p>Google rapporte, d'après ses propres évaluations internes, des tâches d'interface jusqu'à 77 % plus rapides avec <code>android preview</code> et 25 % avec <code>android input</code>. Ce sont des chiffres du fabricant : mesurez sur votre projet.</p>
+
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 480 140" style="width:100%;height:auto;" role="img" aria-label="Un agent utilise Android CLI et des skills, puis vous relisez le résultat."><title>Un agent utilise Android CLI et des skills, puis vous relisez le résultat.</title><rect x="13" y="40" width="80" height="56" rx="8" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="53.0" y="65" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">Agent IA</text><text x="53.0" y="80" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">(votre choix)</text><path d="M94 68h10" stroke="currentColor" stroke-width="2"/><rect x="105" y="40" width="80" height="56" rx="8" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="145.0" y="65" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">Android CLI</text><text x="145.0" y="80" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">commandes</text><path d="M186 68h10" stroke="currentColor" stroke-width="2"/><rect x="197" y="40" width="80" height="56" rx="8" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="237.0" y="65" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">Skills</text><text x="237.0" y="80" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">guides officiels</text><path d="M278 68h10" stroke="currentColor" stroke-width="2"/><rect x="289" y="40" width="80" height="56" rx="8" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="329.0" y="65" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">Vérification</text><text x="329.0" y="80" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">preview, trace</text><path d="M370 68h10" stroke="currentColor" stroke-width="2"/><rect x="381" y="40" width="80" height="56" rx="8" fill="#2f6bff"/><text x="421.0" y="65" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">Vous</text><text x="421.0" y="80" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">relisez le diff</text></svg><figcaption>Un agent utilise Android CLI et des skills, puis vous relisez le résultat.</figcaption></figure>
+
+<h2>Les skills : un guide à jour pour l'agent</h2>
+<p>Un modèle ne connaît pas toujours les changements récents de la plateforme. Les <a href="https://developer.android.com/tools/agents/android-skills" target="_blank" rel="noopener">skills Android</a> l'appuient sur des consignes officielles. Deux exemples cités : <code>jetpack-compose-performance</code> (audit en sept catégories) et <code>play-policy-insights</code>, qui compare votre code, votre manifeste et vos SDK aux politiques de Google Play avant la soumission.</p>
+
+<h2>L'essayer en 15 minutes</h2>
+<pre><code>android update            # dernière version
+android init              # skill de base
+android skills list
+android skills add jetpack-compose-performance
+claude plugin marketplace add android/android-cli-plugin
+claude plugin install android-cli@android-cli-plugin</code></pre>
+<p>Les deux dernières lignes sont celles de la documentation pour Claude Code; Codex et Antigravity ont leur équivalent sur la <a href="https://developer.android.com/tools/agents/android-cli/agent-plugins" target="_blank" rel="noopener">page des plugins</a>. Demandez ensuite : « Audite cette app pour les problèmes de performance Compose », sur une branche à part.</p>
+
+<h2>Liste de contrôle et pièges</h2>
+<ul>
+<li><strong>Donnée de production</strong> : <code>android signals</code> expose des traces de pile et des événements de plantage. Vérifiez qui y a accès et ce qu'elles contiennent avant de les confier à un agent externe.</li>
+<li><strong>Appareils réels</strong> : <code>android device remote</code> passe par un projet Google Cloud. Confirmez lequel, et qui le paie, avant l'essai.</li>
+<li><strong>Un rendu n'est pas un test</strong> : une image de Preview ne remplace ni vos tests ni un essai sur un vrai téléphone.</li>
+<li><strong>Skills à jour</strong> : <code>android skills update --all</code> de temps en temps.</li>
+<li><strong>Relecture humaine</strong> : gardez les permissions de l'agent étroites et relisez chaque diff, comme pour tout code généré.</li>
+</ul>
+
+<h2>Notre avis</h2>
+<p>L'intérêt est concret : l'agent peut vérifier son travail visuellement et lire de vraies données de plantage, au lieu de deviner. Pour une petite équipe, commencez par <code>android preview</code> et l'audit de performance, deux usages à faible risque.</p>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://developer.android.com/blog/posts/android-cli-skills-compose-previews-crashlytics-profiling" target="_blank" rel="noopener">Android Developers Blog — what's new in Android CLI and skills (15 déc. 2026)</a></li>
+<li><a href="https://developer.android.com/tools/agents/android-skills" target="_blank" rel="noopener">Android Developers — Android skills</a></li>
+<li><a href="https://developer.android.com/tools/agents/android-cli/agent-plugins" target="_blank" rel="noopener">Android Developers — Agent plugins for Android CLI</a></li>
+<li><a href="https://developer.android.com/blog/posts/jetpack-compose-performance-skill-ai-agent" target="_blank" rel="noopener">Android Developers Blog — Compose performance avec un agent IA</a></li>
+</ul>
+
+<h2>À lire aussi</h2>
+<ul>
+<li><a href="/blog/ia-assistant-programmation/">Utiliser un assistant IA de programmation sans perdre le contrôle</a></li>
+<li><a href="/blog/android-studio-migrer-views-vers-compose/">Android Studio : migrer vos écrans XML vers Compose avec un agent IA</a></li>
+<li><a href="/blog/claude-code-permissions-hooks-equipe/">Claude Code en équipe : permissions, hooks et ce qui a changé cette semaine</a></li>
+<li><a href="/blog/">Tous les articles du blogue</a></li>
+</ul>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 KallisteSoft inc. · <a href="tel:+14389239562">438-923-9562</a></span>
+    <nav>
+      <a href="/brick-shatter/">Brick Shatter</a>
+      <a href="/block-daily/">Block Daily</a>
+      <a href="/unarrow/">Unarrow</a>
+      <a href="/void-raid/">Void Raid</a>
+      <a href="/neon-pop/">Neon Pop</a>
+      <a href="/neon-snake/">Neon Snake</a>
+      <a href="/neon-stack/">Neon Stack</a>
+      <a href="/audit-equipe/">Audit d'équipe</a>
+      <a href="/confidentialite/">Confidentialité</a>
+      <a href="/a-propos/">À propos</a>
+      <a href="https://www.instagram.com/kallistesoft/" rel="noopener" target="_blank">Instagram</a>
+      <a href="https://www.tiktok.com/@kallistesoft" rel="noopener" target="_blank">TikTok</a>
+      <a href="mailto:contact@kallistesoft.ca">Contact</a>
+      <a href="/en/" hreflang="en">English</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

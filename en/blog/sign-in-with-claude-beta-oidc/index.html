@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in with Claude (Beta): Add the Button Without Weakening Security — Kallistesoft</title>
+<meta name="description" content="Sign in with Claude has been in beta since December 16, 2026: how it works, setup, ID token validation and pitfalls to avoid.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" hreflang="fr-CA" href="https://kallistesoft.ca/blog/se-connecter-avec-claude-beta-oidc/">
+<link rel="alternate" hreflang="en-CA" href="https://kallistesoft.ca/en/blog/sign-in-with-claude-beta-oidc/">
+<link rel="canonical" href="https://kallistesoft.ca/en/blog/sign-in-with-claude-beta-oidc/">
+<meta property="og:title" content="Sign in with Claude (Beta): Add the Button Without Weakening Security">
+<meta property="og:description" content="Sign in with Claude has been in beta since December 16, 2026: how it works, setup, ID token validation and pitfalls to avoid.">
+<meta property="og:url" content="https://kallistesoft.ca/en/blog/sign-in-with-claude-beta-oidc/">
+<meta name="theme-color" content="#060d24" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=20261128">
+<script src="/assets/site.js?v=20261113" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Sign in with Claude (Beta): Add the Button Without Weakening Security","datePublished":"2026-12-17","author":{"@type":"Organization","name":"Kallistesoft","url":"https://kallistesoft.ca/"},"publisher":{"@type":"Organization","name":"Kallistesoft"},"inLanguage":"en-CA","mainEntityOfPage":"https://kallistesoft.ca/en/blog/sign-in-with-claude-beta-oidc/"}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/en/" aria-label="Kallistesoft, home"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#2f6bff"/><path d="M11 14V34M23 14 11 25.5M15 21.5 24 34M37 16.5C35.6 14.7 34 14 32.2 14 29.7 14 28 15.6 28 17.7 28 22.6 37 20.8 37 27.6 37 31.6 34.8 34 31.8 34 29.8 34 28.2 33.1 27 31.4" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>kalliste<span>soft</span></span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a class="hide-sm" href="/en/#services">Services</a>
+      <a class="hide-sm" href="/en/#work">Work</a>
+      <a class="hide-sm" href="/en/#games">Games</a>
+      <a class="hide-sm" href="/en/#approach">Approach</a>
+      <a class="hide-sm" href="/en/team-audit/">Teams</a>
+      <a class="hide-sm" href="/en/blog/">Blog</a>
+      <a class="lang" href="/blog/se-connecter-avec-claude-beta-oidc/" hreflang="fr" lang="fr">FR</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Change theme" data-to-light="Switch to light theme" data-to-dark="Switch to dark theme"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    <a class="btn btn-primary btn-sm" href="/en/#contact">Contact</a>
+  </div>
+</header>
+
+<main class="legal">
+<h1>Sign in with Claude (Beta): Add the Button Without Weakening Security</h1>
+<p class="updated">By <a href="/en/about/">Kallistesoft</a> · <time datetime="2026-12-17">December 17, 2026</time> · 3 min read</p>
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 400 220" style="width:100%;height:auto;max-height:240px" role="img" aria-label="Illustration: a sign-in button linked to an account"><title>Illustration: a sign-in button linked to an account</title><circle cx="200" cy="90" r="34" fill="#2f6bff"/><path d="M200 78v22M189 89h22" stroke="#fff" stroke-width="6" stroke-linecap="round"/><rect x="120" y="140" width="160" height="44" rx="10" fill="none" stroke="currentColor" stroke-width="4"/><path d="M146 162h60" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="246" cy="162" r="7" fill="#2f6bff"/><path d="M60 110h80M260 110h80" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10"/></svg><figcaption>Illustration: a sign-in button linked to an account</figcaption></figure>
+<p>Information checked on December 17, 2026 in Anthropic's official documentation. Since December 16, <strong>Sign in with Claude</strong> has been in beta: your users can sign up or sign in to your app, website or connector with their Claude account. It is one more button, which means one more surface to secure.</p>
+
+<h2>How it works</h2>
+<p>The <a href="https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-with-claude" target="_blank" rel="noopener">documentation</a> describes an OpenID Connect authorization-code flow with PKCE, with Anthropic as the identity provider. Your server receives a signed ID token with the account identifier and, if you request them, the email and name the person approved; never their Claude credentials. Approving a sign-in does not let your app use Claude on the user's behalf.</p>
+
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 480 140" style="width:100%;height:auto;" role="img" aria-label="The five steps of signing in with Claude."><title>The five steps of signing in with Claude.</title><rect x="13" y="40" width="80" height="56" rx="8" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="53.0" y="65" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">Click</text><text x="53.0" y="80" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">“Claude”</text><path d="M94 68h10" stroke="currentColor" stroke-width="2"/><rect x="105" y="40" width="80" height="56" rx="8" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="145.0" y="65" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">Redirect</text><text x="145.0" y="80" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">PKCE + state</text><path d="M186 68h10" stroke="currentColor" stroke-width="2"/><rect x="197" y="40" width="80" height="56" rx="8" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="237.0" y="65" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">Approval</text><text x="237.0" y="80" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">at Claude</text><path d="M278 68h10" stroke="currentColor" stroke-width="2"/><rect x="289" y="40" width="80" height="56" rx="8" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="329.0" y="65" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">Return</text><text x="329.0" y="80" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">code, 5 min</text><path d="M370 68h10" stroke="currentColor" stroke-width="2"/><rect x="381" y="40" width="80" height="56" rx="8" fill="#2f6bff"/><text x="421.0" y="65" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">ID token</text><text x="421.0" y="80" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">validated, account</text></svg><figcaption>The five steps of signing in with Claude.</figcaption></figure>
+
+<h2>Setup</h2>
+<ul>
+<li>Create the app in the Claude Console (an organization on the first-party API, Admin role). Testing is limited to 10 users.</li>
+<li>With a back end, choose a confidential client (secret or signed JWT); without one (desktop, mobile, CLI), a public client.</li>
+<li>To open the app to everyone, submit it for review. Plan for the DNS TXT domain proof, which can take up to 48 hours.</li>
+</ul>
+<p>A simplified authorization request (bracketed values are yours):</p>
+<pre><code>https://auth.claude.com/oauth/authorize?response_type=code
+  &amp;client_id=[ID]&amp;redirect_uri=[URI]&amp;scope=openid%20email
+  &amp;state=[random]&amp;nonce=[random]
+  &amp;code_challenge=[S256]&amp;code_challenge_method=S256</code></pre>
+
+<h2>Server-side validation checklist</h2>
+<ul>
+<li>Compare <code>state</code> and check that <code>iss</code> is <code>https://identity.anthropic.com/users</code>.</li>
+<li>Exchange the code (single use, valid for 5 minutes) with the <code>code_verifier</code>.</li>
+<li>Verify the token signature with the keys at <code>jwks_uri</code> (ES256 by default), then <code>aud</code> (your client ID), <code>exp</code> (10 minutes) and <code>nonce</code>.</li>
+<li>Identify the account by <code>sub</code>, not by email.</li>
+</ul>
+
+<h2>Pitfalls</h2>
+<ul>
+<li><strong>Unverified email</strong>: <code>email_verified</code> is <code>true</code> or absent. If absent, treat the address as unverified, and never merge two accounts on that basis alone.</li>
+<li><strong>One <code>sub</code> per app</strong>: each app receives a different identifier for the same person. Keep a single production app.</li>
+<li><strong>Relay addresses</strong>: the email can be an Apple relay address; ask for a separate contact.</li>
+<li><strong>Enterprise users</strong>: some people in Claude Enterprise organizations cannot sign in this way. Always offer another method, such as email or a passkey, so nobody is locked out.</li>
+<li><strong>Apps without a back end</strong>: do not let a desktop or mobile app get the result by polling your server; someone else could sign in as your user.</li>
+<li><strong>Beta</strong>: endpoints and parameters can change, and the documentation warns the service may not suit production.</li>
+</ul>
+
+<h2>A test plan</h2>
+<p>With your ten test users, try four cases: a successful approval, a refusal (<code>access_denied</code>, which must not break your page), an expired code, and a returning person who does not go through Claude. Log validation failures, but never write the tokens themselves to your logs.</p>
+
+<h2>Should you add it?</h2>
+<p>Only if your users are already in Claude, for example if you publish a connector. For a consumer app, <a href="/en/blog/passkeys-passwordless-sign-in-guide/">passkeys</a> and a regular sign-in remain the base; Claude can be an option on top.</p>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-with-claude" target="_blank" rel="noopener">Claude Docs — Let people sign in with Claude</a></li>
+<li><a href="https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-with-claude-setup" target="_blank" rel="noopener">Claude Docs — Set up and publish your sign-in app</a></li>
+<li><a href="https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-with-claude-scopes-tokens-and-claims" target="_blank" rel="noopener">Claude Docs — Scopes, tokens and claims</a></li>
+<li><a href="https://openid.net/specs/openid-connect-core-1_0.html" target="_blank" rel="noopener">OpenID Connect Core 1.0</a></li>
+</ul>
+
+<h2>Related reading</h2>
+<ul>
+<li><a href="/en/blog/passkeys-passwordless-sign-in-guide/">Passkeys: Passwordless Sign-In, Step by Step</a></li>
+<li><a href="/en/blog/owasp-top-10-2025-checklist/">OWASP Top 10:2025: A Practical Checklist for Small Teams</a></li>
+<li><a href="/en/blog/claude-api-async-tools/">Claude API: Async Tools for Long-Running Tasks</a></li>
+<li><a href="/en/blog/">All blog articles</a></li>
+</ul>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 KallisteSoft inc. · <a href="tel:+14389239562">438-923-9562</a></span>
+    <nav>
+      <a href="/en/brick-shatter/">Brick Shatter</a>
+      <a href="/en/block-daily/">Block Daily</a>
+      <a href="/en/unarrow/">Unarrow</a>
+      <a href="/en/void-raid/">Void Raid</a>
+      <a href="/en/neon-pop/">Neon Pop</a>
+      <a href="/en/neon-snake/">Neon Snake</a>
+      <a href="/en/neon-stack/">Neon Stack</a>
+      <a href="/en/team-audit/">Team audit</a>
+      <a href="/en/privacy/">Privacy</a>
+      <a href="/en/about/">About</a>
+      <a href="https://www.instagram.com/kallistesoft/" rel="noopener" target="_blank">Instagram</a>
+      <a href="https://www.tiktok.com/@kallistesoft" rel="noopener" target="_blank">TikTok</a>
+      <a href="mailto:contact@kallistesoft.ca">Contact</a>
+      <a href="/" hreflang="fr">Français</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
