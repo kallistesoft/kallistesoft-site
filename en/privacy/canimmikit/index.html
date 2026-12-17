@@ -45,33 +45,50 @@
 
 <main class="legal">
 <h1>Privacy policy — CanImmiKit</h1>
-<p class="updated">Last updated: December 16, 2026</p>
-<p>CanImmiKit is an independent app published by KallisteSoft inc. (Alberta, Canada). It is not affiliated with Immigration, Refugees and Citizenship Canada (IRCC), the Government of Canada or the Government of Quebec.</p>
+<p class="updated">Last updated: December 17, 2026</p>
+<p>CanImmiKit is an independent app for Android and iOS published by KallisteSoft inc. (Alberta, Canada). It is not affiliated with Immigration, Refugees and Citizenship Canada (IRCC), the Government of Canada or the Government of Quebec.</p>
 <h2>In short</h2>
 <ul>
-  <li><strong>We have no user accounts and no server that receives your immigration applications.</strong> What you enter in "Mon dossier" (application type, dates, steps) stays on your device.</li>
+  <li><strong>We have no user accounts.</strong> What you enter in "Mon dossier" (application type, dates, steps) stays on your device and is never sent to us.</li>
   <li>Your exam results, goals and settings stay on your device too.</li>
-  <li>The app uses a few Google services (statistics, crash reports, ads, notifications) and the app stores for purchases, described below.</li>
+  <li>If you use the writing correction, the text you submit goes through our servers to our service provider Anthropic to produce the correction; we do not keep the text.</li>
+  <li>The app uses a few Google services (statistics, crash reports, ads, notifications, abuse protection) and the app stores for purchases, described below.</li>
 </ul>
 <h2>What stays on your device</h2>
-<p>Mock exam and practice results, mistakes to review, question-of-the-day streak, chosen goals, language, applications tracked in "Mon dossier" and their reminders, cached copies of processing times, draws and news. None of it is sent to us. Uninstalling the app deletes it.</p>
+<p>Mock exam and practice results, mistakes to review, question-of-the-day streak, chosen goals, language, applications tracked in "Mon dossier" and their reminders, cached copies of processing times, draws and news, the number of free corrections left and whether you accepted the correction notice. None of it is sent to us. Uninstalling the app deletes it.</p>
+<h2 id="correction">Writing correction</h2>
+<p>The writing correction gives an automated correction of TCF/TEF writing tasks. It is offered only in some versions of the app. When you use the writing correction:</p>
+<ul>
+  <li><strong>What is sent:</strong> the text you submit, the task it answers and the language of the feedback are sent to our Cloud Functions (Google Cloud, Montréal region, northamerica-northeast1). They send the task and your text to <strong>Anthropic, PBC</strong> (United States), the service provider that processes them to produce the automated correction, which comes back to the app. No identifier of yours is sent to Anthropic.</li>
+  <li><strong>Abuse protection:</strong> the app signs in with an anonymous Firebase Authentication identifier (random; no name, email or account), and Firebase App Check confirms that the request comes from the genuine app (Google Play Integrity on Android, Apple DeviceCheck on iPhone). These limit the number of corrections and keep out automated abuse.</li>
+  <li><strong>What we keep:</strong> your text and the correction are not stored on our servers and are not written to our logs. Linked to the anonymous identifier, we keep only counters: free corrections used, corrections unlocked with a rewarded ad and, for subscribers, the link to the subscription. Our logs (Google Cloud Logging, kept 30 days) record technical details of each correction, without the text: task, feedback language, outcome, duration and cost. Daily and monthly totals for all users, with no identifier, are deleted after 40 and 400 days.</li>
+  <li><strong>Anthropic:</strong> according to its <a href="https://www.anthropic.com/legal/commercial-terms">commercial terms</a>, Anthropic does not use data sent through its API to train its models. See <a href="https://www.anthropic.com/legal/privacy">Anthropic's privacy policy</a>.</li>
+  <li><strong>Outside Québec and Canada:</strong> your text is processed by Anthropic in the United States.</li>
+  <li><strong>Don't enter personal information</strong> (name, address, file number, etc.) in the texts you submit.</li>
+</ul>
+<h2>Purchases and subscription</h2>
+<p><strong>"No ads" purchase</strong> — a one-time purchase that removes the ads.</p>
+<p><strong>Coach Plus subscription</strong> — where offered, a weekly, monthly or quarterly subscription that adds writing corrections and removes the ads. To turn it on, the app sends the store's purchase proof to our Cloud Functions (same region and protections as above), which check it with Apple or Google. We keep one record per subscription: the store, product and period, its state and end date, the corrections used in the current day and month, the anonymous identifiers linked to it, and the App Store original transaction identifier (iPhone) or the Google Play purchase token and its hash (Android). Apple and Google send us renewal and cancellation notices; we keep only each notice's identifier, for 30 days, so it is not processed twice. We keep the subscription record while it is needed to manage the subscription; you can ask us to delete it.</p>
+<p>All payments are handled by Google Play or the App Store. We never receive your name, store account or payment details.</p>
 <h2>Third-party services</h2>
-<p><strong>Firebase Analytics (Google)</strong> — anonymous usage statistics: screens opened, exams started and finished, purchases, app version, device type, approximate country. Used to improve the app. A random installation identifier is used; no name, email or "Mon dossier" content is sent.</p>
+<p><strong>Firebase Analytics (Google)</strong> — anonymous usage statistics: screens opened, exams started and finished, corrections, purchases, app version, device type, approximate country. Used to improve the app. A random installation identifier is used; no name, email, "Mon dossier" content or correction text is sent.</p>
 <p><strong>Firebase Crashlytics (Google)</strong> — when the app crashes: the technical error trace, device model, system and app version, installation identifier. Used only to fix bugs.</p>
 <p><strong>Firebase Cloud Messaging (Google)</strong> — if you turn on Express Entry draw alerts, your device gets a notification token and subscribes to "topics" (for example, one category's draws, in your language). Alerts are sent to everyone subscribed to a topic: we don't know who you are. Turn alerts off in Settings to unsubscribe.</p>
-<p><strong>Google AdMob</strong> — the free version shows ads. AdMob may use the device's advertising ID, IP address and technical information to show, cap and measure ads. In Canada and elsewhere, a Google consent form lets you choose personalised or non-personalised ads; you can change your choice in Settings › "Privacy options (ads)" when the option is offered. On iPhone, the app asks for tracking permission (App Tracking Transparency) before any personalised ad. The "No ads" purchase or Premium removes ads.</p>
-<p><strong>Purchases (Google Play, App Store)</strong> — purchases and subscriptions are handled by Google or Apple. We never receive your name or payment details; the app only receives confirmation of what was bought.</p>
+<p><strong>Google AdMob</strong> — the free version shows ads. AdMob may use the device's advertising ID, IP address and technical information to show, cap and measure ads. In Canada and elsewhere, a Google consent form lets you choose personalised or non-personalised ads; you can change your choice in Settings › "Privacy options (ads)" when the option is offered. On iPhone, the app asks for tracking permission (App Tracking Transparency) before any personalised ad. The "No ads" purchase or the subscription removes the ads.</p>
 <p><strong>Official sources</strong> — the app downloads IRCC's public files directly (processing times, draws, news on canada.ca) and opens official pages in your browser. Like any website, those servers see the device's IP address; the app sends them no personal data.</p>
 <p><strong>French test recordings</strong> — for the TCF/TEF listening exercises, the app downloads the audio recordings from our website kallistesoft.ca, then keeps them on the device. Our host (GoDaddy) sees the device's IP address, as with any website visit; no personal data is sent and we don't use those logs to identify you.</p>
-<p>These providers' policies: Google (<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>), Apple (<a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a>).</p>
+<p>These providers' policies: Google (<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>), Apple (<a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a>), Anthropic (<a href="https://www.anthropic.com/legal/privacy">https://www.anthropic.com/legal/privacy</a>).</p>
 <h2>Notifications</h2>
 <p>"Mon dossier" reminders are scheduled on the device, with no server. Draw alerts go through Firebase Cloud Messaging (above). You can turn each off in the app or in the phone's settings.</p>
 <h2>Children</h2>
 <p>The app is meant for adults preparing an immigration step. It is not directed to children under 13.</p>
+<h2>Transfers outside Québec and Canada</h2>
+<p>Our service providers (Google, Apple, Anthropic) may process data outside Québec and Canada, mainly in the United States.</p>
 <h2>Retention and your rights</h2>
-<p>Data on your device stays there until you uninstall the app. Firebase data is kept under Google's default settings (at most 14 months for Analytics, 90 days for Crashlytics). You can write to us with any question, to ask for access to or deletion of your information, or to withdraw your consent: we will handle your request under Quebec's Law 25 and PIPEDA.</p>
+<p>Data on your device stays there until you uninstall the app. Firebase data is kept under Google's default settings (at most 14 months for Analytics, 90 days for Crashlytics). Correction and subscription data is kept as described above. You can write to us with any question, to ask for access to or deletion of your information, or to withdraw your consent: we will handle your request under Quebec's Law 25 and PIPEDA.</p>
 <h2>Contact</h2>
-<p>Person in charge of the protection of personal information: KallisteSoft — <a href="mailto:contact@kallistesoft.ca?subject=CanImmiKit%20privacy">contact@kallistesoft.ca</a></p>
+<p>Person in charge of personal information: the President of KallisteSoft inc., <a href="mailto:contact@kallistesoft.ca?subject=CanImmiKit%20privacy">contact@kallistesoft.ca</a>.</p>
+<p>Publisher: KallisteSoft inc., 236 Paint Horse Drive, Cochrane (Alberta) T4C 0X1, Canada.</p>
 <p>If this policy changes, the new version will be posted on this page with its date.</p>
 </main>
 
