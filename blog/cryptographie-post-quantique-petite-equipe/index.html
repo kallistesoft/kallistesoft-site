@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cryptographie post-quantique : par où commencer quand on est une petite équipe — Kallistesoft</title>
+<meta name="description" content="Déclaration commune du 2 décembre 2026, feuille de route canadienne et NIST : cinq gestes concrets pour inventorier votre cryptographie et préparer la migration.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" hreflang="fr-CA" href="https://kallistesoft.ca/blog/cryptographie-post-quantique-petite-equipe/">
+<link rel="alternate" hreflang="en-CA" href="https://kallistesoft.ca/en/blog/post-quantum-cryptography-small-team/">
+<link rel="canonical" href="https://kallistesoft.ca/blog/cryptographie-post-quantique-petite-equipe/">
+<meta property="og:title" content="Cryptographie post-quantique : par où commencer quand on est une petite équipe">
+<meta property="og:description" content="Déclaration commune du 2 décembre 2026, feuille de route canadienne et NIST : cinq gestes concrets pour inventorier votre cryptographie et préparer la migration.">
+<meta property="og:url" content="https://kallistesoft.ca/blog/cryptographie-post-quantique-petite-equipe/">
+<meta name="theme-color" content="#060d24" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=20261128">
+<script src="/assets/site.js?v=20261113" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Cryptographie post-quantique : par où commencer quand on est une petite équipe","datePublished":"2026-12-18","author":{"@type":"Organization","name":"Kallistesoft","url":"https://kallistesoft.ca/"},"publisher":{"@type":"Organization","name":"Kallistesoft"},"inLanguage":"fr-CA","mainEntityOfPage":"https://kallistesoft.ca/blog/cryptographie-post-quantique-petite-equipe/"}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Kallistesoft, accueil"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#2f6bff"/><path d="M11 14V34M23 14 11 25.5M15 21.5 24 34M37 16.5C35.6 14.7 34 14 32.2 14 29.7 14 28 15.6 28 17.7 28 22.6 37 20.8 37 27.6 37 31.6 34.8 34 31.8 34 29.8 34 28.2 33.1 27 31.4" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>kalliste<span>soft</span></span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="hide-sm" href="/#services">Services</a>
+      <a class="hide-sm" href="/#realisations">Réalisations</a>
+      <a class="hide-sm" href="/#jeux">Jeux</a>
+      <a class="hide-sm" href="/#approche">Approche</a>
+      <a class="hide-sm" href="/audit-equipe/">Équipes</a>
+      <a class="hide-sm" href="/blog/">Blog</a>
+      <a class="lang" href="/en/blog/post-quantum-cryptography-small-team/" hreflang="en" lang="en">EN</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Changer de thème" data-to-light="Passer au thème clair" data-to-dark="Passer au thème sombre"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    <a class="btn btn-primary btn-sm" href="/#contact">Contact</a>
+  </div>
+</header>
+
+<main class="legal">
+<h1>Cryptographie post-quantique : par où commencer quand on est une petite équipe</h1>
+<p class="updated">Par <a href="/a-propos/">Kallistesoft</a> · <time datetime="2026-12-18">18 décembre 2026</time> · Lecture : 3 min</p>
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 480 220" style="width:100%;height:auto;max-height:240px;" role="img" aria-label="Illustration : un cadenas entouré d’orbites"><title>Illustration : un cadenas entouré d’orbites</title><rect x="170" y="95" width="140" height="100" rx="14" fill="#2f6bff"/><path d="M200 95V72a40 40 0 0 1 80 0v23" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><circle cx="240" cy="140" r="11" fill="#fff"/><path d="M240 148v22" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="90" cy="60" r="6" fill="none" stroke="currentColor" stroke-width="3"/><ellipse cx="90" cy="60" rx="30" ry="12" fill="none" stroke="currentColor" stroke-width="2.5" opacity=".5"/><ellipse cx="90" cy="60" rx="30" ry="12" fill="none" stroke="currentColor" stroke-width="2.5" opacity=".5" transform="rotate(60 90 60)"/><ellipse cx="90" cy="60" rx="30" ry="12" fill="none" stroke="currentColor" stroke-width="2.5" opacity=".5" transform="rotate(120 90 60)"/></svg><figcaption>Illustration : un cadenas entouré d’orbites</figcaption></figure>
+<p>Information vérifiée le 18 décembre 2026. Le 2 décembre, neuf entreprises technologiques (dont Amazon, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI et Anthropic) ont publié une <a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography" target="_blank" rel="noopener">déclaration commune</a> en appui aux consignes du gouvernement américain : adopter dès que possible les algorithmes des normes post-quantiques du NIST. La déclaration ne fixe aucune échéance. Pour une petite équipe, la bonne réponse n’est pas la panique, c’est un inventaire.</p>
+
+<h2>Pourquoi s’en soucier maintenant</h2>
+<p>Les algorithmes à clé publique actuels pourraient un jour être cassés par un ordinateur quantique assez puissant. Le risque immédiat s’appelle « récolter maintenant, déchiffrer plus tard » : des données chiffrées aujourd’hui, interceptées et gardées en réserve. Le gouvernement du Canada le cite comme critère de priorité dans sa <a href="https://www.cyber.gc.ca/en/guidance/roadmap-migration-post-quantum-cryptography-government-canada-itsm40001" target="_blank" rel="noopener">feuille de route de migration (ITSM.40.001)</a>, qui vise la fin de 2031 pour les systèmes prioritaires et la fin de 2035 pour le reste. Ces dates visent les ministères fédéraux, mais elles donnent un ordre de grandeur utile.</p>
+<p>Côté normes, le NIST a publié le <a href="https://csrc.nist.gov/pubs/fips/203/final" target="_blank" rel="noopener">FIPS 203</a> (ML-KEM, établissement de clé) en août 2024, avec trois jeux de paramètres : ML-KEM-512, -768 et -1024.</p>
+
+<h2>Les cinq gestes</h2>
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 600 200" style="width:100%;height:auto;" role="img" aria-label="Schéma : cinq étapes de migration vers la cryptographie post-quantique"><title>Schéma : cinq étapes de migration vers la cryptographie post-quantique</title><rect x="10" y="70" width="103" height="60" rx="8" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="61" y="96" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">1. Inventorier</text><text x="61" y="114" text-anchor="middle" font-size="11" fill="currentColor">où est la crypto</text><path d="M115 100h12" stroke="currentColor" stroke-width="2"/><rect x="129" y="70" width="103" height="60" rx="8" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="180" y="96" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">2. Prioriser</text><text x="180" y="114" text-anchor="middle" font-size="11" fill="currentColor">données longue durée</text><path d="M234 100h12" stroke="currentColor" stroke-width="2"/><rect x="248" y="70" width="103" height="60" rx="8" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="299" y="96" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">3. Exiger</text><text x="299" y="114" text-anchor="middle" font-size="11" fill="currentColor">support PQC</text><path d="M353 100h12" stroke="currentColor" stroke-width="2"/><rect x="367" y="70" width="103" height="60" rx="8" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="418" y="96" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">4. Tester</text><text x="418" y="114" text-anchor="middle" font-size="11" fill="currentColor">mises à jour</text><path d="M472 100h12" stroke="currentColor" stroke-width="2"/><rect x="486" y="70" width="103" height="60" rx="8" fill="#2f6bff" stroke="#2f6bff" stroke-width="2.5"/><text x="537" y="96" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">5. Retirer</text><text x="537" y="114" text-anchor="middle" font-size="11" fill="#fff">l’ancien</text></svg><figcaption>Schéma : les cinq étapes, de l’inventaire au retrait de l’ancien chiffrement</figcaption></figure>
+
+<ol>
+<li><strong>Inventorier.</strong> Listez où vous utilisez de la cryptographie à clé publique : TLS de vos sites et API, VPN, certificats, signatures de code, SSH, jetons JWT, stockage infonuagique. Le Centre canadien pour la cybersécurité conseille de s’appuyer sur vos processus existants (gestion des changements, cycles de vie) et d’accepter un inventaire imparfait au départ.</li>
+<li><strong>Prioriser.</strong> Commencez par ce qui voyage sur Internet et doit rester confidentiel longtemps : dossiers clients, documents juridiques, santé, finances.</li>
+<li><strong>Exiger dans vos achats.</strong> Demandez à vos fournisseurs (hébergeur, CDN, VPN, SaaS) leur calendrier de prise en charge du post-quantique et la « cryptoagilité » : pouvoir changer d’algorithme sans tout réécrire.</li>
+<li><strong>Tester les mises à jour.</strong> Quand vos bibliothèques et serveurs offrent le support, essayez-le en préproduction avec un plan de retour arrière.</li>
+<li><strong>Retirer l’ancien.</strong> Selon la feuille de route canadienne, ajouter le support post-quantique ne suffit pas à la fin : les algorithmes vulnérables doivent être désactivés, isolés ou tunnelisés.</li>
+</ol>
+
+<h2>Un début concret</h2>
+<pre><code># Quelle version de TLS et quel certificat annonce votre site?
+openssl s_client -connect exemple.ca:443 -servername exemple.ca &lt;/dev/null 2&gt;/dev/null | openssl x509 -noout -subject -dates -text | grep -E "Public Key Algorithm|Not After"</code></pre>
+<p>Notez le résultat dans un chiffrier : système, algorithme, fournisseur, date d’expiration. C’est déjà la moitié du travail.</p>
+
+<h2>Questions à poser à chaque fournisseur</h2>
+<ul>
+<li>Prévoyez-vous de prendre en charge les algorithmes post-quantiques du NIST, et à quelle échéance?</li>
+<li>Puis-je changer d’algorithme par la configuration, sans refonte?</li>
+<li>Quels modules cryptographiques certifiés seront mis à jour, et comment serai-je avisé?</li>
+</ul>
+<p>Consignez les réponses écrites dans votre inventaire. Même un « nous ne savons pas encore » est utile : il vous dit quels contrats revoir au renouvellement.</p>
+
+<h2>Pièges à éviter</h2>
+<ul>
+<li><strong>Inventer sa propre cryptographie</strong> ou assembler des algorithmes à la main : utilisez des bibliothèques maintenues.</li>
+<li><strong>Tout reporter</strong> : la migration suit vos cycles de renouvellement; commencez avec le prochain achat.</li>
+<li><strong>Oublier les appareils</strong> : mobiles, caméras et capteurs ont des cycles de mise à jour lents.</li>
+<li><strong>Penser que le symétrique est à jeter</strong> : la menace vise surtout la clé publique; ne changez pas ce que personne ne vous demande de changer.</li>
+</ul>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography" target="_blank" rel="noopener">Anthropic — Joint statement on transition to post-quantum cryptography (2 déc. 2026)</a> (en anglais)</li>
+<li><a href="https://www.cyber.gc.ca/en/guidance/roadmap-migration-post-quantum-cryptography-government-canada-itsm40001" target="_blank" rel="noopener">Centre canadien pour la cybersécurité — Feuille de route de migration vers la cryptographie post-quantique (ITSM.40.001)</a> (page en anglais)</li>
+<li><a href="https://csrc.nist.gov/pubs/fips/203/final" target="_blank" rel="noopener">NIST — FIPS 203, ML-KEM</a> (en anglais)</li>
+<li><a href="https://csrc.nist.gov/projects/post-quantum-cryptography" target="_blank" rel="noopener">NIST — Post-Quantum Cryptography project</a> (en anglais)</li>
+</ul>
+
+<h2>À lire aussi</h2>
+<ul>
+<li><a href="/blog/passkeys-connexion-sans-mot-de-passe/">Passkeys : la connexion sans mot de passe</a></li>
+<li><a href="/blog/secrets-dans-le-code-eviter-fuites-reagir/">Secrets dans le code : éviter les fuites et réagir</a></li>
+<li><a href="/blog/">Tous les articles du blog</a></li>
+</ul>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 KallisteSoft inc. · <a href="tel:+14389239562">438-923-9562</a></span>
+    <nav>
+      <a href="/brick-shatter/">Brick Shatter</a>
+      <a href="/block-daily/">Block Daily</a>
+      <a href="/unarrow/">Unarrow</a>
+      <a href="/void-raid/">Void Raid</a>
+      <a href="/neon-pop/">Neon Pop</a>
+      <a href="/neon-snake/">Neon Snake</a>
+      <a href="/neon-stack/">Neon Stack</a>
+      <a href="/audit-equipe/">Audit d'équipe</a>
+      <a href="/confidentialite/">Confidentialité</a>
+      <a href="/a-propos/">À propos</a>
+      <a href="https://www.instagram.com/kallistesoft/" rel="noopener" target="_blank">Instagram</a>
+      <a href="https://www.tiktok.com/@kallistesoft" rel="noopener" target="_blank">TikTok</a>
+      <a href="mailto:contact@kallistesoft.ca">Contact</a>
+      <a href="/en/" hreflang="en">English</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
