@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content Security Policy : protéger un site statique contre le XSS — Kallistesoft</title>
+<meta name="description" content="Mettre en place une Content Security Policy sur un site statique : directives, hachages, mode rapport seul et pièges.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" hreflang="fr-CA" href="https://kallistesoft.ca/blog/content-security-policy-site-statique/">
+<link rel="alternate" hreflang="en-CA" href="https://kallistesoft.ca/en/blog/content-security-policy-static-site/">
+<link rel="canonical" href="https://kallistesoft.ca/blog/content-security-policy-site-statique/">
+<meta property="og:title" content="Content Security Policy : protéger un site statique contre le XSS">
+<meta property="og:description" content="Mettre en place une Content Security Policy sur un site statique : directives, hachages, mode rapport seul et pièges.">
+<meta property="og:url" content="https://kallistesoft.ca/blog/content-security-policy-site-statique/">
+<meta name="theme-color" content="#060d24" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=20261128">
+<script src="/assets/site.js?v=20261113" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Content Security Policy : protéger un site statique contre le XSS","datePublished":"2026-12-19","author":{"@type":"Organization","name":"Kallistesoft","url":"https://kallistesoft.ca/"},"publisher":{"@type":"Organization","name":"Kallistesoft"},"inLanguage":"fr-CA","mainEntityOfPage":"https://kallistesoft.ca/blog/content-security-policy-site-statique/"}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Kallistesoft, accueil"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#2f6bff"/><path d="M11 14V34M23 14 11 25.5M15 21.5 24 34M37 16.5C35.6 14.7 34 14 32.2 14 29.7 14 28 15.6 28 17.7 28 22.6 37 20.8 37 27.6 37 31.6 34.8 34 31.8 34 29.8 34 28.2 33.1 27 31.4" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>kalliste<span>soft</span></span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="hide-sm" href="/#services">Services</a>
+      <a class="hide-sm" href="/#realisations">Réalisations</a>
+      <a class="hide-sm" href="/#jeux">Jeux</a>
+      <a class="hide-sm" href="/#approche">Approche</a>
+      <a class="hide-sm" href="/audit-equipe/">Équipes</a>
+      <a class="hide-sm" href="/blog/">Blog</a>
+      <a class="lang" href="/en/blog/content-security-policy-static-site/" hreflang="en" lang="en">EN</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Changer de thème" data-to-light="Passer au thème clair" data-to-dark="Passer au thème sombre"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    <a class="btn btn-primary btn-sm" href="/#contact">Contact</a>
+  </div>
+</header>
+
+<main class="legal">
+<h1>Content Security Policy : protéger un site statique contre le XSS</h1>
+<p class="updated">Par <a href="/a-propos/">Kallistesoft</a> · <time datetime="2026-12-19">19 décembre 2026</time> · Lecture : 3 min</p>
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 400 220" style="width:100%;height:auto;max-height:240px" role="img" aria-label="Illustration : un bouclier avec une coche"><title>Illustration : un bouclier avec une coche</title><path d="M200 30l90 34v58c0 40-38 68-90 88-52-20-90-48-90-88V64z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><path d="M158 112l30 30 56-62" fill="none" stroke="#2f6bff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>Illustration : un bouclier avec une coche</figcaption></figure>
+<p>Information vérifiée le 19 décembre 2026. Une faille XSS permet à un attaquant de faire exécuter son script dans vos pages. Le filet de sécurité du navigateur s'appelle la Content Security Policy (CSP). Selon la <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP" target="_blank" rel="noopener">documentation de MDN</a>, c'est un ensemble de consignes envoyées au navigateur pour restreindre ce que le code d'une page peut faire; son usage principal est de se défendre contre le XSS. Voici comment l'introduire sur un site statique sans le casser.</p>
+
+<h2>Où la poser</h2>
+<p>La méthode normale est l'en-tête de réponse <code>Content-Security-Policy</code>, à envoyer sur toutes les réponses. Si votre hébergeur ne vous laisse pas régler les en-têtes, MDN décrit l'alternative d'une balise <code>&lt;meta http-equiv="Content-Security-Policy"&gt;</code>, utile pour des ressources statiques, mais qui ne prend pas en charge toutes les fonctions de la CSP. Le mode rapport seul n'y est notamment pas possible.</p>
+
+<h2>Les directives qui comptent</h2>
+<ul>
+<li><code>default-src 'self'</code> : repli pour tout type de ressource sans directive propre; ne charge que ce qui vient de votre origine.</li>
+<li><code>script-src</code> : d'où peut venir le JavaScript.</li>
+<li><code>object-src 'none'</code> : bloque <code>&lt;object&gt;</code> et <code>&lt;embed&gt;</code>.</li>
+<li><code>base-uri 'none'</code> : interdit la balise <code>&lt;base&gt;</code>, utilisée dans certaines injections.</li>
+<li><code>frame-ancestors 'none'</code> : empêche d'autres sites d'intégrer vos pages; MDN la présente comme un remplacement plus flexible de <code>X-Frame-Options</code>. Cette directive ne fonctionne pas dans une balise meta.</li>
+</ul>
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 480 150" style="width:100%;height:auto;" role="img" aria-label="Schéma : le navigateur compare chaque script à la politique; l'autorisé s'exécute, le script injecté est bloqué"><title>Schéma : le navigateur compare chaque script à la politique; l'autorisé s'exécute, le script injecté est bloqué</title><rect x="10" y="45" width="100" height="56" rx="8" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="60" y="70" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">Page</text><text x="60" y="85" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">demande un script</text><rect x="150" y="45" width="100" height="56" rx="8" fill="#2f6bff" stroke="#2f6bff" stroke-width="2.5"/><text x="200" y="70" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">Navigateur</text><text x="200" y="85" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">compare à la CSP</text><rect x="290" y="10" width="100" height="44" rx="8" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="340" y="36" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">Autorisé : s'exécute</text><rect x="290" y="92" width="100" height="44" rx="8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="6 5"/><text x="340" y="118" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">Bloqué : script injecté</text><path d="M111 73h38M251 65l38-28M251 81l38 28" stroke="currentColor" stroke-width="2" fill="none"/></svg><figcaption>Schéma : le navigateur compare chaque script à la politique; l'autorisé s'exécute, le script injecté est bloqué</figcaption></figure>
+<h2>Une politique de départ</h2>
+<pre><code>Content-Security-Policy:
+  default-src 'self';
+  script-src 'self';
+  object-src 'none';
+  base-uri 'none';
+  frame-ancestors 'none'</code></pre>
+<p>Elle suppose que vos scripts sont dans des fichiers à vous. Si vous avez des scripts en ligne, MDN recommande les nonces ou les hachages plutôt que <code>'unsafe-inline'</code>, qui « annule une bonne partie de l'intérêt d'une CSP ». Le nonce doit être aléatoire et différent à chaque réponse : il ne convient donc pas à du HTML servi tel quel. Pour une page statique, le hachage convient : on calcule l'empreinte SHA-256, SHA-384 ou SHA-512 du script, encodée en Base64, avec le préfixe de l'algorithme.</p>
+<pre><code>script-src 'sha256-ex2O7MWOzfczthhKm6azheryNVoERSFrPrdvxRtP8DI='</code></pre>
+<p>Chaque modification du script oblige à recalculer le hachage.</p>
+
+<h2>Y aller sans risque</h2>
+<ol>
+<li>Envoyez d'abord <code>Content-Security-Policy-Report-Only</code> : la politique n'est pas appliquée, mais les violations sont signalées. Selon MDN, la méthode recommandée pour les recevoir est l'API Reporting, avec <code>Reporting-Endpoints</code> et la directive <code>report-to</code>.</li>
+<li>Ouvrez chaque page avec la console du navigateur et corrigez ce qui est signalé.</li>
+<li>Passez en mode appliqué quand les rapports se taisent.</li>
+</ol>
+
+<h2>Avant de commencer : l'inventaire</h2>
+<p>Ouvrez vos pages et notez tout ce qui se charge : scripts, feuilles de style, polices, images, vidéos intégrées, formulaires. Chaque origine externe doit apparaître dans une directive précise, par exemple <code>font-src</code> pour une police hébergée ailleurs ou <code>img-src</code> pour des images de partenaires. Cet inventaire est la partie la plus longue, mais il vous apprend aussi ce que votre site envoie réellement aux services tiers, ce qui sert directement votre politique de confidentialité.</p>
+
+<h2>Pièges</h2>
+<ul>
+<li><strong><code>'unsafe-inline'</code> et <code>'unsafe-eval'</code>.</strong> À éviter; le second reste actif même avec un nonce ou un hachage.</li>
+<li><strong>Les listes de domaines autorisés.</strong> MDN les juge difficiles à bien faire : elles autorisent souvent par erreur des domaines risqués.</li>
+<li><strong>Les scripts tiers.</strong> Mesure, publicité, widgets : chacun doit être déclaré. <code>'strict-dynamic'</code> aide, mais rend la politique moins sûre selon MDN.</li>
+<li><strong>Croire que la CSP suffit.</strong> MDN le dit clairement : il faut assainir les entrées <em>et</em> définir une CSP.</li>
+</ul>
+<p>Pour un site d'entreprise, commencez par le mode rapport seul pendant une semaine; le coût est faible et vous découvrirez les scripts oubliés.</p>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP" target="_blank" rel="noopener">MDN — Content Security Policy (CSP)</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/frame-ancestors" target="_blank" rel="noopener">MDN — frame-ancestors</a></li>
+<li><a href="https://web.dev/articles/strict-csp" target="_blank" rel="noopener">web.dev — Mitigate XSS with a strict CSP</a></li>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP — Content Security Policy Cheat Sheet</a></li>
+<li><a href="https://www.w3.org/TR/CSP3/" target="_blank" rel="noopener">W3C — Content Security Policy Level 3</a></li>
+</ul>
+<h2>À lire aussi</h2>
+<ul>
+<li><a href="/blog/owasp-top-10-2025-liste-de-controle/">OWASP Top 10 2025 : une liste de contrôle pour petites équipes</a></li>
+<li><a href="/blog/secrets-dans-le-code-eviter-fuites-reagir/">Secrets dans le code : éviter les fuites et réagir en cinq étapes</a></li>
+<li><a href="/blog/">Tous les articles du blog</a></li>
+</ul>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 KallisteSoft inc. · <a href="tel:+14389239562">438-923-9562</a></span>
+    <nav>
+      <a href="/brick-shatter/">Brick Shatter</a>
+      <a href="/block-daily/">Block Daily</a>
+      <a href="/unarrow/">Unarrow</a>
+      <a href="/void-raid/">Void Raid</a>
+      <a href="/neon-pop/">Neon Pop</a>
+      <a href="/neon-snake/">Neon Snake</a>
+      <a href="/neon-stack/">Neon Stack</a>
+      <a href="/audit-equipe/">Audit d'équipe</a>
+      <a href="/confidentialite/">Confidentialité</a>
+      <a href="/a-propos/">À propos</a>
+      <a href="https://www.instagram.com/kallistesoft/" rel="noopener" target="_blank">Instagram</a>
+      <a href="https://www.tiktok.com/@kallistesoft" rel="noopener" target="_blank">TikTok</a>
+      <a href="mailto:contact@kallistesoft.ca">Contact</a>
+      <a href="/en/" hreflang="en">English</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
