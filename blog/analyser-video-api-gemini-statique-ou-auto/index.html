@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analyser une vidéo avec l'API Gemini : mode statique ou automatique — Kallistesoft</title>
+<meta name="description" content="Fournir une vidéo à l'API Gemini, choisir entre traitement statique, agentique et auto, coûts en jetons et pièges.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" hreflang="fr-CA" href="https://kallistesoft.ca/blog/analyser-video-api-gemini-statique-ou-auto/">
+<link rel="alternate" hreflang="en-CA" href="https://kallistesoft.ca/en/blog/analyze-video-gemini-api-static-or-auto/">
+<link rel="canonical" href="https://kallistesoft.ca/blog/analyser-video-api-gemini-statique-ou-auto/">
+<meta property="og:title" content="Analyser une vidéo avec l'API Gemini : mode statique ou automatique">
+<meta property="og:description" content="Fournir une vidéo à l'API Gemini, choisir entre traitement statique, agentique et auto, coûts en jetons et pièges.">
+<meta property="og:url" content="https://kallistesoft.ca/blog/analyser-video-api-gemini-statique-ou-auto/">
+<meta name="theme-color" content="#060d24" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=20261128">
+<script src="/assets/site.js?v=20261113" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Analyser une vidéo avec l'API Gemini : mode statique ou automatique","datePublished":"2026-12-19","author":{"@type":"Organization","name":"Kallistesoft","url":"https://kallistesoft.ca/"},"publisher":{"@type":"Organization","name":"Kallistesoft"},"inLanguage":"fr-CA","mainEntityOfPage":"https://kallistesoft.ca/blog/analyser-video-api-gemini-statique-ou-auto/"}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Kallistesoft, accueil"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#2f6bff"/><path d="M11 14V34M23 14 11 25.5M15 21.5 24 34M37 16.5C35.6 14.7 34 14 32.2 14 29.7 14 28 15.6 28 17.7 28 22.6 37 20.8 37 27.6 37 31.6 34.8 34 31.8 34 29.8 34 28.2 33.1 27 31.4" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>kalliste<span>soft</span></span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="hide-sm" href="/#services">Services</a>
+      <a class="hide-sm" href="/#realisations">Réalisations</a>
+      <a class="hide-sm" href="/#jeux">Jeux</a>
+      <a class="hide-sm" href="/#approche">Approche</a>
+      <a class="hide-sm" href="/audit-equipe/">Équipes</a>
+      <a class="hide-sm" href="/blog/">Blog</a>
+      <a class="lang" href="/en/blog/analyze-video-gemini-api-static-or-auto/" hreflang="en" lang="en">EN</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Changer de thème" data-to-light="Passer au thème clair" data-to-dark="Passer au thème sombre"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    <a class="btn btn-primary btn-sm" href="/#contact">Contact</a>
+  </div>
+</header>
+
+<main class="legal">
+<h1>Analyser une vidéo avec l'API Gemini : mode statique ou automatique</h1>
+<p class="updated">Par <a href="/a-propos/">Kallistesoft</a> · <time datetime="2026-12-19">19 décembre 2026</time> · Lecture : 3 min</p>
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 400 220" style="width:100%;height:auto;max-height:240px" role="img" aria-label="Illustration : une pellicule vidéo et une loupe"><title>Illustration : une pellicule vidéo et une loupe</title><rect x="60" y="60" width="200" height="110" rx="12" fill="none" stroke="currentColor" stroke-width="5"/><path d="M60 82h200M60 148h200" stroke="currentColor" stroke-width="3" stroke-dasharray="8 8"/><path d="M135 95l50 20-50 20z" fill="#2f6bff"/><circle cx="285" cy="95" r="34" fill="none" stroke="#2f6bff" stroke-width="6"/><path d="M309 119l42 42" stroke="#2f6bff" stroke-width="8" stroke-linecap="round"/></svg><figcaption>Illustration : une pellicule vidéo et une loupe</figcaption></figure>
+<p>Information vérifiée le 19 décembre 2026. Envoyer une vidéo à Gemini pour la résumer, la transcrire ou y repérer un moment précis est devenu courant. Ce qui compte pour un budget de PME, c'est la façon dont l'API traite la vidéo. D'après la <a href="https://ai.google.dev/gemini-api/docs/video-understanding" target="_blank" rel="noopener">documentation officielle</a>, il existe deux modes de traitement, plus un mode qui choisit à votre place.</p>
+
+<p>Le <a href="https://aistudio.google.com/docs/changelog" target="_blank" rel="noopener">journal des modifications</a> mentionne l'ajout du traitement automatique le 18 décembre 2026.</p>
+
+<h2>Fournir la vidéo : quatre façons</h2>
+<ul>
+<li><strong>API Files</strong> : jusqu'à 20 Go (forfait payant) ou 2 Go (gratuit); recommandée pour les fichiers de plus de 100 Mo, les vidéos de plus de 10 minutes ou un fichier réutilisé.</li>
+<li><strong>Enregistrement Cloud Storage</strong> : 2 Go par fichier.</li>
+<li><strong>Données en ligne</strong> : pour les courts extraits. La page donne deux seuils qui ne concordent pas (moins de 100 Mo dans un tableau, moins de 20 Mo pour la requête dans le texte); restez bien en dessous du plus petit.</li>
+<li><strong>URL YouTube</strong> : vidéos publiques seulement, en préversion; le palier gratuit est limité à 8 heures de vidéo YouTube par jour.</li>
+</ul>
+
+<h2>Statique ou agentique</h2>
+<p>En mode <code>static</code>, le modèle échantillonne les images (1 image par seconde par défaut) et lit l'audio. La documentation chiffre le coût : environ 100 jetons par seconde de vidéo en résolution par défaut (basse), environ 300 en haute résolution, dont 66 jetons par image en basse résolution (258 sinon) et 32 jetons par seconde d'audio. Pour un modèle à contexte d'un million de jetons, cela représente jusqu'à 3 heures en basse résolution ou 1 heure en haute.</p>
+<p>Le mode agentique cible les longues vidéos. La page indique qu'il utilise typiquement jusqu'à 88 % moins de jetons au total que le mode statique pour du contenu long, sans donner de chiffre par seconde.</p>
+<p>Le mode <code>auto</code> tranche : les vidéos courtes passent en statique, les longues en agentique. Il est par défaut sur Gemini Helium et optionnel sur plusieurs autres modèles listés dans la page. Le seuil de durée n'est pas publié.</p>
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 480 190" style="width:100%;height:auto;" role="img" aria-label="Schéma : le mode auto envoie les vidéos courtes en traitement statique et les longues en traitement agentique"><title>Schéma : le mode auto envoie les vidéos courtes en traitement statique et les longues en traitement agentique</title><rect x="10" y="70" width="100" height="56" rx="8" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="60" y="95" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">Votre vidéo</text><text x="60" y="110" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">court ou long</text><rect x="170" y="70" width="110" height="56" rx="8" fill="#2f6bff" stroke="#2f6bff" stroke-width="2.5"/><text x="225" y="95" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">processing</text><text x="225" y="110" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">"auto"</text><rect x="350" y="15" width="120" height="56" rx="8" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="410" y="40" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">Court :</text><text x="410" y="55" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">statique</text><rect x="350" y="125" width="120" height="56" rx="8" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="410" y="150" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">Long :</text><text x="410" y="165" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">agentique</text><path d="M111 98h58M281 90l68-37M281 106l68 37" stroke="currentColor" stroke-width="2" fill="none"/></svg><figcaption>Schéma : le mode auto envoie les vidéos courtes en traitement statique et les longues en traitement agentique</figcaption></figure>
+<h2>Un exemple concret</h2>
+<p>Vous voulez résumer un webinaire de 45 minutes et retrouver où l'on parle de prix. Téléversez le fichier, puis demandez les horodatages au format <code>MM:SS</code> :</p>
+<pre><code>{"type": "video", "uri": video_file.uri,
+ "mime_type": video_file.mime_type,
+ "processing": "auto"}</code></pre>
+<p>Pour n'analyser qu'un passage, le mode statique accepte un découpage :</p>
+<pre><code>"processing": {"type": "static",
+  "start_offset": "1200s", "end_offset": "1500s"}</code></pre>
+<p>Un début au-delà de la fin de la vidéo renvoie une erreur 400 <code>INVALID_ARGUMENT</code>; une fin trop lointaine est ramenée à la fin. Le découpage et le paramètre <code>fps</code> (entre 0 exclu et 24) ne fonctionnent qu'en mode statique, donc pas avec <code>auto</code>. Pour une réunion où l'on parle surtout, un <code>fps</code> de 0,5 réduit la facture.</p>
+
+<h2>Pièges à éviter</h2>
+<ul>
+<li><strong>Un SDK trop ancien.</strong> Le routage automatique par défaut exige des versions minimales (Python 2.34.0, JavaScript/TypeScript 2.32.0, Go 1.77.0, Java 1.69.0, .NET 2.6.0). Sinon, ou en REST direct, l'API retombe en statique.</li>
+<li><strong>Le mode arrière-plan.</strong> Avec <code>background</code> à vrai et <code>processing</code> omis, c'est aussi le statique.</li>
+<li><strong>Les offsets avec <code>auto</code>.</strong> Combinaison non permise : choisissez l'un ou l'autre.</li>
+<li><strong>Estimer au doigt mouillé.</strong> Faites un essai sur une minute, lisez l'usage retourné, puis extrapolez.</li>
+<li><strong>Vidéos de clients.</strong> Avant d'envoyer l'enregistrement d'une réunion à un service externe, vérifiez le consentement et votre politique de confidentialité.</li>
+</ul>
+
+<h2>Liste de contrôle</h2>
+<ol>
+<li>Mettre le SDK à jour et vérifier le modèle visé.</li>
+<li>Choisir la méthode d'envoi selon la taille et la durée.</li>
+<li>Tester <code>auto</code> sur trois vidéos de longueurs différentes et comparer l'usage en jetons.</li>
+<li>Découper en mode statique quand seul un passage compte.</li>
+<li>Garder une relecture humaine des résumés : un horodatage faux se glisse vite.</li>
+</ol>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://ai.google.dev/gemini-api/docs/video-understanding" target="_blank" rel="noopener">Gemini API — Video understanding</a></li>
+<li><a href="https://aistudio.google.com/docs/changelog" target="_blank" rel="noopener">Gemini API — Changelog</a></li>
+</ul>
+<h2>À lire aussi</h2>
+<ul>
+<li><a href="/blog/omni-flash-video-api-gemini/">Générer de la vidéo avec l'API Gemini : Omni Flash remplace Veo 3.1</a></li>
+<li><a href="/blog/gemini-4-api-changements-decembre/">Gemini 4 dans l'API : ce qui a changé du 1er au 4 décembre</a></li>
+<li><a href="/blog/">Tous les articles du blog</a></li>
+</ul>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 KallisteSoft inc. · <a href="tel:+14389239562">438-923-9562</a></span>
+    <nav>
+      <a href="/brick-shatter/">Brick Shatter</a>
+      <a href="/block-daily/">Block Daily</a>
+      <a href="/unarrow/">Unarrow</a>
+      <a href="/void-raid/">Void Raid</a>
+      <a href="/neon-pop/">Neon Pop</a>
+      <a href="/neon-snake/">Neon Snake</a>
+      <a href="/neon-stack/">Neon Stack</a>
+      <a href="/audit-equipe/">Audit d'équipe</a>
+      <a href="/confidentialite/">Confidentialité</a>
+      <a href="/a-propos/">À propos</a>
+      <a href="https://www.instagram.com/kallistesoft/" rel="noopener" target="_blank">Instagram</a>
+      <a href="https://www.tiktok.com/@kallistesoft" rel="noopener" target="_blank">TikTok</a>
+      <a href="mailto:contact@kallistesoft.ca">Contact</a>
+      <a href="/en/" hreflang="en">English</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
