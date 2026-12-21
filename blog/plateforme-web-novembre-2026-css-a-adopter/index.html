@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plateforme web, novembre 2026 : ce qu'on peut adopter et ce qui attend — Kallistesoft</title>
+<meta name="description" content="Pseudo-classes d'état des médias, API Typed OM, anchor-visible : le résumé de novembre 2026 de web.dev, avec la marche à suivre pour adopter sans risque.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" hreflang="fr-CA" href="https://kallistesoft.ca/blog/plateforme-web-novembre-2026-css-a-adopter/">
+<link rel="alternate" hreflang="en-CA" href="https://kallistesoft.ca/en/blog/web-platform-november-2026-what-to-adopt/">
+<link rel="canonical" href="https://kallistesoft.ca/blog/plateforme-web-novembre-2026-css-a-adopter/">
+<meta property="og:title" content="Plateforme web, novembre 2026 : ce qu'on peut adopter et ce qui attend">
+<meta property="og:description" content="Pseudo-classes d'état des médias, API Typed OM, anchor-visible : le résumé de novembre 2026 de web.dev, avec la marche à suivre pour adopter sans risque.">
+<meta property="og:url" content="https://kallistesoft.ca/blog/plateforme-web-novembre-2026-css-a-adopter/">
+<meta name="theme-color" content="#060d24" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=20261128">
+<script src="/assets/site.js?v=20261113" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Plateforme web, novembre 2026 : ce qu'on peut adopter et ce qui attend","datePublished":"2026-12-21","author":{"@type":"Organization","name":"Kallistesoft","url":"https://kallistesoft.ca/"},"publisher":{"@type":"Organization","name":"Kallistesoft"},"inLanguage":"fr-CA","mainEntityOfPage":"https://kallistesoft.ca/blog/plateforme-web-novembre-2026-css-a-adopter/"}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Kallistesoft, accueil"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#2f6bff"/><path d="M11 14V34M23 14 11 25.5M15 21.5 24 34M37 16.5C35.6 14.7 34 14 32.2 14 29.7 14 28 15.6 28 17.7 28 22.6 37 20.8 37 27.6 37 31.6 34.8 34 31.8 34 29.8 34 28.2 33.1 27 31.4" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>kalliste<span>soft</span></span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="hide-sm" href="/#services">Services</a>
+      <a class="hide-sm" href="/#realisations">Réalisations</a>
+      <a class="hide-sm" href="/#jeux">Jeux</a>
+      <a class="hide-sm" href="/#approche">Approche</a>
+      <a class="hide-sm" href="/audit-equipe/">Équipes</a>
+      <a class="hide-sm" href="/blog/">Blog</a>
+      <a class="lang" href="/en/blog/web-platform-november-2026-what-to-adopt/" hreflang="en" lang="en">EN</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Changer de thème" data-to-light="Passer au thème clair" data-to-dark="Passer au thème sombre"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    <a class="btn btn-primary btn-sm" href="/#contact">Contact</a>
+  </div>
+</header>
+
+<main class="legal">
+<h1>Plateforme web, novembre 2026 : ce qu'on peut adopter et ce qui attend</h1>
+<p class="updated">Par <a href="/a-propos/">Kallistesoft</a> · <time datetime="2026-12-21">21 décembre 2026</time> · Lecture : 3 min</p>
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 400 220" style="width:100%;height:auto;max-height:240px" role="img" aria-label="Illustration : une fenêtre de navigateur avec du code"><title>Illustration : une fenêtre de navigateur avec du code</title><rect x="100" y="40" width="200" height="130" rx="12" fill="none" stroke="currentColor" stroke-width="4"/><path d="M100 70h200" stroke="currentColor" stroke-width="4"/><circle cx="118" cy="55" r="4" fill="#2f6bff"/><circle cx="134" cy="55" r="4" fill="#2f6bff"/><path d="M130 100l-20 20 20 20M270 100l20 20-20 20" stroke="#2f6bff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M215 95l-30 50" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg><figcaption>Illustration : une fenêtre de navigateur avec du code</figcaption></figure>
+<p>Information vérifiée le 21 décembre 2026 sur <a href="https://web.dev/blog/web-platform-11-2026" target="_blank" rel="noopener">web.dev</a>, dans le résumé « Nouveautés de la plateforme web en novembre », publié le 14 décembre. Il couvre Chrome 157 et 158 et Firefox 160 et 161; aucune nouvelle version stable de Safari n'est sortie ce mois-là. Voici les nouveautés utiles pour un site de PME, et comment les adopter sans casser personne.</p>
+
+<h2>Ce qui est maintenant « Baseline : nouvellement disponible »</h2>
+<p>Baseline indique qu'une fonction fonctionne dans les principaux navigateurs. Deux ensembles ont atteint ce statut :</p>
+<ul>
+<li><strong>Pseudo-classes d'état des médias</strong> (<code>:playing</code>, <code>:paused</code>, <code>:seeking</code>, <code>:buffering</code>, <code>:stalled</code>, <code>:muted</code>, <code>:volume-locked</code>), avec Chrome 158. Elles permettent de styler un <code>&lt;video&gt;</code> ou un <code>&lt;audio&gt;</code> selon son état, sans écouteurs JavaScript qui ajoutent des classes.</li>
+<li><strong>API CSS Typed Object Model</strong> et fonctions numériques comme <code>CSS.px()</code>, avec Firefox 161. Vous lisez et écrivez les styles sous forme d'objets typés, par <code>computedStyleMap()</code> et <code>attributeStyleMap</code>. Les interfaces de couleur (<code>CSSColorValue</code>, <code>CSSRGB</code>) ne sont encore prises en charge par aucun navigateur.</li>
+</ul>
+<pre><code>/* La pochette disparaît pendant la lecture, sans JavaScript */
+.lecteur:has(video:playing) .pochette { opacity: 0; }
+
+// Valeur typée plutôt qu'une chaîne "200px"
+el.attributeStyleMap.set('width', CSS.px(200));</code></pre>
+
+<h2>Pourquoi cela compte pour un petit site</h2>
+<p>Un site vitrine ou un portail client contient souvent une vidéo de présentation ou un balado. Jusqu'ici, afficher un bouton différent selon que la lecture est en cours ou en pause demandait du JavaScript, donc du code à maintenir et à tester. Avec les pseudo-classes d'état, le CSS suit l'état réel du média, même quand l'utilisateur utilise les commandes natives du navigateur. Moins de code, moins de cas limites, et un meilleur comportement avec les technologies d'assistance.</p>
+
+<h2>Autres changements, statut non précisé</h2>
+<table>
+<thead><tr><th>Fonction</th><th>Navigateur</th><th>À retenir</th></tr></thead>
+<tbody>
+<tr><td><code>random()</code></td><td>Firefox 161</td><td>Valeur aléatoire entre un minimum et un maximum, avec pas optionnel.</td></tr>
+<tr><td><code>text-decoration-inset</code></td><td>Chrome 157</td><td>Décale le début et la fin des soulignements.</td></tr>
+<tr><td><code>::highlight(*)</code></td><td>Chrome 158</td><td>Cible tous les surlignages personnalisés; spécificité nulle, donc idéal comme base.</td></tr>
+<tr><td><code>anchor-valid</code>, <code>anchor-visible</code></td><td>Chrome 157</td><td>Renommage au singulier de <code>position-visibility</code>; l'ancien pluriel reste en alias dépréciés.</td></tr>
+<tr><td><code>flow-start</code>, <code>flow-end</code></td><td>Chrome 158</td><td>Alias de <code>flex-start</code> et <code>flex-end</code>.</td></tr>
+</tbody>
+</table>
+<p>Le résumé signale aussi que <code>text-overflow</code> avec une chaîne personnalisée est décrit comme livré dans Chrome 157, alors que les données de compatibilité l'indiquent comme non pris en charge : vérifiez avant de vous y fier.</p>
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 480 140" style="width:100%;height:auto;" role="img" aria-label="Schéma : détecter la fonction, garder une base solide, puis améliorer là où c'est pris en charge"><title>Schéma : détecter la fonction, garder une base solide, puis améliorer là où c'est pris en charge</title><rect x="15" y="35" width="135" height="70" rx="10" fill="#2f6bff" stroke="#2f6bff" stroke-width="2.5"/><text x="82" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">1. Détecter</text><text x="82" y="84" text-anchor="middle" font-size="11" fill="#fff">@supports</text><path d="M152 70h16" stroke="currentColor" stroke-width="2"/><rect x="170" y="35" width="135" height="70" rx="10" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="237" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">2. Base solide</text><text x="237" y="84" text-anchor="middle" font-size="11" fill="currentColor">sans la fonction</text><path d="M307 70h16" stroke="currentColor" stroke-width="2"/><rect x="325" y="35" width="135" height="70" rx="10" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="392" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">3. Amélioration</text><text x="392" y="84" text-anchor="middle" font-size="11" fill="currentColor">si prise en charge</text></svg><figcaption>Adoption progressive : la base fonctionne partout, l'amélioration s'ajoute où le navigateur la gère.</figcaption></figure>
+<h2>Comment adopter, concrètement</h2>
+<ol>
+<li>Écrivez d'abord une version qui fonctionne sans la nouveauté.</li>
+<li>Testez la prise en charge avec <code>@supports selector(:playing)</code> ou en JavaScript (<code>'attributeStyleMap' in el</code>).</li>
+<li>Ajoutez l'amélioration à l'intérieur de ce bloc.</li>
+<li>Vérifiez sur un vrai appareil Safari, qui n'a pas eu de version ce mois-là.</li>
+</ol>
+
+<h2>Pièges à éviter</h2>
+<ul>
+<li>Utiliser <code>anchors-valid</code> (pluriel) dans du nouveau code : passez au singulier.</li>
+<li>Confondre « existe dans Chrome » et « est Baseline » : seul le second garantit une prise en charge large.</li>
+<li>Réécrire du code qui marche pour adopter l'API Typed OM : le gain est faible sans besoin réel de manipuler des unités.</li>
+</ul>
+
+<h2>Notre avis</h2>
+<p>Comme toujours avec les nouveautés CSS, la question n'est pas « est-ce que ça marche dans mon navigateur? » mais « que voit un visiteur dont le navigateur ne la connaît pas? ». Si la réponse est « une page tout à fait correcte, simplement moins raffinée », vous pouvez adopter. Les pseudo-classes d'état des médias sont la nouveauté la plus utile au quotidien : moins de JavaScript, moins de bogues d'état. Le reste est de l'ordre du confort. Gardez votre démarche habituelle : base solide, amélioration progressive.</p>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://web.dev/blog/web-platform-11-2026" target="_blank" rel="noopener">web.dev — Nouveautés de la plateforme web en novembre 2026</a></li>
+<li><a href="https://web.dev/baseline" target="_blank" rel="noopener">web.dev — Baseline</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/:playing" target="_blank" rel="noopener">MDN — pseudo-classe :playing</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/API/CSS_Typed_OM_API" target="_blank" rel="noopener">MDN — CSS Typed Object Model API</a></li>
+</ul>
+
+<h2>À lire aussi</h2>
+<ul>
+<li><a href="/blog/baseline-css-recent-sans-casser-site/">Baseline : utiliser du CSS récent sans casser votre site</a></li>
+<li><a href="/blog/site-web-rapide-accessible/">Créer un site web rapide et accessible</a></li>
+<li><a href="/blog/">Tous les articles du blogue</a></li>
+</ul>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 KallisteSoft inc. · <a href="tel:+14389239562">438-923-9562</a></span>
+    <nav>
+      <a href="/brick-shatter/">Brick Shatter</a>
+      <a href="/block-daily/">Block Daily</a>
+      <a href="/unarrow/">Unarrow</a>
+      <a href="/void-raid/">Void Raid</a>
+      <a href="/neon-pop/">Neon Pop</a>
+      <a href="/neon-snake/">Neon Snake</a>
+      <a href="/neon-stack/">Neon Stack</a>
+      <a href="/audit-equipe/">Audit d'équipe</a>
+      <a href="/confidentialite/">Confidentialité</a>
+      <a href="/a-propos/">À propos</a>
+      <a href="https://www.instagram.com/kallistesoft/" rel="noopener" target="_blank">Instagram</a>
+      <a href="https://www.tiktok.com/@kallistesoft" rel="noopener" target="_blank">TikTok</a>
+      <a href="mailto:contact@kallistesoft.ca">Contact</a>
+      <a href="/en/" hreflang="en">English</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

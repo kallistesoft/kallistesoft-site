@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Android 18 : le ramasse-miettes basé sur le temps, ce qu'il faut vérifier — Kallistesoft</title>
+<meta name="description" content="Android 18 déclenche le ramasse-miettes d'ART selon le temps écoulé. Trois vérifications pour votre application : System.gc(), totalMemory() et allocations.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" hreflang="fr-CA" href="https://kallistesoft.ca/blog/android-18-ramasse-miettes-temps-que-faire/">
+<link rel="alternate" hreflang="en-CA" href="https://kallistesoft.ca/en/blog/android-18-time-based-garbage-collection/">
+<link rel="canonical" href="https://kallistesoft.ca/blog/android-18-ramasse-miettes-temps-que-faire/">
+<meta property="og:title" content="Android 18 : le ramasse-miettes basé sur le temps, ce qu'il faut vérifier">
+<meta property="og:description" content="Android 18 déclenche le ramasse-miettes d'ART selon le temps écoulé. Trois vérifications pour votre application : System.gc(), totalMemory() et allocations.">
+<meta property="og:url" content="https://kallistesoft.ca/blog/android-18-ramasse-miettes-temps-que-faire/">
+<meta name="theme-color" content="#060d24" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=20261128">
+<script src="/assets/site.js?v=20261113" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Android 18 : le ramasse-miettes basé sur le temps, ce qu'il faut vérifier","datePublished":"2026-12-21","author":{"@type":"Organization","name":"Kallistesoft","url":"https://kallistesoft.ca/"},"publisher":{"@type":"Organization","name":"Kallistesoft"},"inLanguage":"fr-CA","mainEntityOfPage":"https://kallistesoft.ca/blog/android-18-ramasse-miettes-temps-que-faire/"}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Kallistesoft, accueil"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#2f6bff"/><path d="M11 14V34M23 14 11 25.5M15 21.5 24 34M37 16.5C35.6 14.7 34 14 32.2 14 29.7 14 28 15.6 28 17.7 28 22.6 37 20.8 37 27.6 37 31.6 34.8 34 31.8 34 29.8 34 28.2 33.1 27 31.4" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>kalliste<span>soft</span></span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="hide-sm" href="/#services">Services</a>
+      <a class="hide-sm" href="/#realisations">Réalisations</a>
+      <a class="hide-sm" href="/#jeux">Jeux</a>
+      <a class="hide-sm" href="/#approche">Approche</a>
+      <a class="hide-sm" href="/audit-equipe/">Équipes</a>
+      <a class="hide-sm" href="/blog/">Blog</a>
+      <a class="lang" href="/en/blog/android-18-time-based-garbage-collection/" hreflang="en" lang="en">EN</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Changer de thème" data-to-light="Passer au thème clair" data-to-dark="Passer au thème sombre"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    <a class="btn btn-primary btn-sm" href="/#contact">Contact</a>
+  </div>
+</header>
+
+<main class="legal">
+<h1>Android 18 : le ramasse-miettes basé sur le temps, ce qu'il faut vérifier</h1>
+<p class="updated">Par <a href="/a-propos/">Kallistesoft</a> · <time datetime="2026-12-21">21 décembre 2026</time> · Lecture : 3 min</p>
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 400 220" style="width:100%;height:auto;max-height:240px" role="img" aria-label="Illustration : une mémoire et une horloge, symbole du ramasse-miettes basé sur le temps"><title>Illustration : une mémoire et une horloge, symbole du ramasse-miettes basé sur le temps</title><rect x="150" y="50" width="100" height="110" rx="10" fill="none" stroke="currentColor" stroke-width="4"/><path d="M165 140h70M165 118h70M165 96h40" stroke="#2f6bff" stroke-width="8" stroke-linecap="round"/><circle cx="290" cy="105" r="30" fill="none" stroke="currentColor" stroke-width="4"/><path d="M290 85v20l14 8" stroke="#2f6bff" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M100 105h40M250 105h0" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg><figcaption>Illustration : une mémoire et une horloge, symbole du ramasse-miettes basé sur le temps</figcaption></figure>
+<p>Information vérifiée le 21 décembre 2026 sur le <a href="https://developer.android.com/blog/posts/time-based-garbage-collection-triggering" target="_blank" rel="noopener">blogue officiel des développeurs Android</a> (article du 17 décembre). Android change la façon dont le ramasse-miettes (GC) d'ART, le moteur d'exécution des applications, décide de passer. Le changement est prévu par défaut sur Android 18 et plus, pour toutes les applications, peu importe leur <code>targetSdkVersion</code>. Voici ce que cela change pour vous, et ce qui ne change pas.</p>
+
+<h2>Ce qui change, en deux phrases</h2>
+<p>Jusqu'ici, ART déclenchait une collecte quand le tas atteignait une taille cible calculée à partir de la quantité d'objets vivants, avec sept paramètres de réglage propres à chaque fabricant. Le déclenchement « basé sur le temps » regarde plutôt combien de temps s'est écoulé depuis la dernière collecte et cherche un équilibre entre le temps de processeur consacré au GC et la mémoire occupée par des objets inatteignables. Selon l'article, il ne reste que deux paramètres : <code>heapsize</code> et <code>heapgrowthlimit</code>.</p>
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 480 150" style="width:100%;height:auto;" role="img" aria-label="Graphique : un seuil fixe contre un seuil qui décroît avec le temps depuis la dernière collecte"><title>Graphique : un seuil fixe contre un seuil qui décroît avec le temps depuis la dernière collecte</title><path d="M40 20V120H450" fill="none" stroke="currentColor" stroke-width="2"/><path d="M40 45H440" stroke="currentColor" stroke-width="2.5" stroke-dasharray="6 5" opacity=".6"/><path d="M40 35C120 50 200 85 440 105" fill="none" stroke="#2f6bff" stroke-width="3.5"/><text x="445" y="49" font-size="11" fill="currentColor" text-anchor="end" dy="-6">Seuil fixe</text><text x="440" y="100" font-size="11" fill="#2f6bff" text-anchor="end" dy="-12" font-weight="600">Seuil qui décroît avec le temps</text><text x="245" y="138" font-size="11" fill="currentColor" text-anchor="middle">Temps depuis la dernière collecte</text></svg><figcaption>Seuil de déclenchement : fixe avec l'ancienne méthode, décroissant avec le temps avec la nouvelle (schéma simplifié).</figcaption></figure>
+<h2>Ce que vous verrez dans votre application</h2>
+<ul>
+<li>Pendant une période de forte allocation, le tas peut grossir davantage qu'avant, puis il rétrécit quand le rythme d'allocation baisse ou que l'application devient inactive.</li>
+<li>Une application qui fait une rafale d'allocations puis s'arrête finira par déclencher une collecte, car la cible décroît avec le temps. Plus besoin de ruses pour « nettoyer » un service inactif.</li>
+<li>Réduire les allocations reste le levier le plus efficace : avec le nouveau mode, cela diminue aussi la taille totale du tas et augmente son taux d'utilisation.</li>
+</ul>
+<p>Les essais de Google sur des Pixel inscrits à la bêta d'Android 17 ont montré moins de temps processeur passé à compresser la mémoire inactive et, sur les appareils ayant moins de RAM, moins de fermetures d'applications par manque de mémoire et moins de démarrages à froid. Google précise que les résultats varient selon l'appareil et la charge de travail.</p>
+
+<h2>Trois choses à faire</h2>
+<ol>
+<li><strong>Retirer les appels à <code>System.gc()</code> et <code>Runtime.gc()</code>.</strong> Ces appels déclenchent une collecte complète avec compactage, coûteuse, destinée surtout aux tests. Ils contournent aussi les gains visés à l'échelle de l'appareil.</li>
+<li><strong>Ne pas deviner la prochaine collecte avec <code>totalMemory()</code> ou <code>freeMemory()</code>.</strong> Sous le nouveau mode, <code>totalMemory()</code> correspond à la limite de croissance du tas, pas à la cible. La différence des deux reste valable pour mesurer la mémoire occupée par les objets vivants.</li>
+<li><strong>Profiler les allocations</strong> avec Perfetto (profilage des allocations ART) pour trouver les sources de « churn » : objets temporaires dans les boucles, chaînes concaténées, conversions répétées.</li>
+</ol>
+<pre><code># repérer les appels problématiques
+grep -rnE "System\.gc\(\)|Runtime\.getRuntime\(\)\.gc\(\)|totalMemory\(\)|freeMemory\(\)" app/src</code></pre>
+
+<h2>Pièges courants</h2>
+<ul>
+<li>Un SDK tiers qui appelle <code>System.gc()</code> : cherchez aussi dans les dépendances et signalez-le à l'éditeur.</li>
+<li>Des tableaux de bord internes qui affichent « Heap Size » et « Heap Free » de <code>dumpsys meminfo</code> : ces champs reflètent <code>totalMemory()</code> et <code>freeMemory()</code> et seront donc modifiés. « Heap Alloc » garde son sens.</li>
+<li>Comparer des mesures avant et après sans changer d'appareil : testez sur un Pixel sous Android 17 (appareil physique, pas l'émulateur Android 17) ou sur Android 18 bêta.</li>
+</ul>
+
+<h2>Notre avis</h2>
+<p>Pour une petite équipe, l'action est modeste : un audit d'une heure du code et des dépendances, puis une session de profilage sur l'écran le plus gourmand. Ce n'est pas une raison de paniquer, mais c'est un bon prétexte pour corriger une mauvaise habitude, l'appel manuel au GC, avant qu'elle ne coûte de la fluidité à vos utilisateurs sur les appareils d'entrée de gamme.</p>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://developer.android.com/blog/posts/time-based-garbage-collection-triggering" target="_blank" rel="noopener">Android Developers Blog — How it works: time-based garbage collection triggering</a></li>
+<li><a href="https://perfetto.dev/docs/data-sources/native-heap-profiler" target="_blank" rel="noopener">Perfetto — profilage des allocations ART</a></li>
+<li><a href="https://developer.android.com/topic/performance/memory" target="_blank" rel="noopener">Android — vue d'ensemble de la gestion de la mémoire</a></li>
+<li><a href="https://developer.android.com/blog/posts/the-first-beta-of-android-18" target="_blank" rel="noopener">Android Developers Blog — The first beta of Android 18</a></li>
+</ul>
+
+<h2>À lire aussi</h2>
+<ul>
+<li><a href="/blog/android-18-beta-1-a-tester/">Android 18 bêta 1 : ce qu'il faut tester dès maintenant</a></li>
+<li><a href="/blog/android-17-api-37-changements-a-tester/">Android 17 (API 37) : les changements de comportement à tester avant de relever votre cible</a></li>
+<li><a href="/blog/">Tous les articles du blogue</a></li>
+</ul>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 KallisteSoft inc. · <a href="tel:+14389239562">438-923-9562</a></span>
+    <nav>
+      <a href="/brick-shatter/">Brick Shatter</a>
+      <a href="/block-daily/">Block Daily</a>
+      <a href="/unarrow/">Unarrow</a>
+      <a href="/void-raid/">Void Raid</a>
+      <a href="/neon-pop/">Neon Pop</a>
+      <a href="/neon-snake/">Neon Snake</a>
+      <a href="/neon-stack/">Neon Stack</a>
+      <a href="/audit-equipe/">Audit d'équipe</a>
+      <a href="/confidentialite/">Confidentialité</a>
+      <a href="/a-propos/">À propos</a>
+      <a href="https://www.instagram.com/kallistesoft/" rel="noopener" target="_blank">Instagram</a>
+      <a href="https://www.tiktok.com/@kallistesoft" rel="noopener" target="_blank">TikTok</a>
+      <a href="mailto:contact@kallistesoft.ca">Contact</a>
+      <a href="/en/" hreflang="en">English</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
