@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Opus 5.6 et Sonnet 5.6 : ce qui casse en migrant, et comment tester — Kallistesoft</title>
+<meta name="description" content="Opus 5.6 et Sonnet 5.6 sont sortis le 21 décembre : prix, réflexion toujours active, paramètres refusés et plan de migration.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" hreflang="fr-CA" href="https://kallistesoft.ca/blog/claude-opus-sonnet-5-6-migrer/">
+<link rel="alternate" hreflang="en-CA" href="https://kallistesoft.ca/en/blog/claude-opus-sonnet-5-6-migrate/">
+<link rel="canonical" href="https://kallistesoft.ca/blog/claude-opus-sonnet-5-6-migrer/">
+<meta property="og:title" content="Claude Opus 5.6 et Sonnet 5.6 : ce qui casse en migrant, et comment tester">
+<meta property="og:description" content="Opus 5.6 et Sonnet 5.6 sont sortis le 21 décembre : prix, réflexion toujours active, paramètres refusés et plan de migration.">
+<meta property="og:url" content="https://kallistesoft.ca/blog/claude-opus-sonnet-5-6-migrer/">
+<meta name="theme-color" content="#060d24" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=20261128">
+<script src="/assets/site.js?v=20261113" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Claude Opus 5.6 et Sonnet 5.6 : ce qui casse en migrant, et comment tester","datePublished":"2026-12-22","author":{"@type":"Organization","name":"Kallistesoft","url":"https://kallistesoft.ca/"},"publisher":{"@type":"Organization","name":"Kallistesoft"},"inLanguage":"fr-CA","mainEntityOfPage":"https://kallistesoft.ca/blog/claude-opus-sonnet-5-6-migrer/"}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Kallistesoft, accueil"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#2f6bff"/><path d="M11 14V34M23 14 11 25.5M15 21.5 24 34M37 16.5C35.6 14.7 34 14 32.2 14 29.7 14 28 15.6 28 17.7 28 22.6 37 20.8 37 27.6 37 31.6 34.8 34 31.8 34 29.8 34 28.2 33.1 27 31.4" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>kalliste<span>soft</span></span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="hide-sm" href="/#services">Services</a>
+      <a class="hide-sm" href="/#realisations">Réalisations</a>
+      <a class="hide-sm" href="/#jeux">Jeux</a>
+      <a class="hide-sm" href="/#approche">Approche</a>
+      <a class="hide-sm" href="/audit-equipe/">Équipes</a>
+      <a class="hide-sm" href="/blog/">Blog</a>
+      <a class="lang" href="/en/blog/claude-opus-sonnet-5-6-migrate/" hreflang="en" lang="en">EN</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Changer de thème" data-to-light="Passer au thème clair" data-to-dark="Passer au thème sombre"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    <a class="btn btn-primary btn-sm" href="/#contact">Contact</a>
+  </div>
+</header>
+
+<main class="legal">
+<h1>Claude Opus 5.6 et Sonnet 5.6 : ce qui casse en migrant, et comment tester</h1>
+<p class="updated">Par <a href="/a-propos/">Kallistesoft</a> · <time datetime="2026-12-22">22 décembre 2026</time> · Lecture : 3 min</p>
+<p>Information vérifiée le 22 décembre 2026 dans les <a href="https://platform.claude.com/docs/en/release-notes/overview" target="_blank" rel="noopener">notes de version de la plateforme Claude</a> et dans le <a href="https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide" target="_blank" rel="noopener">guide de migration de Sonnet 5.6</a>. Le 21 décembre, Anthropic a lancé Claude Opus 5.6 (<code>claude-opus-5-6</code>) et Claude Sonnet 5.6 (<code>claude-sonnet-5-6</code>). Notre article sur Fable 5.2 aidait à choisir un modèle; celui-ci porte sur ce qui casse quand on change l'identifiant.</p>
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 400 220" style="width:100%;height:auto;max-height:240px" role="img" aria-label="Illustration : deux fenêtres de requête, l'ancienne et la nouvelle, reliées par une flèche"><title>Illustration : deux fenêtres de requête, l'ancienne et la nouvelle, reliées par une flèche</title><rect x="60" y="50" width="110" height="120" rx="14" fill="none" stroke="currentColor" stroke-width="4"/><rect x="230" y="50" width="110" height="120" rx="14" fill="none" stroke="#2f6bff" stroke-width="4"/><path d="M80 90h70M80 115h50M80 140h60" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M250 90h70M250 115h70M250 140h40" stroke="#2f6bff" stroke-width="4" stroke-linecap="round"/><path d="M178 110h44m-10-10 10 10-10 10" fill="none" stroke="#2f6bff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>Illustration : deux fenêtres de requête, l'ancienne et la nouvelle, reliées par une flèche</figcaption></figure>
+<h2>Ce que disent les notes de version</h2>
+<table>
+<thead><tr><th>Modèle</th><th>Rôle indiqué</th><th>Prix par million de jetons (entrée / sortie)</th></tr></thead>
+<tbody>
+<tr><td>Opus 5.6</td><td>Codage agentique de longue durée et travail du savoir</td><td>4 $ / 20 $</td></tr>
+<tr><td>Sonnet 5.6</td><td>Charges de codage, d'agents et d'entreprise bien délimitées</td><td>2 $ / 10 $</td></tr>
+</tbody>
+</table>
+<p>Les notes ne donnent ni la fenêtre de contexte ni la sortie maximale : consultez la page de présentation de chaque modèle avant de dimensionner vos requêtes. Autre point à valider : Opus 5.6 exige une conservation des données de 30 jours, sauf si votre organisation est admissible à la rétention nulle. Si vous traitez des renseignements personnels, parlez-en à la personne responsable de la vie privée avant de basculer.</p>
+
+<h2>Sonnet 5.6 : ce qui change depuis la version 5.5</h2>
+<ul>
+<li>La réflexion est toujours active : on ne peut ni la désactiver ni lui fixer un budget.</li>
+<li>L'effort par défaut passe de <code>high</code> à <code>medium</code>. Le prix par jeton reste le même qu'avec Sonnet 5.5, selon le guide.</li>
+<li>Si vous renvoyez des blocs de réflexion, tout ce qui les précède doit rester identique, sinon la requête échoue par défaut.</li>
+<li>Les résumés de réflexion arrivent une fois le raisonnement terminé (idem pour Opus 5.6). Un affichage en direct a besoin d'un autre indicateur de progression.</li>
+</ul>
+<p>Le guide énumère aussi les requêtes qui renvoient une erreur 400 :</p>
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 480 140" style="width:100%;height:auto;" role="img" aria-label="Les quatre règles de requête vérifiées par Sonnet 5.6 avant de répondre"><title>Les quatre règles de requête vérifiées par Sonnet 5.6 avant de répondre</title><rect x="10" y="40" width="120" height="50" rx="10" fill="none" stroke="currentColor" stroke-width="3"/><text x="70" y="62" text-anchor="middle" font-size="12" fill="currentColor">Requête</text><text x="70" y="78" text-anchor="middle" font-size="11" fill="currentColor">ancien code</text><path d="M132 65h36m-8-8 8 8-8 8" fill="none" stroke="#2f6bff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="170" y="25" width="140" height="80" rx="10" fill="none" stroke="#2f6bff" stroke-width="3"/><text x="240" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">4 règles</text><text x="240" y="68" text-anchor="middle" font-size="11" fill="currentColor">thinking · tool_choice</text><text x="240" y="85" text-anchor="middle" font-size="11" fill="currentColor">sampling · prefill</text><path d="M312 65h36m-8-8 8 8-8 8" fill="none" stroke="#2f6bff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="350" y="40" width="120" height="50" rx="10" fill="none" stroke="currentColor" stroke-width="3"/><text x="410" y="70" text-anchor="middle" font-size="12" fill="currentColor">Réponse ou 400</text></svg><figcaption>Les quatre règles de requête vérifiées par Sonnet 5.6 avant de répondre</figcaption></figure>
+<pre><code>curl https://api.anthropic.com/v1/messages \
+  -H "anthropic-version: 2026-10-21" \
+  -H "content-type: application/json" \
+  -d '{"model":"claude-sonnet-5-6","max_tokens":4096,
+       "messages":[{"role":"user","content":"Résume ce contrat"}],
+       "output_config":{"effort":"medium"}}'</code></pre>
+<p>Ce qu'il faut retirer ou remplacer : <code>thinking</code> désactivé ou avec budget (omettez-le ou utilisez <code>"adaptive"</code>), <code>tool_choice</code> autre que <code>auto</code> ou <code>none</code>, <code>temperature</code>, <code>top_p</code> et <code>top_k</code>, et un dernier message d'assistant prérempli.</p>
+
+<h2>Pour les deux modèles : un nouveau motif d'arrêt</h2>
+<p>Avec les sorties structurées ou les appels d'outils stricts, la réponse peut s'arrêter avec <code>schema_enforcement_failed</code> : la sortie n'a jamais respecté votre schéma. Gérez ce cas et mettez le SDK à jour.</p>
+
+<h2>Lequel essayer en premier?</h2>
+<p>Suivez les rôles indiqués par Anthropic : Sonnet 5.6 pour des tâches bien délimitées (classement, extraction, assistance dans une app) et Opus 5.6 pour les travaux longs d'agent ou de codage. Comme le prix par jeton de Sonnet 5.6 est la moitié de celui d'Opus 5.6 selon les notes, commencez par lui et passez à Opus seulement si vos propres tests montrent un écart de qualité qui justifie la différence. Aucun test public ne remplace vos données.</p>
+
+<h2>Plan de migration en cinq étapes</h2>
+<ol>
+<li>Lire la liste de vérification du modèle visé (liens dans les sources).</li>
+<li>Mettre à jour le SDK et toute passerelle qui adapte les requêtes selon l'identifiant.</li>
+<li>Retirer les paramètres refusés, puis fixer <code>effort</code> explicitement.</li>
+<li>Rejouer vos cas de test à trois niveaux d'effort et comparer qualité, délai et coût.</li>
+<li>Basculer une petite part du trafic, puis le reste.</li>
+</ol>
+
+<h2>Pièges courants</h2>
+<ul>
+<li>Croire que « même prix » veut dire « même facture » : un effort différent change le nombre de jetons de réflexion.</li>
+<li>Oublier le code qui modifie l'historique (résumés, troncatures) : il peut maintenant échouer.</li>
+<li>Laisser un test automatisé forcer un outil avec <code>tool_choice</code>.</li>
+</ul>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://platform.claude.com/docs/en/release-notes/overview" target="_blank" rel="noopener">Claude Platform — Release notes</a></li>
+<li><a href="https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide" target="_blank" rel="noopener">Claude Docs — Sonnet 5.6 migration guide</a></li>
+<li><a href="https://platform.claude.com/docs/en/models/opus-5-6/migration-guide" target="_blank" rel="noopener">Claude Docs — Opus 5.6 migration guide</a></li>
+<li><a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">Claude Docs — Pricing</a></li>
+</ul>
+
+<h2>À lire aussi</h2>
+<ul>
+<li><a href="/blog/claude-fable-5-2-quel-modele-choisir/">Claude Fable 5.2 : quel modèle choisir pour votre application?</a></li>
+<li><a href="/blog/claude-api-modeles-retires/">API Claude : gérer les retraits de modèles</a></li>
+<li><a href="/blog/claude-api-cache-de-prompt/">Réduire la facture de l'API Claude avec le cache de prompt</a></li>
+<li><a href="/blog/">Tous les articles du blogue</a></li>
+</ul>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 KallisteSoft inc. · <a href="tel:+14389239562">438-923-9562</a></span>
+    <nav>
+      <a href="/brick-shatter/">Brick Shatter</a>
+      <a href="/block-daily/">Block Daily</a>
+      <a href="/unarrow/">Unarrow</a>
+      <a href="/void-raid/">Void Raid</a>
+      <a href="/neon-pop/">Neon Pop</a>
+      <a href="/neon-snake/">Neon Snake</a>
+      <a href="/neon-stack/">Neon Stack</a>
+      <a href="/audit-equipe/">Audit d'équipe</a>
+      <a href="/confidentialite/">Confidentialité</a>
+      <a href="/a-propos/">À propos</a>
+      <a href="https://www.instagram.com/kallistesoft/" rel="noopener" target="_blank">Instagram</a>
+      <a href="https://www.tiktok.com/@kallistesoft" rel="noopener" target="_blank">TikTok</a>
+      <a href="mailto:contact@kallistesoft.ca">Contact</a>
+      <a href="/en/" hreflang="en">English</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
