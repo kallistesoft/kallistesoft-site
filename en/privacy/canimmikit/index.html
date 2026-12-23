@@ -45,17 +45,17 @@
 
 <main class="legal">
 <h1>Privacy policy — CanImmiKit</h1>
-<p class="updated">Last updated: December 17, 2026</p>
+<p class="updated">Last updated: December 23, 2026</p>
 <p>CanImmiKit is an independent app for Android and iOS published by KallisteSoft inc. (Alberta, Canada). It is not affiliated with Immigration, Refugees and Citizenship Canada (IRCC), the Government of Canada or the Government of Quebec.</p>
 <h2>In short</h2>
 <ul>
-  <li><strong>We have no user accounts.</strong> What you enter in "Mon dossier" (application type, dates, steps) stays on your device and is never sent to us.</li>
+  <li><strong>We have no user accounts.</strong> What you enter in "My application" (application type, dates, steps), "My deadlines", "My documents" and "My days in Canada" (dates, trips, ticked documents), and your answers to "Where are you now?" and to which application you are preparing, stay on your device and are never sent to us.</li>
   <li>Your exam results, goals and settings stay on your device too.</li>
-  <li>If you use the writing correction, the text you submit goes through our servers to our service provider Anthropic to produce the correction; we do not keep the text.</li>
+  <li>If you use the writing correction, the text you submit goes through our servers to our service provider Anthropic to produce the correction; we do not keep the text. For speaking, your phone turns your voice into text; only that text is sent, never the sound.</li>
   <li>The app uses a few Google services (statistics, crash reports, ads, notifications, abuse protection) and the app stores for purchases, described below.</li>
 </ul>
 <h2>What stays on your device</h2>
-<p>Mock exam and practice results, mistakes to review, question-of-the-day streak, chosen goals, language, applications tracked in "Mon dossier" and their reminders, cached copies of processing times, draws and news, the number of free corrections left and whether you accepted the correction notice. None of it is sent to us. Uninstalling the app deletes it.</p>
+<p>Mock exam and practice results, mistakes to review, question-of-the-day streak, chosen goals, language, your stage and the application you are preparing, applications tracked in "My application", tracked dates, trips and documents, and their reminders, cached copies of processing times, draws and news, the number of free corrections left and whether you accepted the correction notice. None of it is sent to us. Uninstalling the app deletes it.</p>
 <h2 id="correction">Writing correction</h2>
 <p>The writing correction gives an automated correction of TCF/TEF writing tasks. It is offered only in some versions of the app. When you use the writing correction:</p>
 <ul>
@@ -66,12 +66,18 @@
   <li><strong>Outside Québec and Canada:</strong> your text is processed by Anthropic in the United States.</li>
   <li><strong>Don't enter personal information</strong> (name, address, file number, etc.) in the texts you submit.</li>
 </ul>
+<h2 id="speaking">Speaking correction</h2>
+<ul>
+  <li><strong>Your voice becomes text on your phone:</strong> when you tap "Start speaking", the app uses your phone's microphone and speech recognition service (Apple on iPhone, Google or the maker's on Android). If French is not installed on the device, that service may process your voice on its own servers, under Apple's or Google's policy. The app keeps no recording: the sound is sent neither to our servers nor to Anthropic.</li>
+  <li><strong>What is sent:</strong> only when you ask for the correction, the heard text, the task and how long you spoke, under the same rules as the writing correction above. We do not keep this text.</li>
+  <li><strong>Permissions:</strong> the microphone (Android and iPhone) and speech recognition (iPhone) are asked the first time you speak. You can withdraw them at any time in the phone's settings.</li>
+</ul>
 <h2>Purchases and subscription</h2>
 <p><strong>"No ads" purchase</strong> — a one-time purchase that removes the ads.</p>
 <p><strong>Coach Plus subscription</strong> — where offered, a weekly, monthly or quarterly subscription that adds writing corrections and removes the ads. To turn it on, the app sends the store's purchase proof to our Cloud Functions (same region and protections as above), which check it with Apple or Google. We keep one record per subscription: the store, product and period, its state and end date, the corrections used in the current day and month, the anonymous identifiers linked to it, and the App Store original transaction identifier (iPhone) or the Google Play purchase token and its hash (Android). Apple and Google send us renewal and cancellation notices; we keep only each notice's identifier, for 30 days, so it is not processed twice. We keep the subscription record while it is needed to manage the subscription; you can ask us to delete it.</p>
 <p>All payments are handled by Google Play or the App Store. We never receive your name, store account or payment details.</p>
 <h2>Third-party services</h2>
-<p><strong>Firebase Analytics (Google)</strong> — anonymous usage statistics: screens opened, exams started and finished, corrections, purchases, app version, device type, approximate country. Used to improve the app. A random installation identifier is used; no name, email, "Mon dossier" content or correction text is sent.</p>
+<p><strong>Firebase Analytics (Google)</strong> — anonymous usage statistics: screens opened, buttons used, exams started and finished, corrections, purchases (completed, cancelled or failed, with the kind of error), app version, device type, approximate country. Used to improve the app. A random installation identifier is used; no name, email, content of your application, deadlines, documents or days in Canada, answer about your situation, or correction text is sent.</p>
 <p><strong>Firebase Crashlytics (Google)</strong> — when the app crashes: the technical error trace, device model, system and app version, installation identifier. Used only to fix bugs.</p>
 <p><strong>Firebase Cloud Messaging (Google)</strong> — if you turn on Express Entry draw alerts, your device gets a notification token and subscribes to "topics" (for example, one category's draws, in your language). Alerts are sent to everyone subscribed to a topic: we don't know who you are. Turn alerts off in Settings to unsubscribe.</p>
 <p><strong>Google AdMob</strong> — the free version shows ads. AdMob may use the device's advertising ID, IP address and technical information to show, cap and measure ads. In Canada and elsewhere, a Google consent form lets you choose personalised or non-personalised ads; you can change your choice in Settings › "Privacy options (ads)" when the option is offered. On iPhone, the app asks for tracking permission (App Tracking Transparency) before any personalised ad. The "No ads" purchase or the subscription removes the ads.</p>
@@ -79,7 +85,7 @@
 <p><strong>French test recordings</strong> — for the TCF/TEF listening exercises, the app downloads the audio recordings from our website kallistesoft.ca, then keeps them on the device. Our host (GoDaddy) sees the device's IP address, as with any website visit; no personal data is sent and we don't use those logs to identify you.</p>
 <p>These providers' policies: Google (<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>), Apple (<a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a>), Anthropic (<a href="https://www.anthropic.com/legal/privacy">https://www.anthropic.com/legal/privacy</a>).</p>
 <h2>Notifications</h2>
-<p>"Mon dossier" reminders are scheduled on the device, with no server. Draw alerts go through Firebase Cloud Messaging (above). You can turn each off in the app or in the phone's settings.</p>
+<p>"My application", "My deadlines" and question-of-the-day reminders are scheduled on the device, with no server. Draw alerts go through Firebase Cloud Messaging (above). You can turn each off in the app or in the phone's settings.</p>
 <h2>Children</h2>
 <p>The app is meant for adults preparing an immigration step. It is not directed to children under 13.</p>
 <h2>Transfers outside Québec and Canada</h2>
