@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compose : une skill officielle pour que votre agent IA traque les images perdues — Kallistesoft</title>
+<meta name="description" content="La skill jetpack-compose-performance : installation, trois bogues typiques, résultats rapportés et précautions.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" hreflang="fr-CA" href="https://kallistesoft.ca/blog/skill-ia-performance-jetpack-compose/">
+<link rel="alternate" hreflang="en-CA" href="https://kallistesoft.ca/en/blog/ai-agent-jetpack-compose-performance-skill/">
+<link rel="canonical" href="https://kallistesoft.ca/blog/skill-ia-performance-jetpack-compose/">
+<meta property="og:title" content="Compose : une skill officielle pour traquer les images perdues">
+<meta property="og:description" content="La skill jetpack-compose-performance : installation, trois bogues typiques, résultats rapportés et précautions.">
+<meta property="og:url" content="https://kallistesoft.ca/blog/skill-ia-performance-jetpack-compose/">
+<meta name="theme-color" content="#060d24" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=20261128">
+<script src="/assets/site.js?v=20261113" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Compose : une skill officielle pour traquer les images perdues","datePublished":"2026-12-23","author":{"@type":"Organization","name":"Kallistesoft","url":"https://kallistesoft.ca/"},"publisher":{"@type":"Organization","name":"Kallistesoft"},"inLanguage":"fr-CA","mainEntityOfPage":"https://kallistesoft.ca/blog/skill-ia-performance-jetpack-compose/"}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Kallistesoft, accueil"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#2f6bff"/><path d="M11 14V34M23 14 11 25.5M15 21.5 24 34M37 16.5C35.6 14.7 34 14 32.2 14 29.7 14 28 15.6 28 17.7 28 22.6 37 20.8 37 27.6 37 31.6 34.8 34 31.8 34 29.8 34 28.2 33.1 27 31.4" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>kalliste<span>soft</span></span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="hide-sm" href="/#services">Services</a>
+      <a class="hide-sm" href="/#realisations">Réalisations</a>
+      <a class="hide-sm" href="/#jeux">Jeux</a>
+      <a class="hide-sm" href="/#approche">Approche</a>
+      <a class="hide-sm" href="/audit-equipe/">Équipes</a>
+      <a class="hide-sm" href="/blog/">Blog</a>
+      <a class="lang" href="/en/blog/ai-agent-jetpack-compose-performance-skill/" hreflang="en" lang="en">EN</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Changer de thème" data-to-light="Passer au thème clair" data-to-dark="Passer au thème sombre"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    <a class="btn btn-primary btn-sm" href="/#contact">Contact</a>
+  </div>
+</header>
+
+<main class="legal">
+<h1>Compose : une skill officielle pour que votre agent IA traque les images perdues</h1>
+<p class="updated">Par <a href="/a-propos/">Kallistesoft</a> · <time datetime="2026-12-23">23 décembre 2026</time> · Lecture : 3 min</p>
+<p>Information vérifiée le 23 décembre 2026 dans le <a href="https://developer.android.com/blog/posts/jetpack-compose-performance-skill-ai-agent" target="_blank" rel="noopener">billet officiel d'Android Developers</a> du 15 décembre. Sur un téléphone à 120 Hz, une app dispose d'environ 8,3 ms pour produire chaque image. Pour aider les agents IA à repérer ce qui fait manquer cette cible, l'équipe Android publie une <em>skill</em> officielle : <code>jetpack-compose-performance</code>. Voici comment l'utiliser, ce qu'elle trouve, et surtout comment ne pas lui faire une confiance aveugle.</p>
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 400 220" style="width:100%;height:auto;max-height:240px" role="img" aria-label="Illustration : une courbe de performance dans un écran" xmlns="http://www.w3.org/2000/svg"><title>Illustration : une courbe de performance dans un écran</title><rect x="60" y="40" width="280" height="140" rx="16" fill="none" stroke="currentColor" stroke-width="4"/><path d="M85 140l45-35 40 20 50-55 45 25 30-30" fill="none" stroke="#2f6bff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="300" cy="75" r="7" fill="#2f6bff"/><path d="M85 160h230" stroke="currentColor" stroke-width="3" opacity=".4" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption style="font-size:.9em;opacity:.8;margin-top:.5rem">Illustration : suivre le temps de rendu image par image.</figcaption></figure>
+<h2>Installation en deux commandes</h2>
+<p>Installez d'abord l'<a href="https://developer.android.com/tools/agents/android-skills" target="_blank" rel="noopener">Android CLI et ses skills</a>, puis ajoutez la skill à votre projet :</p>
+<pre><code>android skills add jetpack-compose-performance
+# ou voir toutes les skills officielles
+android skills list</code></pre>
+<p>Demandez ensuite à votre agent, par exemple : « Audite cet écran pour la performance Compose et explique chaque constat avec un avant et un après. » La skill vérifie d'abord les bases (tester en build Release, garder R8 actif, utiliser des Baseline Profiles pour les parcours clés), puis parcourt sept domaines : état et stabilité, mises en page, listes paresseuses, animations, effets et cycle de vie, dessin personnalisé, modificateurs personnalisés.</p>
+<h2>Trois bogues typiques</h2>
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 400 220" style="width:100%;height:auto;max-height:240px" role="img" aria-label="Schéma : composition, layout, dessin, avec une flèche arrière" xmlns="http://www.w3.org/2000/svg"><title>Schéma : composition, layout, dessin, avec une flèche arrière</title><g font-size="13" fill="currentColor" text-anchor="middle"><rect x="15" y="80" width="110" height="60" rx="12" fill="none" stroke="#2f6bff" stroke-width="3"/><text x="70" y="115">Composition</text><rect x="145" y="80" width="110" height="60" rx="12" fill="none" stroke="currentColor" stroke-width="3"/><text x="200" y="115">Layout</text><rect x="275" y="80" width="110" height="60" rx="12" fill="none" stroke="#2f6bff" stroke-width="3"/><text x="330" y="115">Dessin</text></g><path d="M128 110h14m-4-5 5 5-5 5M258 110h14m-4-5 5 5-5 5" fill="none" stroke="#2f6bff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M200 78C200 40 70 40 70 76m0 0-6-9m6 9 8-8" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption style="font-size:.9em;opacity:.8;margin-top:.5rem">Une écriture « à rebours » : un état lu à la composition puis modifié pendant le layout.</figcaption></figure>
+<ol>
+<li><strong>L'écriture à rebours.</strong> Un état lu pendant la composition, puis modifié dans <code>onTextLayout</code> : Compose dessine une image avec une valeur périmée et relance une composition. Correctif de l'exemple : des unités <code>em</code> plutôt qu'un état. Voir la <a href="https://developer.android.com/develop/ui/compose/performance/backwards-write" target="_blank" rel="noopener">documentation sur les écritures à rebours</a>.</li>
+<li><strong>Lire une animation trop tôt.</strong> Lue dans le corps du composable, une valeur animée refait composition, layout et dessin à chaque image. Lue dans <code>drawBehind</code>, seul le dessin est refait.</li>
+<li><strong><code>Modifier.rotate()</code> avec <code>by</code>.</strong> Le délégué lit la valeur pendant la composition. Gardez l'objet <code>State</code> et lisez-le dans le lambda de <code>graphicsLayer</code> :</li>
+</ol>
+<pre><code>val rotation = animateFloatAsState(target)
+Box(Modifier.graphicsLayer { rotationZ = rotation.value })</code></pre>
+<h2>Les résultats rapportés</h2>
+<p>Google a aussi essayé la skill sur Google Photos et Google Health. Pour un indicateur de chargement qui animait chaque image même au repos, l'équipe rapporte, sur un Pixel Fold en build Release, un temps CPU du fil principal passé de 1 370 ms à 3 ms sur 5 secondes d'inactivité, et 42,5 % de CPU en moins sur un parcours de navigation de 8 secondes. Ce sont des mesures de Google sur son propre code : les vôtres varieront.</p>
+<h2>Les précautions du billet</h2>
+<ul>
+<li><strong>Relisez chaque diff.</strong> Vérifiez que animations, lectures d'état et mises en page se comportent comme prévu.</li>
+<li><strong>Ignorez les micro-optimisations</strong> sur les chemins rarement utilisés si elles nuisent à la lisibilité.</li>
+<li><strong>Mesurez sur de vrais appareils</strong> : Layout Inspector pour le nombre de recompositions, Perfetto et Macrobenchmark en build Release. Une revue statique ne remplace pas le profilage.</li>
+</ul>
+<h2>Un essai prudent en quatre étapes</h2>
+<ol>
+<li>Choisissez un écran qui défile ou s'anime, pas toute l'app.</li>
+<li>Mesurez d'abord en build Release avec Perfetto ou Macrobenchmark, pour avoir un point de comparaison.</li>
+<li>Appliquez seulement les correctifs que vous comprenez, un à la fois.</li>
+<li>Mesurez de nouveau : sans gain visible, annulez le changement.</li>
+</ol>
+<p>Pour une petite équipe, cette routine tient dans un après-midi et laisse une trace écrite de ce qui a été essayé, utile quand un collègue demande pourquoi un écran a été remanié.</p>
+<h2>Un détail instructif</h2>
+<p>Selon Google, un agent sans la skill répète souvent des conseils dépassés, comme ajouter <code>@Immutable</code> partout, alors qu'avec le <a href="https://developer.android.com/develop/ui/compose/performance/stability/strongskipping" target="_blank" rel="noopener">Strong Skipping Mode</a> ces changements sont souvent inutiles et parfois contre-productifs. Il s'arrête aussi tôt, après le premier problème évident. Notre conseil : demandez à l'agent d'expliquer chaque correctif et refusez ceux qu'il ne sait pas justifier.</p>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://developer.android.com/blog/posts/jetpack-compose-performance-skill-ai-agent" target="_blank" rel="noopener">Catching Jetpack Compose performance gotchas with your AI coding agent — Android Developers Blog</a></li>
+<li><a href="https://developer.android.com/tools/agents/android-skills" target="_blank" rel="noopener">Android skills — Android Developers</a></li>
+<li><a href="https://developer.android.com/develop/ui/compose/performance/stability/strongskipping" target="_blank" rel="noopener">Strong skipping mode — Android Developers</a></li>
+<li><a href="https://developer.android.com/develop/ui/compose/performance/backwards-write" target="_blank" rel="noopener">Avoid backwards writes — Android Developers</a></li>
+</ul>
+
+<h2>À lire aussi</h2>
+<ul>
+<li><a href="/blog/android-cli-agents-ia-skills-compose/">Android CLI et skills : donner à votre agent IA des outils Android officiels</a></li>
+<li><a href="/blog/android-studio-migrer-views-vers-compose/">Android Studio : migrer vos écrans XML vers Compose avec un agent IA</a></li>
+<li><a href="/blog/">Retour au blogue</a></li>
+</ul>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 KallisteSoft inc. · <a href="tel:+14389239562">438-923-9562</a></span>
+    <nav>
+      <a href="/brick-shatter/">Brick Shatter</a>
+      <a href="/block-daily/">Block Daily</a>
+      <a href="/unarrow/">Unarrow</a>
+      <a href="/void-raid/">Void Raid</a>
+      <a href="/neon-pop/">Neon Pop</a>
+      <a href="/neon-snake/">Neon Snake</a>
+      <a href="/neon-stack/">Neon Stack</a>
+      <a href="/audit-equipe/">Audit d'équipe</a>
+      <a href="/confidentialite/">Confidentialité</a>
+      <a href="/a-propos/">À propos</a>
+      <a href="https://www.instagram.com/kallistesoft/" rel="noopener" target="_blank">Instagram</a>
+      <a href="https://www.tiktok.com/@kallistesoft" rel="noopener" target="_blank">TikTok</a>
+      <a href="mailto:contact@kallistesoft.ca">Contact</a>
+      <a href="/en/" hreflang="en">English</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
