@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vérification de l'âge sur iOS : Declared Age Range et ce qu'il faut faire — Kallistesoft</title>
+<meta name="description" content="Ce que contient la mise à jour d'Apple du 23 décembre 2026 sur la vérification de l'âge : API, dates par région, SDK requis et pièges à éviter.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" hreflang="fr-CA" href="https://kallistesoft.ca/blog/apple-verification-age-declared-age-range-quoi-faire/">
+<link rel="alternate" hreflang="en-CA" href="https://kallistesoft.ca/en/blog/apple-age-assurance-declared-age-range-what-to-do/">
+<link rel="canonical" href="https://kallistesoft.ca/blog/apple-verification-age-declared-age-range-quoi-faire/">
+<meta property="og:title" content="Vérification de l'âge sur iOS : Declared Age Range et ce qu'il faut faire">
+<meta property="og:description" content="Ce que contient la mise à jour d'Apple du 23 décembre 2026 sur la vérification de l'âge : API, dates par région, SDK requis et pièges à éviter.">
+<meta property="og:url" content="https://kallistesoft.ca/blog/apple-verification-age-declared-age-range-quoi-faire/">
+<meta name="theme-color" content="#060d24" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=20261128">
+<script src="/assets/site.js?v=20261113" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Vérification de l'âge sur iOS : Declared Age Range et ce qu'il faut faire","datePublished":"2026-12-24","author":{"@type":"Organization","name":"Kallistesoft","url":"https://kallistesoft.ca/"},"publisher":{"@type":"Organization","name":"Kallistesoft"},"inLanguage":"fr-CA","mainEntityOfPage":"https://kallistesoft.ca/blog/apple-verification-age-declared-age-range-quoi-faire/"}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Kallistesoft, accueil"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#2f6bff"/><path d="M11 14V34M23 14 11 25.5M15 21.5 24 34M37 16.5C35.6 14.7 34 14 32.2 14 29.7 14 28 15.6 28 17.7 28 22.6 37 20.8 37 27.6 37 31.6 34.8 34 31.8 34 29.8 34 28.2 33.1 27 31.4" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>kalliste<span>soft</span></span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="hide-sm" href="/#services">Services</a>
+      <a class="hide-sm" href="/#realisations">Réalisations</a>
+      <a class="hide-sm" href="/#jeux">Jeux</a>
+      <a class="hide-sm" href="/#approche">Approche</a>
+      <a class="hide-sm" href="/audit-equipe/">Équipes</a>
+      <a class="hide-sm" href="/blog/">Blog</a>
+      <a class="lang" href="/en/blog/apple-age-assurance-declared-age-range-what-to-do/" hreflang="en" lang="en">EN</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Changer de thème" data-to-light="Passer au thème clair" data-to-dark="Passer au thème sombre"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    <a class="btn btn-primary btn-sm" href="/#contact">Contact</a>
+  </div>
+</header>
+
+<main class="legal">
+<h1>Vérification de l'âge sur iOS : Declared Age Range et ce qu'il faut faire</h1>
+<p class="updated">Par <a href="/a-propos/">Kallistesoft</a> · <time datetime="2026-12-24">24 décembre 2026</time> · Lecture : 3 min</p>
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 400 220" style="width:100%;height:auto;max-height:240px" role="img" aria-label="Illustration : un téléphone, une catégorie d'âge confirmée et des fonctions adaptées"><title>Illustration : un téléphone, une catégorie d'âge confirmée et des fonctions adaptées</title><rect x="40" y="30" width="90" height="150" rx="14" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="85" cy="85" r="18" fill="#2f6bff"/><path d="M60 140c0-14 11-24 25-24s25 10 25 24" fill="none" stroke="#2f6bff" stroke-width="5" stroke-linecap="round"/><path d="M160 105h60" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M212 95l12 10-12 10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="250" y="60" width="110" height="90" rx="10" fill="none" stroke="currentColor" stroke-width="4"/><path d="M270 105l18 18 36-40" fill="none" stroke="#2f6bff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>Illustration : un téléphone, une catégorie d'âge confirmée et des fonctions adaptées</figcaption></figure>
+<p>Information vérifiée le 24 décembre 2026 sur le site Apple Developer. Le 23 décembre, Apple a publié un <a href="https://developer.apple.com/news/age-assurance-frameworks-and-updates" target="_blank" rel="noopener">avis</a> qui rappelle que les lois sur la vérification de l'âge évoluent selon les régions et qu'il ajoute des ressources pour les développeurs. L'avis ne nomme ni échéance ni territoire : le détail se trouve sur la page <a href="https://developer.apple.com/support/age-assurance" target="_blank" rel="noopener">Questions et réponses sur l'âge</a>. Voici ce qu'une petite équipe québécoise qui publie sur l'App Store doit en retenir.</p>
+<h2>Ce que fait l'API</h2>
+<p>L'API Declared Age Range renvoie une tranche ou une catégorie d'âge, jamais la date de naissance. Dans certaines régions, Apple fournit la catégorie automatiquement; ailleurs, la personne choisit de la partager. Les parents peuvent régler le partage à « toujours », « demander d'abord » ou « jamais ». Selon la page d'Apple, l'API est disponible partout dans le monde : une app québécoise distribuée aux États-Unis ou au Brésil est donc concernée, même sans client sur place.</p>
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 386 140" style="width:100%;height:auto;" role="img" aria-label="Parcours : l'app vérifie la région, demande la catégorie d'âge, puis adapte les fonctions"><title>Parcours : l'app vérifie la région, demande la catégorie d'âge, puis adapte les fonctions</title><rect x="10" y="40" width="84" height="60" rx="8" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="52.0" y="65" text-anchor="middle" font-size="10.5" font-weight="600" fill="currentColor">Région</text><text x="52.0" y="79" text-anchor="middle" font-size="10.5" font-weight="600" fill="currentColor">concernée ?</text><path d="M95 70h8" stroke="currentColor" stroke-width="2"/><rect x="104" y="40" width="84" height="60" rx="8" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="146.0" y="65" text-anchor="middle" font-size="10.5" font-weight="600" fill="currentColor">Appel de l’API</text><text x="146.0" y="79" text-anchor="middle" font-size="10.5" font-weight="600" fill="currentColor">Declared Age</text><path d="M189 70h8" stroke="currentColor" stroke-width="2"/><rect x="198" y="40" width="84" height="60" rx="8" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="240.0" y="65" text-anchor="middle" font-size="10.5" font-weight="600" fill="currentColor">Catégorie</text><text x="240.0" y="79" text-anchor="middle" font-size="10.5" font-weight="600" fill="currentColor">d’âge reçue</text><path d="M283 70h8" stroke="currentColor" stroke-width="2"/><rect x="292" y="40" width="84" height="60" rx="8" fill="#2f6bff" stroke="#2f6bff" stroke-width="2.5"/><text x="334.0" y="65" text-anchor="middle" font-size="10.5" font-weight="600" fill="#fff">Fonctions</text><text x="334.0" y="79" text-anchor="middle" font-size="10.5" font-weight="600" fill="#fff">adaptées</text></svg><figcaption>Parcours : l'app vérifie la région, demande la catégorie d'âge, puis adapte les fonctions</figcaption></figure>
+<h2>Les dates et les régions citées par Apple</h2>
+<table>
+<thead><tr><th>Région</th><th>État selon Apple</th></tr></thead>
+<tbody>
+<tr><td>Brésil</td><td>En vigueur</td></tr>
+<tr><td>Texas</td><td>Depuis le 4 juin 2026, catégories d'âge fournies automatiquement pour les comptes créés à partir de cette date</td></tr>
+<tr><td>Californie</td><td>Confirmation parentale pour les nouveaux comptes de moins de 18 ans à compter du 1<sup>er</sup> janvier 2027</td></tr>
+<tr><td>Alabama</td><td>Loi prévue le 1<sup>er</sup> janvier 2027, mais Apple met son déploiement en pause en attendant les règlements</td></tr>
+<tr><td>Indonésie, Émirats arabes unis</td><td>« Bientôt »</td></tr>
+</tbody>
+</table>
+<p>Apple précise que les réglages varient selon l'État ou le pays et renvoie à sa page « Region-specific rules for managing an Apple Account » pour l'état actuel. Pour savoir si vos obligations s'appliquent, consultez un conseiller juridique : Apple donne les signaux d'âge, mais la responsabilité des restrictions demeure la vôtre.</p>
+<h2>Quoi faire dans le code</h2>
+<ul>
+<li><strong>Compiler avec le bon SDK.</strong> Pour accéder à toutes les fonctions, il faut le SDK iOS/iPadOS 26.2 ou plus récent et Xcode 26.2 ou plus récent.</li>
+<li><strong>Ne pas tenir sa propre liste de régions.</strong> <code>AgeRangeService.isEligibleForAgeFeatures</code> indique si la personne est dans une région avec obligations d'âge; depuis iOS 26.4, <code>requiredRegulatoryFeatures</code> tient compte de la localisation et des réglages du compte.</li>
+<li><strong>Gérer la valeur <code>confirmed</code>.</strong> Depuis iOS 26.5, l'âge confirmé par carte de crédit ou pièce d'identité est renvoyé sous une seule valeur, et <code>paymentChecked</code> et <code>governmentIDChecked</code> ne le sont plus. Recompilez avec le SDK 26.5 ou plus récent.</li>
+<li><strong>Bloquer l'accès aux changements importants.</strong> Avec PermissionKit, demandez le consentement d'un parent pour une mise à jour significative (par exemple de nouvelles conditions); l'accès à l'app ou à la fonction reste fermé jusqu'à la réponse.</li>
+<li><strong>Traiter le retrait du consentement.</strong> Les notifications serveur de l'App Store envoient <code>RESCIND_CONSENT</code> quand un parent retire son accord.</li>
+</ul>
+<pre><code>let service = AgeRangeService.shared
+if try await service.isEligibleForAgeFeatures {
+    // demander la catégorie, puis adapter les fonctions
+}</code></pre>
+<p>Ce bout de code est un squelette : la signature exacte et la présentation de la demande sont dans la <a href="https://developer.apple.com/documentation/declaredagerange" target="_blank" rel="noopener">documentation de Declared Age Range</a>.</p>
+<h2>Pièges à éviter</h2>
+<ul>
+<li>Croire que la cote d'âge de l'App Store remplace l'API : Apple dit qu'elle ne la remplace pas.</li>
+<li>Se fier à une vieille version du SDK : plusieurs signaux n'existent qu'à partir de 26.2, 26.4 ou 26.5.</li>
+<li>Oublier de tester : le bac à sable prend en charge, depuis iOS 26.2, des scénarios de tranche d'âge, de restriction de lieu, de changement d'approbation et de retrait de consentement.</li>
+<li>Supposer que l'App Review changera : Apple indique qu'aucun changement n'y est apporté.</li>
+</ul>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://developer.apple.com/support/age-assurance" target="_blank" rel="noopener">Apple Developer — Age assurance frameworks Q&amp;A</a></li>
+<li><a href="https://developer.apple.com/news/age-assurance-frameworks-and-updates" target="_blank" rel="noopener">Apple Developer News — Age assurance frameworks and updates (December 23, 2026)</a></li>
+<li><a href="https://developer.apple.com/documentation/declaredagerange" target="_blank" rel="noopener">Apple Developer — Declared Age Range</a></li>
+<li><a href="https://developer.apple.com/documentation/permissionkit" target="_blank" rel="noopener">Apple Developer — PermissionKit</a></li>
+</ul>
+<h2>À lire aussi</h2>
+<ul>
+<li><a href="/blog/app-replacement-ios-migrer-utilisateurs-nouvelle-app/">App Replacement sur iOS : migrer vos utilisateurs vers une nouvelle app</a></li>
+<li><a href="/blog/android-16-ios-26-exigences-stores/">Android 16 et iOS 26 : ce que les stores exigent maintenant de vos applications</a></li>
+<li><a href="/blog/">Tous les articles du blogue</a></li>
+</ul>
+</main>
+
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 KallisteSoft inc. · <a href="tel:+14389239562">438-923-9562</a></span>
+    <nav>
+      <a href="/brick-shatter/">Brick Shatter</a>
+      <a href="/block-daily/">Block Daily</a>
+      <a href="/unarrow/">Unarrow</a>
+      <a href="/void-raid/">Void Raid</a>
+      <a href="/neon-pop/">Neon Pop</a>
+      <a href="/neon-snake/">Neon Snake</a>
+      <a href="/neon-stack/">Neon Stack</a>
+      <a href="/audit-equipe/">Audit d'équipe</a>
+      <a href="/confidentialite/">Confidentialité</a>
+      <a href="/a-propos/">À propos</a>
+      <a href="https://www.instagram.com/kallistesoft/" rel="noopener" target="_blank">Instagram</a>
+      <a href="https://www.tiktok.com/@kallistesoft" rel="noopener" target="_blank">TikTok</a>
+      <a href="mailto:contact@kallistesoft.ca">Contact</a>
+      <a href="/en/" hreflang="en">English</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
