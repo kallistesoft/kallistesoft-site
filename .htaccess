@@ -49,6 +49,23 @@ RewriteCond %{HTTP_COOKIE} !(^|;\s*)lang=en(;|$)
 RewriteRule ^mathnut/terms/?$ /conditions/mathnut/ [R=302,L]
 RewriteRule ^mathnut/terms/?$ /en/terms/mathnut/ [R=302,L]
 
+# https://kallistesoft.ca/canimmikit (no trailing slash) is the link to share: iPhone → App Store, Android → Google
+# Play, computers → the product page in the browser's language. Link previews and search robots always get the page,
+# even when they pose as a phone. /canimmikit/ and /en/canimmikit/ (with the slash) never redirect.
+RewriteCond %{HTTP_USER_AGENT} !(bot|crawl|spider|facebookexternalhit|WhatsApp|preview) [NC]
+RewriteCond %{HTTP_USER_AGENT} (iPhone|iPad|iPod)
+RewriteRule ^canimmikit$ https://apps.apple.com/app/id6837818169 [R=302,L]
+RewriteCond %{HTTP_USER_AGENT} !(bot|crawl|spider|facebookexternalhit|WhatsApp|preview) [NC]
+RewriteCond %{HTTP_USER_AGENT} Android
+RewriteRule ^canimmikit$ https://play.google.com/store/apps/details?id=ca.kallistesoft.canimmikit&referrer=utm_source\%3Dkallistesoft.ca\%26utm_medium\%3Dshare_link [R=302,NE,L]
+RewriteCond %{HTTP_COOKIE} (^|;\s*)lang=en(;|$)
+RewriteRule ^canimmikit$ /en/canimmikit/ [R=302,L]
+RewriteCond %{HTTP_COOKIE} !(^|;\s*)lang=fr(;|$)
+RewriteCond %{HTTP:Accept-Language} !^$
+RewriteCond %{HTTP:Accept-Language} !^fr [NC]
+RewriteRule ^canimmikit$ /en/canimmikit/ [R=302,L]
+RewriteRule ^canimmikit$ /canimmikit/ [R=302,L]
+
 # CanImmiKit links to /canimmikit/privacy and /canimmikit/terms (lib/services/store_links.dart), one URL for both
 # languages, redirected by language exactly like Mathnut above. canimmikit/privacy/ and canimmikit/terms/ hold the
 # fallback page.
