@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API Claude : les messages reprenables pour les réponses longues — Kallistesoft</title>
+<meta name="description" content="Comment continuer une réponse de Claude coupée par max_tokens ou le délai du serveur, avec jeton de reprise, coûts et pièges.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" hreflang="fr-CA" href="https://kallistesoft.ca/blog/api-claude-messages-reprenables-reponses-longues/">
+<link rel="alternate" hreflang="en-CA" href="https://kallistesoft.ca/en/blog/claude-api-resumable-messages-long-responses/">
+<link rel="canonical" href="https://kallistesoft.ca/blog/api-claude-messages-reprenables-reponses-longues/">
+<meta property="og:title" content="API Claude : les messages reprenables pour les réponses longues">
+<meta property="og:description" content="Comment continuer une réponse de Claude coupée par max_tokens ou le délai du serveur, avec jeton de reprise, coûts et pièges.">
+<meta property="og:url" content="https://kallistesoft.ca/blog/api-claude-messages-reprenables-reponses-longues/">
+<meta name="theme-color" content="#060d24" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=20261128">
+<script src="/assets/site.js?v=20261113" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"API Claude : les messages reprenables pour les réponses longues","datePublished":"2026-12-24","author":{"@type":"Organization","name":"Kallistesoft","url":"https://kallistesoft.ca/"},"publisher":{"@type":"Organization","name":"Kallistesoft"},"inLanguage":"fr-CA","mainEntityOfPage":"https://kallistesoft.ca/blog/api-claude-messages-reprenables-reponses-longues/"}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Kallistesoft, accueil"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#2f6bff"/><path d="M11 14V34M23 14 11 25.5M15 21.5 24 34M37 16.5C35.6 14.7 34 14 32.2 14 29.7 14 28 15.6 28 17.7 28 22.6 37 20.8 37 27.6 37 31.6 34.8 34 31.8 34 29.8 34 28.2 33.1 27 31.4" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>kalliste<span>soft</span></span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="hide-sm" href="/#services">Services</a>
+      <a class="hide-sm" href="/#realisations">Réalisations</a>
+      <a class="hide-sm" href="/#jeux">Jeux</a>
+      <a class="hide-sm" href="/#approche">Approche</a>
+      <a class="hide-sm" href="/audit-equipe/">Équipes</a>
+      <a class="hide-sm" href="/blog/">Blog</a>
+      <a class="lang" href="/en/blog/claude-api-resumable-messages-long-responses/" hreflang="en" lang="en">EN</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Changer de thème" data-to-light="Passer au thème clair" data-to-dark="Passer au thème sombre"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    <a class="btn btn-primary btn-sm" href="/#contact">Contact</a>
+  </div>
+</header>
+
+<main class="legal">
+<h1>API Claude : les messages reprenables pour les réponses longues</h1>
+<p class="updated">Par <a href="/a-propos/">Kallistesoft</a> · <time datetime="2026-12-24">24 décembre 2026</time> · Lecture : 3 min</p>
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 400 220" style="width:100%;height:auto;max-height:240px" role="img" aria-label="Illustration : une réponse longue qui reprend après une pause"><title>Illustration : une réponse longue qui reprend après une pause</title><rect x="30" y="50" width="120" height="44" rx="8" fill="#2f6bff"/><rect x="30" y="106" width="120" height="44" rx="8" fill="#2f6bff" opacity=".55"/><path d="M165 72h40" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="232" cy="72" r="14" fill="none" stroke="currentColor" stroke-width="4"/><path d="M226 72h12M233 66l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M251 72h40" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><rect x="300" y="50" width="70" height="100" rx="8" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="8 6"/></svg><figcaption>Illustration : une réponse longue qui reprend après une pause</figcaption></figure>
+<p>Information vérifiée le 24 décembre 2026 dans la documentation d'Anthropic. Les <a href="https://platform.claude.com/docs/en/release-notes/overview" target="_blank" rel="noopener">notes de version</a> du 22 décembre 2026 annoncent le lancement en bêta des messages reprenables. Le problème visé : une réponse longue s'arrête en plein milieu d'une phrase parce qu'elle atteint <code>max_tokens</code> ou le délai du serveur, et vous voulez la suite, pas une nouvelle réponse.</p>
+<h2>Le principe</h2>
+<p>Selon la <a href="https://platform.claude.com/docs/en/build-with-claude/resumption" target="_blank" rel="noopener">documentation</a>, un tour de l'assistant peut s'étendre sur plusieurs requêtes. Quand la réponse s'arrête à <code>max_tokens</code>, au délai du serveur ou avec <code>pause_turn</code>, l'API peut renvoyer un jeton de reprise. Vous renvoyez les blocs complets avec ce jeton, et Claude continue où il s'était arrêté. Les blocs incomplets ne sont pas renvoyés : l'API les rejoue.</p>
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 386 140" style="width:100%;height:auto;" role="img" aria-label="Un tour en deux requêtes : pause avec jeton, puis reprise jusqu'à la fin"><title>Un tour en deux requêtes : pause avec jeton, puis reprise jusqu'à la fin</title><rect x="10" y="40" width="84" height="60" rx="8" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="52.0" y="65" text-anchor="middle" font-size="10.5" font-weight="600" fill="currentColor">Requête 1</text><text x="52.0" y="79" text-anchor="middle" font-size="10.5" font-weight="600" fill="currentColor">réponse longue</text><path d="M95 70h8" stroke="currentColor" stroke-width="2"/><rect x="104" y="40" width="84" height="60" rx="8" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="146.0" y="65" text-anchor="middle" font-size="10.5" font-weight="600" fill="currentColor">Pause :</text><text x="146.0" y="79" text-anchor="middle" font-size="10.5" font-weight="600" fill="currentColor">jeton de reprise</text><path d="M189 70h8" stroke="currentColor" stroke-width="2"/><rect x="198" y="40" width="84" height="60" rx="8" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="240.0" y="65" text-anchor="middle" font-size="10.5" font-weight="600" fill="currentColor">Requête 2</text><text x="240.0" y="79" text-anchor="middle" font-size="10.5" font-weight="600" fill="currentColor">blocs + jeton</text><path d="M283 70h8" stroke="currentColor" stroke-width="2"/><rect x="292" y="40" width="84" height="60" rx="8" fill="#2f6bff" stroke="#2f6bff" stroke-width="2.5"/><text x="334.0" y="65" text-anchor="middle" font-size="10.5" font-weight="600" fill="#fff">Tour terminé</text><text x="334.0" y="79" text-anchor="middle" font-size="10.5" font-weight="600" fill="#fff">end_turn</text></svg><figcaption>Un tour en deux requêtes : pause avec jeton, puis reprise jusqu'à la fin</figcaption></figure>
+<h2>Mise en place</h2>
+<p>Il faut l'en-tête bêta <code>resumption-2026-10-08</code> et le paramètre <code>resumption</code> activé, sans jeton, à la première requête. Le plus simple est de laisser le SDK reprendre à votre place avec une limite :</p>
+<pre><code>from anthropic import Anthropic, BetaAutoResumeMiddleware
+
+client = Anthropic(middleware=[BetaAutoResumeMiddleware(max_resumes=3)])
+with client.beta.messages.stream(
+    model="claude-opus-5-6", max_tokens=32768,
+    messages=[{"role": "user", "content": "Rédige un guide complet."}],
+) as stream:
+    reponse = stream.get_final_message()</code></pre>
+<p>Sans l'intergiciel, ajoutez le <code>content</code> de la réponse dans un seul message <code>assistant</code>, placez le jeton dans <code>resumption.token</code> et renvoyez la même requête. La documentation liste les modèles compatibles, dont Opus 5.6, Sonnet 5.6 et Haiku 5.5.</p>
+<h2>Ce que ça coûte</h2>
+<p>La <a href="https://platform.claude.com/docs/en/build-with-claude/resumption-pricing" target="_blank" rel="noopener">page de tarification</a> précise que chaque requête est facturée, nouvelles tentatives comprises. Sur une reprise, la sortie précédente que le modèle voit compte comme entrée. Avec le cache de prompt, une mémoire cache de 5 minutes peut expirer pendant une longue réponse; la reprise réécrit alors le prompt dans le cache. Les limites <code>max_tokens</code> ou <code>server_timeout_minutes</code> ne valent que pour une requête : fixez votre propre plafond par tour.</p>
+<h2>Liste de vérification</h2>
+<ul>
+<li>Limitez le nombre de reprises (par exemple 3) et additionnez <code>usage</code>.</li>
+<li>Conservez la requête, les blocs complets, l'identifiant de conteneur le plus récent s'il y en a un et le dernier jeton : il expire après 24 heures.</li>
+<li>Réglez le délai de votre client à celui du serveur ou plus.</li>
+<li>Affichez à l'utilisateur seulement le nouveau texte : en reprise, le flux renvoie le bloc incomplet depuis le début, marqué <code>replayed: true</code>.</li>
+<li>Après la dernière réponse, vérifiez <code>stop_reason</code> : un refus ou un <code>tool_use</code> demandent un traitement particulier.</li>
+</ul>
+<h2>Limites et pièges</h2>
+<ul>
+<li>Pas de messages reprenables dans l'API de traitement par lots : la requête s'exécute sans eux, et un jeton envoyé échoue avec <code>resumption_token_unusable</code>.</li>
+<li>Le lanceur d'outils s'arrête à <code>max_tokens</code> sans reprise automatique, et l'intergiciel de repli côté client renvoie une erreur.</li>
+<li>Un appel d'outil client peut être interrompu : n'exécutez jamais un appel incomplet; renvoyez les <code>tool_use</code> complets sans <code>tool_result</code>.</li>
+<li>Une réponse courte peut ne pas recevoir de jeton.</li>
+<li>Les requêtes avec outil strict ou format de sortie imposé s'interrompent à moins d'endroits.</li>
+</ul>
+<h2>Quand l'utiliser</h2>
+<p>Pour un long document, un rapport ou un code volumineux généré en une passe, c'est utile. Pour des réponses courtes, un <code>max_tokens</code> raisonnable suffit. Côté confidentialité, la documentation indique que la fonction est admissible à la rétention zéro des données : la pause n'ajoute aucune rétention, car c'est vous qui détenez le jeton.</p>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://platform.claude.com/docs/en/build-with-claude/resumption" target="_blank" rel="noopener">Claude Docs — Resumable Messages</a></li>
+<li><a href="https://platform.claude.com/docs/en/build-with-claude/resumption-special-cases" target="_blank" rel="noopener">Claude Docs — Resumable Messages with other features</a></li>
+<li><a href="https://platform.claude.com/docs/en/build-with-claude/resumption-pricing" target="_blank" rel="noopener">Claude Docs — Resumable Messages pricing</a></li>
+<li><a href="https://platform.claude.com/docs/en/release-notes/overview" target="_blank" rel="noopener">Claude Docs — Release notes</a></li>
+</ul>
+<h2>À lire aussi</h2>
+<ul>
+<li><a href="/blog/api-claude-outils-asynchrones/">API Claude : les outils asynchrones pour les tâches longues</a></li>
+<li><a href="/blog/claude-api-cache-de-prompt/">Réduire la facture de l'API Claude avec le cache de prompt</a></li>
+<li><a href="/blog/">Tous les articles du blogue</a></li>
+</ul>
+</main>
+
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 KallisteSoft inc. · <a href="tel:+14389239562">438-923-9562</a></span>
+    <nav>
+      <a href="/brick-shatter/">Brick Shatter</a>
+      <a href="/block-daily/">Block Daily</a>
+      <a href="/unarrow/">Unarrow</a>
+      <a href="/void-raid/">Void Raid</a>
+      <a href="/neon-pop/">Neon Pop</a>
+      <a href="/neon-snake/">Neon Snake</a>
+      <a href="/neon-stack/">Neon Stack</a>
+      <a href="/audit-equipe/">Audit d'équipe</a>
+      <a href="/confidentialite/">Confidentialité</a>
+      <a href="/a-propos/">À propos</a>
+      <a href="https://www.instagram.com/kallistesoft/" rel="noopener" target="_blank">Instagram</a>
+      <a href="https://www.tiktok.com/@kallistesoft" rel="noopener" target="_blank">TikTok</a>
+      <a href="mailto:contact@kallistesoft.ca">Contact</a>
+      <a href="/en/" hreflang="en">English</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
