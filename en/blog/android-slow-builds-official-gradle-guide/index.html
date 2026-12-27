@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slow Android Builds: Settings From the Official Guide — Kallistesoft</title>
+<meta name="description" content="Gradle properties, JVM modules, flavors to avoid and a four-step plan from Android's guide for large projects.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" hreflang="fr-CA" href="https://kallistesoft.ca/blog/android-builds-lents-guide-officiel-gradle/">
+<link rel="alternate" hreflang="en-CA" href="https://kallistesoft.ca/en/blog/android-slow-builds-official-gradle-guide/">
+<link rel="canonical" href="https://kallistesoft.ca/en/blog/android-slow-builds-official-gradle-guide/">
+<meta property="og:title" content="Slow Android Builds: Settings From the Official Guide for Large Projects">
+<meta property="og:description" content="Gradle properties, JVM modules, flavors to avoid and a four-step plan from Android's guide for large projects.">
+<meta property="og:url" content="https://kallistesoft.ca/en/blog/android-slow-builds-official-gradle-guide/">
+<meta name="theme-color" content="#060d24" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=20261128">
+<script src="/assets/site.js?v=20261113" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Slow Android Builds: Settings From the Official Guide for Large Projects","datePublished":"2026-12-27","author":{"@type":"Organization","name":"Kallistesoft","url":"https://kallistesoft.ca/"},"publisher":{"@type":"Organization","name":"Kallistesoft"},"inLanguage":"en-CA","mainEntityOfPage":"https://kallistesoft.ca/en/blog/android-slow-builds-official-gradle-guide/"}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/en/" aria-label="Kallistesoft, home"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#2f6bff"/><path d="M11 14V34M23 14 11 25.5M15 21.5 24 34M37 16.5C35.6 14.7 34 14 32.2 14 29.7 14 28 15.6 28 17.7 28 22.6 37 20.8 37 27.6 37 31.6 34.8 34 31.8 34 29.8 34 28.2 33.1 27 31.4" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>kalliste<span>soft</span></span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a class="hide-sm" href="/en/#services">Services</a>
+      <a class="hide-sm" href="/en/#work">Work</a>
+      <a class="hide-sm" href="/en/#games">Games</a>
+      <a class="hide-sm" href="/en/#approach">Approach</a>
+      <a class="hide-sm" href="/en/team-audit/">Teams</a>
+      <a class="hide-sm" href="/en/blog/">Blog</a>
+      <a class="lang" href="/blog/android-builds-lents-guide-officiel-gradle/" hreflang="fr" lang="fr">FR</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Change theme" data-to-light="Switch to light theme" data-to-dark="Switch to dark theme"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    <a class="btn btn-primary btn-sm" href="/en/#contact">Contact</a>
+  </div>
+</header>
+
+<main class="legal">
+<h1>Slow Android Builds: Settings From the Official Guide for Large Projects</h1>
+<p class="updated">By <a href="/en/about/">Kallistesoft</a> · <time datetime="2026-12-27">December 27, 2026</time> · 3 min read</p>
+<p>Information checked on December 27, 2026 in the Android Developers <a href="https://developer.android.com/blog/posts/opinionated-build-guidance-for-large-projects" target="_blank" rel="noopener">announcement</a> of December 9 and the new <a href="https://developer.android.com/build/large-projects" target="_blank" rel="noopener">best practices guide for very large projects</a>. Google gathers concrete advice for speeding up Gradle as an app grows. Small teams benefit too: a ten-minute build repeated twenty times a day adds up. Here is the essence, from easiest to most structural.</p>
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 400 220" style="width:100%;height:auto;max-height:240px" role="img" aria-label="Illustration: an assembly line with a blue check mark" xmlns="http://www.w3.org/2000/svg"><title>Illustration: an assembly line with a blue check mark</title><rect x="60" y="150" width="280" height="40" rx="8" fill="none" stroke="currentColor" stroke-width="4"/><path d="M90 150v-30l30-22h60l30 22v30M130 98V70h40v28" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M270 120l14 14 28-32" fill="none" stroke="#2f6bff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M80 170h60M160 170h30" stroke="#2f6bff" stroke-width="5" stroke-linecap="round"/></svg><figcaption style="font-size:.9em;opacity:.8;margin-top:.5rem">Illustration: a shorter build means more iterations per day.</figcaption></figure>
+<h2>Step 1: Gradle properties</h2>
+<p>Gradle leaves several optimizations off by default. The guide recommends enabling them in <code>gradle.properties</code>:</p>
+<pre><code># gradle.properties
+org.gradle.jvmargs=-Xmx8g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8 -XX:+HeapDumpOnOutOfMemoryError
+org.gradle.caching=true
+org.gradle.parallel=true
+org.gradle.configuration-cache=true</code></pre>
+<p>Two details from the guide: the default JVM memory is <code>-Xmx512m</code> with a 384 MB metaspace, and setting <code>org.gradle.jvmargs</code> replaces those defaults instead of adding to them, which is why both options appear. Pick the smallest <code>-Xmx</code> that keeps garbage collection under 5% of build time. The guide also suggests <code>org.gradle.configuration-cache.read-only=true</code> on ephemeral CI, and describes isolated projects, an incubating feature that may change.</p>
+<h2>Step 2: shape your modules</h2>
+<ul>
+<li><strong>Convention plugins:</strong> centralize shared configuration (SDK levels, Java versions) instead of repeating it or using <code>allprojects</code> and <code>subprojects</code>, which the guide calls unsafe.</li>
+<li><strong>JVM modules for business logic:</strong> in the guide's example, the same code builds with about 15 tasks as a Kotlin/JVM module versus about 93 as an Android library.</li>
+<li><strong>A minimal app module:</strong> ideally just an <code>Application</code> subclass that sets up dependency injection.</li>
+</ul>
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 400 220" style="width:100%;height:auto;max-height:240px" role="img" aria-label="Chart: approximate number of Gradle tasks for the same code, JVM module versus Android module" xmlns="http://www.w3.org/2000/svg"><title>Chart: approximate number of Gradle tasks for the same code, JVM module versus Android module</title><text x="10" y="47" font-size="13" fill="currentColor">JVM module</text><rect x="125" y="30" width="37" height="24" rx="4" fill="#2f6bff" opacity="0.75"/><text x="168" y="47" font-size="13" fill="currentColor">≈ 15 tasks</text><text x="10" y="92" font-size="13" fill="currentColor">Android module</text><rect x="125" y="75" width="230" height="24" rx="4" fill="#2f6bff" opacity="1"/><text x="361" y="92" font-size="13" fill="currentColor">≈ 93 tasks</text></svg><figcaption style="font-size:.9em;opacity:.8;margin-top:.5rem">Same code, two module types (approximate figures from the guide).</figcaption></figure>
+<h2>Step 3: what to avoid</h2>
+<ul>
+<li><strong>Product flavors:</strong> they slow IDE sync, which only indexes the active variant. The guide suggests one app module per target plus a shared module.</li>
+<li><strong>The <code>debug</code> build type in libraries:</strong> disable it and test <code>release</code> (<code>testBuildType = "release"</code>), with <code>matchingFallbacks += "release"</code> on the app side.</li>
+<li><strong>Experimental type-safe project accessors:</strong> they can force build script recompilation when a project is added, removed or renamed.</li>
+</ul>
+<h2>Measure before you believe</h2>
+<p>The guide recommends automating dependency updates (it names Renovate as an example), testing build logic with functional tests, and tracking performance with Gradle Profiler. To find a bottleneck, profile one specific task rather than a full <code>./gradlew build</code>, for example with Java Flight Recorder through <code>jcmd</code>.</p>
+<h2>A plan for a small team</h2>
+<ol>
+<li>Time a clean build and an incremental one (our advice: write the numbers down before touching anything).</li>
+<li>Turn on the build cache, parallel execution and the configuration cache; fix what the latter reports.</li>
+<li>Move pure logic into a JVM module.</li>
+<li>Measure again. Adopt convention plugins only if the project grows past a handful of modules.</li>
+</ol>
+<h2>Pitfalls</h2>
+<ul>
+<li><strong>Enabling the configuration cache without testing CI.</strong> Sloppy plugins or scripts may fail; try it on a branch.</li>
+<li><strong>Applying everything at once.</strong> The guide targets very large projects; gains will be smaller on an app with a few modules.</li>
+<li><strong>Property name by version.</strong> For isolated projects the guide lists <code>org.gradle.unsafe.isolated-projects</code> before Gradle 9.7 and <code>org.gradle.isolated-projects</code> from 9.7.</li>
+</ul>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://developer.android.com/blog/posts/opinionated-build-guidance-for-large-projects" target="_blank" rel="noopener">Opinionated Build Guidance for Large Projects — Android Developers Blog</a></li>
+<li><a href="https://developer.android.com/build/large-projects" target="_blank" rel="noopener">Best practices for very large projects — Android Developers</a></li>
+<li><a href="https://developer.android.com/build/optimize-your-build" target="_blank" rel="noopener">Optimize your build speed — Android Developers</a></li>
+<li><a href="https://docs.gradle.org/current/userguide/build_cache.html" target="_blank" rel="noopener">Build Cache — Gradle User Manual</a></li>
+</ul>
+
+<h2>Related reading</h2>
+<ul>
+<li><a href="/en/blog/android-studio-migrate-views-to-compose/">Android Studio: Migrate Your XML Screens to Compose With an AI Agent</a></li>
+<li><a href="/en/blog/ci-cd-small-team/">CI/CD for a Small Development Team</a></li>
+<li><a href="/en/blog/">Back to the blog</a></li>
+</ul>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 KallisteSoft inc. · <a href="tel:+14389239562">438-923-9562</a></span>
+    <nav>
+      <a href="/en/brick-shatter/">Brick Shatter</a>
+      <a href="/en/block-daily/">Block Daily</a>
+      <a href="/en/unarrow/">Unarrow</a>
+      <a href="/en/void-raid/">Void Raid</a>
+      <a href="/en/neon-pop/">Neon Pop</a>
+      <a href="/en/neon-snake/">Neon Snake</a>
+      <a href="/en/neon-stack/">Neon Stack</a>
+      <a href="/en/team-audit/">Team audit</a>
+      <a href="/en/privacy/">Privacy</a>
+      <a href="/en/about/">About</a>
+      <a href="https://www.instagram.com/kallistesoft/" rel="noopener" target="_blank">Instagram</a>
+      <a href="https://www.tiktok.com/@kallistesoft" rel="noopener" target="_blank">TikTok</a>
+      <a href="mailto:contact@kallistesoft.ca">Contact</a>
+      <a href="/" hreflang="fr">Français</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
