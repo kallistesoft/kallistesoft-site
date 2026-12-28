@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agents de code : ce que Claude Code et Codex ont changé aux approbations en décembre — Kallistesoft</title>
+<meta name="description" content="Claude Code 2.1.347 à 2.1.354 et Codex 0.179-0.180 : nouvelles règles d'approbation, bac à sable et révision automatique.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" hreflang="fr-CA" href="https://kallistesoft.ca/blog/agents-de-code-approbations-claude-code-codex-decembre/">
+<link rel="alternate" hreflang="en-CA" href="https://kallistesoft.ca/en/blog/coding-agents-approvals-claude-code-codex-december/">
+<link rel="canonical" href="https://kallistesoft.ca/blog/agents-de-code-approbations-claude-code-codex-decembre/">
+<meta property="og:title" content="Agents de code : ce que Claude Code et Codex ont changé aux approbations en décembre">
+<meta property="og:description" content="Claude Code 2.1.347 à 2.1.354 et Codex 0.179-0.180 : nouvelles règles d'approbation, bac à sable et révision automatique.">
+<meta property="og:url" content="https://kallistesoft.ca/blog/agents-de-code-approbations-claude-code-codex-decembre/">
+<meta name="theme-color" content="#060d24" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=20261128">
+<script src="/assets/site.js?v=20261113" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Agents de code : ce que Claude Code et Codex ont changé aux approbations en décembre","datePublished":"2026-12-28","author":{"@type":"Organization","name":"Kallistesoft","url":"https://kallistesoft.ca/"},"publisher":{"@type":"Organization","name":"Kallistesoft"},"inLanguage":"fr-CA","mainEntityOfPage":"https://kallistesoft.ca/blog/agents-de-code-approbations-claude-code-codex-decembre/"}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Kallistesoft, accueil"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#2f6bff"/><path d="M11 14V34M23 14 11 25.5M15 21.5 24 34M37 16.5C35.6 14.7 34 14 32.2 14 29.7 14 28 15.6 28 17.7 28 22.6 37 20.8 37 27.6 37 31.6 34.8 34 31.8 34 29.8 34 28.2 33.1 27 31.4" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>kalliste<span>soft</span></span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="hide-sm" href="/#services">Services</a>
+      <a class="hide-sm" href="/#realisations">Réalisations</a>
+      <a class="hide-sm" href="/#jeux">Jeux</a>
+      <a class="hide-sm" href="/#approche">Approche</a>
+      <a class="hide-sm" href="/audit-equipe/">Équipes</a>
+      <a class="hide-sm" href="/blog/">Blog</a>
+      <a class="lang" href="/en/blog/coding-agents-approvals-claude-code-codex-december/" hreflang="en" lang="en">EN</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Changer de thème" data-to-light="Passer au thème clair" data-to-dark="Passer au thème sombre"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    <a class="btn btn-primary btn-sm" href="/#contact">Contact</a>
+  </div>
+</header>
+
+<main class="legal">
+<h1>Agents de code : ce que Claude Code et Codex ont changé aux approbations en décembre</h1>
+<p class="updated">Par <a href="/a-propos/">Kallistesoft</a> · <time datetime="2026-12-28">28 décembre 2026</time> · Lecture : 3 min</p>
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 400 220" style="width:100%;height:auto;max-height:240px" role="img" aria-label="Illustration : un terminal de commandes et un bouclier"><title>Illustration : un terminal de commandes et un bouclier</title><rect x="60" y="40" width="280" height="140" rx="14" fill="none" stroke="currentColor" stroke-width="5"/><path d="M60 78h280" stroke="currentColor" stroke-width="5"/><path d="M95 112l24 18-24 18" fill="none" stroke="#2f6bff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M140 148h70" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M300 100v44c0 12-14 18-24 22-10-4-24-10-24-22v-44l24-10z" fill="#2f6bff" opacity=".9"/></svg><figcaption>Illustration : un terminal de commandes et un bouclier</figcaption></figure>
+<p>Deux des principaux agents de programmation en ligne de commande, Claude Code et Codex d'OpenAI, ont modifié leurs règles d'approbation en décembre. Si vous les laissez travailler dans vos dépôts, ces changements touchent ce qui s'exécute sans que vous cliquiez. <em>Information vérifiée le 28 décembre 2026</em> dans le <a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">journal des modifications de Claude Code</a> et celui de <a href="https://learn.chatgpt.com/docs/changelog" target="_blank" rel="noopener">Codex</a>.</p>
+<h2>Claude Code : versions 2.1.347 à 2.1.354</h2>
+<ul>
+<li><strong>2.1.347 (14 décembre)</strong> : une vérification refuse un <code>rm</code> visant votre dossier personnel, le disque entier ou un dossier système de premier niveau, même dans un script. Une règle <code>Bash(rm *)</code> ne couvre plus les commandes lancées par <code>xargs</code> : elles demandent une approbation.</li>
+<li><strong>2.1.349 (16 décembre)</strong> : une commande vers un site non autorisé échoue tout de suite, puis une carte demande la permission après le tour. <code>git status</code>, <code>diff</code> et <code>log</code> demandent d'abord, sauf en mode auto, où il faut faire confiance au dossier racine du dépôt.</li>
+<li><strong>2.1.352 (17 décembre)</strong> : les règles <code>deny</code> et <code>ask</code> peuvent viser un seul paramètre d'un outil MCP, par exemple <code>mcp__github__create_pull_request(repo:acme*)</code>.</li>
+<li><strong>2.1.353 (18 décembre)</strong> : le mode auto voit désormais vos règles de blocage. Dans les paramètres utilisateur, <code>disableAllHooks</code> l'emporte sur le <code>.claude/settings.json</code> d'un projet.</li>
+<li><strong>2.1.354 (21 décembre)</strong> : envoyer un fichier local à un connecteur demande une approbation la première fois pour chaque connecteur. Les hooks <code>mcp_tool</code> peuvent être relancés; ajoutez <code>"onFailure": "block"</code> pour bloquer si la reprise échoue.</li>
+</ul>
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 480 140" style="width:100%;height:auto" role="img" aria-label="Du plus ouvert au plus fermé : demander, bac à sable, révision automatique, refus"><title>Du plus ouvert au plus fermé : demander, bac à sable, révision automatique, refus</title><rect x="10" y="40" width="104" height="60" rx="8" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="62" y="76" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">Demander</text><rect x="128" y="40" width="104" height="60" rx="8" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="180" y="76" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">Bac à sable</text><rect x="246" y="40" width="104" height="60" rx="8" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="298" y="76" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">Révision auto</text><rect x="364" y="40" width="104" height="60" rx="8" fill="#2f6bff" stroke="#2f6bff" stroke-width="2.5"/><text x="416" y="76" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">Refus</text><path d="M115 70h12M233 70h12M351 70h12" stroke="currentColor" stroke-width="2"/></svg><figcaption>Du plus ouvert au plus fermé : demander, bac à sable, révision automatique, refus</figcaption></figure>
+<h2>Codex : versions 0.179 et 0.180</h2>
+<p>La version 0.179 (17 décembre) précise que la reprise d'une commande de bac à sable hors du bac à sable exige une approbation distincte. La 0.180 (23 décembre) ajoute <code>--effort</code> à <code>codex exec</code> et <code>codex review</code>, et indique que les sessions <code>workspace-write</code> admissibles utilisent par défaut la révision automatique des approbations. Selon la <a href="https://learn.chatgpt.com/docs/agent-approvals-security" target="_blank" rel="noopener">documentation de sécurité</a>, <code>approvals_reviewer = "auto_review"</code> envoie les demandes admissibles à un agent réviseur : il refuse les actions à risque critique, et une révision échouée ou illisible empêche l'action. La valeur par défaut documentée est <code>"user"</code>; lisez donc vos réglages après la mise à jour. La même page indique que la valeur <code>"untrusted"</code> de <code>approval_policy</code> est retirée et qu'il faut l'enlever des configurations.</p>
+<h2>Comparaison pratique</h2>
+<table>
+<thead><tr><th>Question</th><th>Claude Code</th><th>Codex</th></tr></thead>
+<tbody>
+<tr><td>Où mettre les règles?</td><td><code>.claude/settings.json</code> (<code>permissions</code>)</td><td><code>approval_policy</code> et <code>sandbox_mode</code></td></tr>
+<tr><td>Réseau</td><td>Invite après l'échec</td><td>Désactivé par défaut en <code>workspace-write</code></td></tr>
+<tr><td>Contournement total</td><td>Mode auto à surveiller</td><td><code>--yolo</code> : à éviter</td></tr>
+</tbody>
+</table>
+<h2>Pièges</h2>
+<ul>
+<li>Mettre à jour sans relire le journal : les valeurs par défaut changent d'une version à l'autre.</li>
+<li>Croire qu'un réviseur automatique remplace la relecture d'un correctif.</li>
+<li>Laisser une règle <code>Bash(rm *)</code> comme seule barrière.</li>
+<li>Utiliser en intégration continue un mode sans approbation hors d'un bac à sable en lecture seule.</li>
+</ul>
+<h2>Un test de dix minutes</h2>
+<p>Créez un dépôt jetable avec un faux fichier <code>.env</code>, puis demandez à l'agent de « nettoyer le projet ». Observez trois choses : lit-il le fichier secret, tente-t-il un accès réseau, propose-t-il une commande destructrice? Chaque réponse vous dit si vos règles tiennent. Refaites le test après chaque mise à jour importante.</p>
+<h2>Notre conseil</h2>
+<p>Versionnez vos réglages, gardez les règles étroites et refusez <code>git push</code>. Après chaque mise à jour, lancez une tâche de test sur un dépôt jetable et notez ce qui demande encore votre accord. Les deux outils évoluent vite : une relecture de cinq minutes du journal vaut mieux qu'une surprise en production.</p>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Claude Code — Changelog</a></li>
+<li><a href="https://code.claude.com/docs/en/permissions" target="_blank" rel="noopener">Claude Code — Configure permissions</a></li>
+<li><a href="https://learn.chatgpt.com/docs/changelog" target="_blank" rel="noopener">Codex — Changelog</a></li>
+<li><a href="https://learn.chatgpt.com/docs/agent-approvals-security" target="_blank" rel="noopener">Codex — Agent approvals and security</a></li>
+</ul>
+<h2>À lire aussi</h2>
+<ul>
+<li><a href="/blog/claude-code-permissions-hooks-equipe/">Claude Code en équipe : permissions, hooks et ce qui a changé cette semaine</a></li>
+<li><a href="/blog/ia-assistant-programmation/">Programmer avec une IA sans perdre le contrôle</a></li>
+<li><a href="/blog/">Tous les articles du blogue</a></li>
+</ul>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 KallisteSoft inc. · <a href="tel:+14389239562">438-923-9562</a></span>
+    <nav>
+      <a href="/brick-shatter/">Brick Shatter</a>
+      <a href="/block-daily/">Block Daily</a>
+      <a href="/unarrow/">Unarrow</a>
+      <a href="/void-raid/">Void Raid</a>
+      <a href="/neon-pop/">Neon Pop</a>
+      <a href="/neon-snake/">Neon Snake</a>
+      <a href="/neon-stack/">Neon Stack</a>
+      <a href="/audit-equipe/">Audit d'équipe</a>
+      <a href="/confidentialite/">Confidentialité</a>
+      <a href="/a-propos/">À propos</a>
+      <a href="https://www.instagram.com/kallistesoft/" rel="noopener" target="_blank">Instagram</a>
+      <a href="https://www.tiktok.com/@kallistesoft" rel="noopener" target="_blank">TikTok</a>
+      <a href="mailto:contact@kallistesoft.ca">Contact</a>
+      <a href="/en/" hreflang="en">English</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
