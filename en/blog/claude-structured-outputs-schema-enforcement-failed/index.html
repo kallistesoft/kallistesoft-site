@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Structured Outputs and the New schema_enforcement_failed Stop — Kallistesoft</title>
+<meta name="description" content="How to handle the Claude API's schema_enforcement_failed stop reason and make JSON extraction reliable.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" hreflang="fr-CA" href="https://kallistesoft.ca/blog/sorties-structurees-claude-schema-enforcement-failed/">
+<link rel="alternate" hreflang="en-CA" href="https://kallistesoft.ca/en/blog/claude-structured-outputs-schema-enforcement-failed/">
+<link rel="canonical" href="https://kallistesoft.ca/en/blog/claude-structured-outputs-schema-enforcement-failed/">
+<meta property="og:title" content="Claude Structured Outputs and the New schema_enforcement_failed Stop">
+<meta property="og:description" content="How to handle the Claude API's schema_enforcement_failed stop reason and make JSON extraction reliable.">
+<meta property="og:url" content="https://kallistesoft.ca/en/blog/claude-structured-outputs-schema-enforcement-failed/">
+<meta name="theme-color" content="#060d24" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=20261128">
+<script src="/assets/site.js?v=20261113" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Claude Structured Outputs and the New schema_enforcement_failed Stop","datePublished":"2026-12-29","author":{"@type":"Organization","name":"Kallistesoft","url":"https://kallistesoft.ca/"},"publisher":{"@type":"Organization","name":"Kallistesoft"},"inLanguage":"en-CA","mainEntityOfPage":"https://kallistesoft.ca/en/blog/claude-structured-outputs-schema-enforcement-failed/"}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/en/" aria-label="Kallistesoft, home"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#2f6bff"/><path d="M11 14V34M23 14 11 25.5M15 21.5 24 34M37 16.5C35.6 14.7 34 14 32.2 14 29.7 14 28 15.6 28 17.7 28 22.6 37 20.8 37 27.6 37 31.6 34.8 34 31.8 34 29.8 34 28.2 33.1 27 31.4" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>kalliste<span>soft</span></span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a class="hide-sm" href="/en/#services">Services</a>
+      <a class="hide-sm" href="/en/#work">Work</a>
+      <a class="hide-sm" href="/en/#games">Games</a>
+      <a class="hide-sm" href="/en/#approach">Approach</a>
+      <a class="hide-sm" href="/en/team-audit/">Teams</a>
+      <a class="hide-sm" href="/en/blog/">Blog</a>
+      <a class="lang" href="/blog/sorties-structurees-claude-schema-enforcement-failed/" hreflang="fr" lang="fr">FR</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Change theme" data-to-light="Switch to light theme" data-to-dark="Switch to dark theme"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    <a class="btn btn-primary btn-sm" href="/en/#contact">Contact</a>
+  </div>
+</header>
+
+<main class="legal">
+<h1>Claude Structured Outputs and the New schema_enforcement_failed Stop</h1>
+<p class="updated">By <a href="/en/about/">Kallistesoft</a> · <time datetime="2026-12-29">December 29, 2026</time> · 3 min read</p>
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 400 200" style="width:100%;height:auto;max-height:220px" role="img" aria-label="Illustration: JSON braces with a check mark"><title>Illustration: JSON braces with a check mark</title><path d="M130 40c-22 0-30 8-30 28v18c0 14-8 14-20 14 12 0 20 0 20 14v18c0 20 8 28 30 28" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M270 40c22 0 30 8 30 28v18c0 14 8 14 20 14-12 0-20 0-20 14v18c0 20-8 28-30 28" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><circle cx="200" cy="100" r="38" fill="#2f6bff"/><path d="M182 100l13 14 25-28" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>Illustration: JSON braces with a check mark</figcaption></figure>
+<p>When your code reads a model's answer, one missing field is enough to break the next step. Claude's <a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs" target="_blank" rel="noopener">structured outputs</a> force the response to follow a JSON schema. Since the December 21 release notes, a new stop reason, <code>schema_enforcement_failed</code>, flags the rare cases where it doesn't. <em>Information checked on December 29, 2026</em> in Anthropic's documentation.</p>
+<h2>How it works</h2>
+<p>You describe the shape in <code>output_config.format</code> with <code>type: "json_schema"</code>, and Claude returns matching JSON in the text block. The schema covers only the direct answer, not thinking or tool calls. For tools, <code>strict: true</code> validates names and inputs. In Python or TypeScript, <code>client.messages.parse()</code> takes a Pydantic or Zod model and hands back a typed object.</p>
+<h2>The new stop reason: handle it in code</h2>
+<p>On models later than Claude 5.5, a response that misses the schema can end with <code>stop_reason: "schema_enforcement_failed"</code>. It is not an HTTP error: the status is 200, <code>content</code> can be empty or cut short, and you are billed. The SDK doesn't retry for you, and <code>parse()</code> may raise a validation error that doesn't name the stop reason. The docs say to check the stop reason before parsing anything.</p>
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 400 190" style="width:100%;height:auto;" role="img" aria-label="Check the stop reason before you read the JSON"><title>Check the stop reason before you read the JSON</title><rect x="10" y="70" width="90" height="46" rx="10" fill="none" stroke="currentColor" stroke-width="3"/><text x="55" y="97" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Request</text><path d="M100 93h40" stroke="currentColor" stroke-width="3"/><path d="M134 87l8 6-8 6" fill="none" stroke="currentColor" stroke-width="3"/><rect x="144" y="62" width="100" height="62" rx="10" fill="#2f6bff"/><text x="194" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">stop_reason</text><text x="194" y="108" text-anchor="middle" font-size="11" fill="#fff">before parsing</text><path d="M244 80l50-34M244 93h50M244 106l50 34" stroke="currentColor" stroke-width="3" fill="none"/><rect x="296" y="24" width="96" height="40" rx="8" fill="none" stroke="currentColor" stroke-width="3"/><text x="344" y="49" text-anchor="middle" font-size="11" fill="currentColor">end_turn : parse</text><rect x="296" y="73" width="96" height="40" rx="8" fill="none" stroke="currentColor" stroke-width="3"/><text x="344" y="98" text-anchor="middle" font-size="11" fill="currentColor">max_tokens : retry</text><rect x="296" y="122" width="96" height="48" rx="8" fill="none" stroke="#2f6bff" stroke-width="3"/><text x="344" y="141" text-anchor="middle" font-size="10" fill="currentColor">schema_enforcement</text><text x="344" y="155" text-anchor="middle" font-size="10" fill="currentColor">_failed : discard</text></svg><figcaption>Check the stop reason before you read the JSON</figcaption></figure>
+<pre><code>r = client.messages.create(model="claude-opus-5-6", max_tokens=2048,
+    messages=msgs, output_config={"format": {"type": "json_schema", "schema": SCHEMA}})
+if r.stop_reason == "end_turn":
+    texts = [b.text for b in r.content if b.type == "text"]
+    data = json.loads(texts[-1])
+else:
+    log_and_retry_once(r.stop_reason)   # your function</code></pre>
+<h2>What to do for each stop reason</h2>
+<table>
+<thead><tr><th>Stop reason</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td><code>end_turn</code></td><td>Parse the JSON</td></tr>
+<tr><td><code>max_tokens</code></td><td>Retry with a higher limit; leave room for about twice the expected output, thinking included</td></tr>
+<tr><td><code>refusal</code></td><td>Don't parse: the status is 200, you're billed, and the output may not match the schema</td></tr>
+<tr><td><code>schema_enforcement_failed</code></td><td>Discard it, keep it out of the history, retry once in a new request</td></tr>
+<tr><td><code>tool_use</code> (strict tool)</td><td>Run the tools</td></tr>
+</tbody>
+</table>
+<p>If the second attempt fails, check that your prompt and schema ask for the same keys. If they do, log the request or route it to a person: the input may lack a value your schema requires. Mind the platform: on Amazon Bedrock this case becomes a 400 error, and in a batch the result type is <code>succeeded</code>, so check the stop reason inside each result.</p>
+<h2>Common pitfalls</h2>
+<ul>
+<li><strong>Made-up value:</strong> keep the property required and allow <code>null</code> when the input may not have it.</li>
+<li><strong>Empty object:</strong> list every key; a dictionary type gives Claude nothing to fill.</li>
+<li><strong>String lengths:</strong> the API doesn't enforce them; validate in your code.</li>
+<li><strong>Prompt cache:</strong> changing <code>output_config.format</code> invalidates the conversation's cache.</li>
+<li><strong>Incompatibilities:</strong> citations return a 400 error with this format, and you can't prefill the response.</li>
+<li><strong>Schema rejected (400) or too complex:</strong> remove unsupported features, flatten, or reserve <code>strict</code> for critical tools.</li>
+</ul>
+<h2>Test your handling</h2>
+<p>Anthropic documents a deliberately unsatisfiable recursive schema where every object must contain <code>next</code>: use it only for this test, with <code>max_tokens</code> of at least 1,024. You'll see your error branch run before production does. The test request is billed like any other.</p>
+<p>Also log the model, the schema version and the stop reason with every failure, so you can tell a schema problem from a one-off glitch, and a prompt problem from an input that really lacks the data.</p>
+<p>In practice: for an email or invoice extractor, that's three lines of checks and a log. It costs less than a downstream job that crashes overnight.</p>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs" target="_blank" rel="noopener">Anthropic — Structured outputs</a></li>
+<li><a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting" target="_blank" rel="noopener">Anthropic — Troubleshooting structured outputs</a></li>
+<li><a href="https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons" target="_blank" rel="noopener">Anthropic — Handling stop reasons</a></li>
+<li><a href="https://platform.claude.com/docs/en/release-notes/overview" target="_blank" rel="noopener">Anthropic — Platform release notes</a></li>
+</ul>
+<h2>Related reading</h2>
+<ul>
+<li><a href="/en/blog/claude-api-prompt-caching/">Claude API: prompt caching</a></li>
+<li><a href="/en/blog/add-llm-to-app/">Adding an LLM feature to your app</a></li>
+<li><a href="/en/blog/">All blog articles</a></li>
+</ul>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 KallisteSoft inc. · <a href="tel:+14389239562">438-923-9562</a></span>
+    <nav>
+      <a href="/en/brick-shatter/">Brick Shatter</a>
+      <a href="/en/block-daily/">Block Daily</a>
+      <a href="/en/unarrow/">Unarrow</a>
+      <a href="/en/void-raid/">Void Raid</a>
+      <a href="/en/neon-pop/">Neon Pop</a>
+      <a href="/en/neon-snake/">Neon Snake</a>
+      <a href="/en/neon-stack/">Neon Stack</a>
+      <a href="/en/team-audit/">Team audit</a>
+      <a href="/en/privacy/">Privacy</a>
+      <a href="/en/about/">About</a>
+      <a href="https://www.instagram.com/kallistesoft/" rel="noopener" target="_blank">Instagram</a>
+      <a href="https://www.tiktok.com/@kallistesoft" rel="noopener" target="_blank">TikTok</a>
+      <a href="mailto:contact@kallistesoft.ca">Contact</a>
+      <a href="/" hreflang="fr">Français</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
