@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Android et TLS post-quantique : ce qu’il faut vérifier avant mars 2027 — Kallistesoft</title>
+<meta name="description" content="Échange de clés hybride, P-384 et fin des racines P-256 : le plan d’Android du 29 décembre 2026 et une liste de vérification pour vos serveurs et votre épinglage.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" hreflang="fr-CA" href="https://kallistesoft.ca/blog/android-tls-post-quantique-p384-quoi-verifier/">
+<link rel="alternate" hreflang="en-CA" href="https://kallistesoft.ca/en/blog/android-quantum-resistant-tls-p-384-what-to-check/">
+<link rel="canonical" href="https://kallistesoft.ca/blog/android-tls-post-quantique-p384-quoi-verifier/">
+<meta property="og:title" content="Android et TLS post-quantique : ce qu’il faut vérifier avant mars 2027">
+<meta property="og:description" content="Échange de clés hybride, P-384 et fin des racines P-256 : le plan d’Android du 29 décembre 2026 et une liste de vérification pour vos serveurs et votre épinglage.">
+<meta property="og:url" content="https://kallistesoft.ca/blog/android-tls-post-quantique-p384-quoi-verifier/">
+<meta name="theme-color" content="#060d24" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=20261128">
+<script src="/assets/site.js?v=20261113" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Android et TLS post-quantique : ce qu’il faut vérifier avant mars 2027","datePublished":"2026-12-31","author":{"@type":"Organization","name":"Kallistesoft","url":"https://kallistesoft.ca/"},"publisher":{"@type":"Organization","name":"Kallistesoft"},"inLanguage":"fr-CA","mainEntityOfPage":"https://kallistesoft.ca/blog/android-tls-post-quantique-p384-quoi-verifier/"}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Kallistesoft, accueil"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#2f6bff"/><path d="M11 14V34M23 14 11 25.5M15 21.5 24 34M37 16.5C35.6 14.7 34 14 32.2 14 29.7 14 28 15.6 28 17.7 28 22.6 37 20.8 37 27.6 37 31.6 34.8 34 31.8 34 29.8 34 28.2 33.1 27 31.4" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>kalliste<span>soft</span></span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="hide-sm" href="/#services">Services</a>
+      <a class="hide-sm" href="/#realisations">Réalisations</a>
+      <a class="hide-sm" href="/#jeux">Jeux</a>
+      <a class="hide-sm" href="/#approche">Approche</a>
+      <a class="hide-sm" href="/audit-equipe/">Équipes</a>
+      <a class="hide-sm" href="/blog/">Blog</a>
+      <a class="lang" href="/en/blog/android-quantum-resistant-tls-p-384-what-to-check/" hreflang="en" lang="en">EN</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Changer de thème" data-to-light="Passer au thème clair" data-to-dark="Passer au thème sombre"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    <a class="btn btn-primary btn-sm" href="/#contact">Contact</a>
+  </div>
+</header>
+
+<main class="legal">
+<h1>Android et TLS post-quantique : ce qu’il faut vérifier avant mars 2027</h1>
+<p class="updated">Par <a href="/a-propos/">Kallistesoft</a> · <time datetime="2026-12-31">31 décembre 2026</time> · Lecture : 3 min</p>
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 480 220" style="width:100%;height:auto;max-height:240px;" role="img" aria-label="Illustration : un téléphone avec un cadenas, relié à un serveur par une connexion chiffrée"><title>Illustration : un téléphone avec un cadenas, relié à un serveur par une connexion chiffrée</title><rect x="165" y="20" width="150" height="180" rx="22" fill="none" stroke="currentColor" stroke-width="5"/><rect x="205" y="30" width="70" height="7" rx="3.5" fill="currentColor" opacity=".5"/><rect x="200" y="100" width="80" height="62" rx="10" fill="#2f6bff"/><path d="M215 100V86a25 25 0 0 1 50 0v14" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><circle cx="240" cy="128" r="7" fill="#fff"/><path d="M240 134v14" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M60 110h95M325 110h95" stroke="#2f6bff" stroke-width="4" stroke-dasharray="3 9" stroke-linecap="round"/><circle cx="60" cy="110" r="9" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="420" cy="110" r="9" fill="none" stroke="currentColor" stroke-width="3"/></svg><figcaption>Illustration : un téléphone avec un cadenas, relié à un serveur par une connexion chiffrée</figcaption></figure>
+<p>Information vérifiée le 31 décembre 2026. Le 29 décembre, l’équipe Android a publié son <a href="https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era" target="_blank" rel="noopener">plan pour rendre la pile réseau d’Android résistante au quantique</a>. Pas de panique : la plupart des applications en profiteront sans toucher au code. Mais trois points peuvent casser des connexions si vous les ignorez : vos serveurs, vos chaînes de certificats et votre épinglage.</p>
+
+<h2>Ce qui change, et quand</h2>
+<ul>
+<li><strong>Échange de clés hybride X25519MLKEM768</strong> : choix préféré en TLS 1.3 sur les appareils compatibles sous Android 12 et plus, déploiement jusqu’en janvier 2027.</li>
+<li><strong>Repli classique</strong> : P-384 passe avant X25519 et P-256.</li>
+<li><strong>Racines et intermédiaires publics ECDSA P-256</strong> : la confiance sera retirée peu après la transition de Chrome, annoncée pour mars 2027. Les certificats de serveur (feuilles) P-256 restent acceptés.</li>
+<li><strong>ML-DSA</strong> : ancres de confiance privées début 2027; un magasin de confiance post-quantique fondé sur les Merkle Tree Certificates plus tard dans l’année.</li>
+</ul>
+<p>WebView, HttpEngine, Cronet et Chrome prennent déjà en charge ML-KEM depuis 2024-2025. Pour les surfaces basées sur Conscrypt (HttpsURLConnection, OkHttp avec sa configuration TLS par défaut), la mise à jour est visée pour janvier 2027 par les mises à jour système de Google Play. L’ordre par défaut passera de X25519, P-256, P-384 à X25519MLKEM768, P-384, X25519, P-256.</p>
+
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 600 210" style="width:100%;height:auto;" role="img" aria-label="Schéma : l’appli négocie l’échange hybride, puis le serveur présente une chaîne P-384 ou RSA"><title>Schéma : l’appli négocie l’échange hybride, puis le serveur présente une chaîne P-384 ou RSA</title><rect x="10" y="60" width="150" height="80" rx="10" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="85" y="95" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">Appli Android</text><text x="85" y="117" text-anchor="middle" font-size="11" fill="currentColor">TLS 1.3</text><path d="M162 100h126" stroke="currentColor" stroke-width="2"/><path d="M280 94l8 6-8 6" fill="none" stroke="currentColor" stroke-width="2"/><text x="225" y="88" text-anchor="middle" font-size="11" font-weight="600" fill="#2f6bff">X25519MLKEM768</text><text x="225" y="124" text-anchor="middle" font-size="10.5" fill="currentColor">préféré</text><rect x="290" y="60" width="150" height="80" rx="10" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="365" y="95" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">Serveur / CDN</text><text x="365" y="117" text-anchor="middle" font-size="11" fill="currentColor">doit suivre</text><rect x="455" y="60" width="135" height="80" rx="10" fill="#2f6bff"/><text x="522" y="95" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">P-384 / RSA</text><text x="522" y="117" text-anchor="middle" font-size="11" fill="#fff">chaîne</text><path d="M442 100h11" stroke="currentColor" stroke-width="2"/></svg><figcaption>Schéma : l’appli négocie l’échange hybride, puis le serveur présente une chaîne P-384 ou RSA</figcaption></figure>
+
+<h2>Liste de vérification pour votre équipe</h2>
+<ol>
+<li><strong>Serveurs et CDN.</strong> Confirmez qu’ils respectent TLS 1.3 (RFC 9846) et qu’ils gèrent un ClientHello réparti sur plusieurs paquets TCP ou sur de plus gros paquets QUIC Initial. Vérifiez aussi vos pare-feu, protections anti-robots et anti-DoS : ils doivent tolérer d’autres groupes d’échange de clés et d’autres algorithmes de signature.</li>
+<li><strong>Chaîne de certificats.</strong> Évitez toute racine ou intermédiaire public ECDSA P-256. Migrez vers P-384 ou RSA; si vous choisissez P-384 et devez servir des appareils plus anciens (Android 7.0), offrez aussi une chaîne RSA.</li>
+<li><strong>Épinglage.</strong> Retirez ou mettez à jour les épingles codées en dur (<code>&lt;pin-set&gt;</code>, <code>CertificatePinner</code> d’OkHttp, épingles Cronet ou HttpEngine) avant mars 2027, surtout celles qui reposent sur P-256. Évitez l’épinglage statique d’une racine : il bloque la rotation des autorités.</li>
+<li><strong>Pile réseau.</strong> Préférez HttpEngine ou un client avec la configuration TLS par défaut. Les <code>SSLSocketFactory</code> et <code>X509TrustManager</code> personnalisés vous privent des mises à jour.</li>
+<li><strong>Dépendances.</strong> Retirez les OkHttp antérieurs à 3.12 (même transitifs) et tout ce qui reste limité à TLS 1.2. Sur Android 7 à 11, appelez <code>ProviderInstaller</code> des services Google Play. Une bibliothèque TLS embarquée (BoringSSL, OpenSSL) ou des sockets bruts n’obtiennent pas ces mises à jour : testez-les à part.</li>
+<li><strong>Test.</strong> Inscrivez un appareil à la bêta publique des services système Google et testez en janvier, avant le déploiement général.</li>
+</ol>
+
+<h2>Un premier coup d’œil à votre chaîne</h2>
+<pre><code>openssl s_client -connect exemple.ca:443 -servername exemple.ca -showcerts &lt;/dev/null 2&gt;/dev/null | grep -E "^ *[0-9] s:|a:PKEY"</code></pre>
+<p>Avec OpenSSL 3, chaque certificat de la chaîne s’affiche avec son algorithme de clé. Si une racine ou un intermédiaire public indique une clé EC de 256 bits, planifiez le changement avec votre autorité de certification ou votre CDN.</p>
+
+<h2>Pièges à éviter</h2>
+<ul>
+<li><strong>Croire que « côté client seulement » suffit</strong> : la protection de la confidentialité exige le support du serveur <em>et</em> du client.</li>
+<li><strong>Épingler sans plan de rotation</strong> : une épingle périmée coupe l’appli de votre propre API.</li>
+<li><strong>Oublier le trafic hors HTTP</strong> : MQTT, sockets bruts et SDK tiers ont leur propre TLS.</li>
+<li><strong>Remettre à mars</strong> : les changements de serveur prennent des semaines de tests; commencez par l’inventaire (voir notre article sur le post-quantique en petite équipe).</li>
+</ul>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era" target="_blank" rel="noopener">Android Developers Blog — Securing Android’s network connections for the quantum era (29 déc. 2026)</a></li>
+<li><a href="https://developer.android.com/privacy-and-security/security-config" target="_blank" rel="noopener">Android Developers — Configuration de sécurité réseau (épinglage)</a></li>
+<li><a href="https://developer.android.com/reference/android/net/http/HttpEngine" target="_blank" rel="noopener">Android Developers — HttpEngine</a></li>
+<li><a href="https://developers.google.com/android/guides/beta-program" target="_blank" rel="noopener">Google — Bêta publique des services système Google</a></li>
+<li><a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/" target="_blank" rel="noopener">Google — Keeping HTTPS connections safe in Chrome</a></li>
+</ul>
+
+<h2>À lire aussi</h2>
+<ul>
+<li><a href="/blog/cryptographie-post-quantique-petite-equipe/">Cryptographie post-quantique : par où commencer en petite équipe</a></li>
+<li><a href="/blog/api-claude-certificats-tls-p384-images-mcp/">API Claude : certificats TLS en P-384 et images d’outils MCP</a></li>
+<li><a href="/blog/">Tous les articles du blog</a></li>
+</ul>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 KallisteSoft inc. · <a href="tel:+14389239562">438-923-9562</a></span>
+    <nav>
+      <a href="/brick-shatter/">Brick Shatter</a>
+      <a href="/block-daily/">Block Daily</a>
+      <a href="/unarrow/">Unarrow</a>
+      <a href="/void-raid/">Void Raid</a>
+      <a href="/neon-pop/">Neon Pop</a>
+      <a href="/neon-snake/">Neon Snake</a>
+      <a href="/neon-stack/">Neon Stack</a>
+      <a href="/audit-equipe/">Audit d'équipe</a>
+      <a href="/confidentialite/">Confidentialité</a>
+      <a href="/a-propos/">À propos</a>
+      <a href="https://www.instagram.com/kallistesoft/" rel="noopener" target="_blank">Instagram</a>
+      <a href="https://www.tiktok.com/@kallistesoft" rel="noopener" target="_blank">TikTok</a>
+      <a href="mailto:contact@kallistesoft.ca">Contact</a>
+      <a href="/en/" hreflang="en">English</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

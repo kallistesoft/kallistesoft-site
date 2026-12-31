@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ML Kit Decisions API: On-Device Decisions Without Waiting for an LLM — Kallistesoft</title>
+<meta name="description" content="The ML Kit Decisions API (alpha) answers yes/no, pick-one or rate-it with calibrated probabilities on Gemini Nano 4. Uses, limits and a Kotlin example.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" hreflang="fr-CA" href="https://kallistesoft.ca/blog/ml-kit-decisions-api-decisions-sur-appareil-android/">
+<link rel="alternate" hreflang="en-CA" href="https://kallistesoft.ca/en/blog/ml-kit-decisions-api-on-device-android/">
+<link rel="canonical" href="https://kallistesoft.ca/en/blog/ml-kit-decisions-api-on-device-android/">
+<meta property="og:title" content="ML Kit Decisions API: On-Device Decisions Without Waiting for an LLM">
+<meta property="og:description" content="The ML Kit Decisions API (alpha) answers yes/no, pick-one or rate-it with calibrated probabilities on Gemini Nano 4. Uses, limits and a Kotlin example.">
+<meta property="og:url" content="https://kallistesoft.ca/en/blog/ml-kit-decisions-api-on-device-android/">
+<meta name="theme-color" content="#060d24" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=20261128">
+<script src="/assets/site.js?v=20261113" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ML Kit Decisions API: On-Device Decisions Without Waiting for an LLM","datePublished":"2026-12-31","author":{"@type":"Organization","name":"Kallistesoft","url":"https://kallistesoft.ca/"},"publisher":{"@type":"Organization","name":"Kallistesoft"},"inLanguage":"en-CA","mainEntityOfPage":"https://kallistesoft.ca/en/blog/ml-kit-decisions-api-on-device-android/"}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/en/" aria-label="Kallistesoft, home"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#2f6bff"/><path d="M11 14V34M23 14 11 25.5M15 21.5 24 34M37 16.5C35.6 14.7 34 14 32.2 14 29.7 14 28 15.6 28 17.7 28 22.6 37 20.8 37 27.6 37 31.6 34.8 34 31.8 34 29.8 34 28.2 33.1 27 31.4" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>kalliste<span>soft</span></span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a class="hide-sm" href="/en/#services">Services</a>
+      <a class="hide-sm" href="/en/#work">Work</a>
+      <a class="hide-sm" href="/en/#games">Games</a>
+      <a class="hide-sm" href="/en/#approach">Approach</a>
+      <a class="hide-sm" href="/en/team-audit/">Teams</a>
+      <a class="hide-sm" href="/en/blog/">Blog</a>
+      <a class="lang" href="/blog/ml-kit-decisions-api-decisions-sur-appareil-android/" hreflang="fr" lang="fr">FR</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Change theme" data-to-light="Switch to light theme" data-to-dark="Switch to dark theme"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    <a class="btn btn-primary btn-sm" href="/en/#contact">Contact</a>
+  </div>
+</header>
+
+<main class="legal">
+<h1>ML Kit Decisions API: On-Device Decisions Without Waiting for an LLM</h1>
+<p class="updated">By <a href="/en/about/">Kallistesoft</a> · <time datetime="2026-12-31">December 31, 2026</time> · 3 min read</p>
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 480 220" style="width:100%;height:auto;max-height:240px;" role="img" aria-label="Illustration: a phone with a confidence dial and a validation checkmark"><title>Illustration: a phone with a confidence dial and a validation checkmark</title><rect x="165" y="20" width="150" height="180" rx="22" fill="none" stroke="currentColor" stroke-width="5"/><rect x="205" y="30" width="70" height="7" rx="3.5" fill="currentColor" opacity=".5"/><path d="M195 150a45 45 0 0 1 90 0" fill="none" stroke="currentColor" stroke-width="9" opacity=".25" stroke-linecap="round"/><path d="M195 150a45 45 0 0 1 72-36" fill="none" stroke="#2f6bff" stroke-width="9" stroke-linecap="round"/><path d="M240 150l24-34" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="240" cy="150" r="7" fill="#2f6bff"/><rect x="200" y="168" width="80" height="8" rx="4" fill="currentColor" opacity=".35"/><circle cx="85" cy="110" r="22" fill="none" stroke="currentColor" stroke-width="3"/><path d="M75 110l7 7 13-14" fill="none" stroke="#2f6bff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M120 110h38" stroke="#2f6bff" stroke-width="4" stroke-dasharray="3 8" stroke-linecap="round"/></svg><figcaption>Illustration: a phone with a confidence dial and a validation checkmark</figcaption></figure>
+<p>Information checked on December 31, 2026. On December 8, Google launched the <a href="https://developers.google.com/ml-kit/genai/decision/android" target="_blank" rel="noopener">ML Kit Decisions API</a> in alpha, built on Gemini Nano 4 (itself built on Gemma 4) and Android AICore. <a href="https://developer.android.com/blog/posts/fast-calibrated-on-device-decisions-ml-kit-decisions-api" target="_blank" rel="noopener">The announcement</a> sums up the idea: your app shouldn’t wait for a language model to write a sentence when it only needs a boolean, a category or a 1-to-5 score.</p>
+
+<h2>What the API does</h2>
+<p>Three typed primitives: <strong>yes/no</strong>, <strong>pick one</strong> and <strong>rate it</strong>. Each result carries calibrated probabilities (0.0 to 1.0) for every candidate, plus a decisiveness score (<code>confidence</code>): 0.0 for an even tie, 1.0 when one answer holds all the probability. The threshold is adjustable: <code>threshold = 0.85f</code> requires 85% probability before returning true.</p>
+<p>The API skips decoding, the slow and battery-hungry step. According to Google, on reference devices a warm text decision completes in “under several hundred ms” on most devices, which is 3.8x to 5.5x faster and 50% less energy than decoding equivalent text responses. Those are vendor figures: measure on your own devices. Model weights are not bundled into your app.</p>
+
+<figure style="margin:1.5rem 0"><svg viewBox="0 0 600 220" style="width:100%;height:auto;" role="img" aria-label="Diagram: decide locally first, fall back to the cloud when confidence is low"><title>Diagram: decide locally first, fall back to the cloud when confidence is low</title><rect x="10" y="75" width="120" height="70" rx="10" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="70" y="106" text-anchor="middle" font-size="12.5" font-weight="600" fill="currentColor">Input</text><text x="70" y="126" text-anchor="middle" font-size="10.5" fill="currentColor">text or image</text><path d="M132 110h22" stroke="currentColor" stroke-width="2"/><rect x="156" y="75" width="150" height="70" rx="10" fill="#2f6bff"/><text x="231" y="106" text-anchor="middle" font-size="12.5" font-weight="600" fill="#fff">Decisions API</text><text x="231" y="126" text-anchor="middle" font-size="10.5" fill="#fff">on device</text><path d="M308 110h22" stroke="currentColor" stroke-width="2"/><path d="M330 110l50-45h20M330 110l50 45h20" fill="none" stroke="currentColor" stroke-width="2"/><rect x="400" y="35" width="190" height="60" rx="10" fill="none" stroke="#2f6bff" stroke-width="2.5"/><text x="495" y="60" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">Enough confidence</text><text x="495" y="78" text-anchor="middle" font-size="10.5" fill="currentColor">local action</text><rect x="400" y="125" width="190" height="60" rx="10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="6 5"/><text x="495" y="150" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">Low confidence</text><text x="495" y="168" text-anchor="middle" font-size="10.5" fill="currentColor">fall back to Gemini (cloud)</text></svg><figcaption>Diagram: decide locally first, fall back to the cloud when confidence is low</figcaption></figure>
+
+<h2>Three practical uses</h2>
+<ul>
+<li><strong>Gate cloud spend</strong>: check whether a message really needs a large model before paying the latency and token bill.</li>
+<li><strong>Validate a camera</strong>: receipt legibility, ID framing.</li>
+<li><strong>Route intents</strong>: pick the screen or category offline, and go to the cloud only when confidence is low.</li>
+</ul>
+
+<h2>A minimal example</h2>
+<p>Dependency: <code>com.google.mlkit:genai-decision:1.0.0-alpha1</code> (minSdk 26).</p>
+<pre><code>val decisionMaker = DecisionMaking.getClient()
+val urgent = decisionMaker.decide(
+    state = messageText,
+    question = BooleanQuestion(
+        id = "is_urgent",
+        question = "Does this message need a reply today?",
+        threshold = 0.85f,
+    ),
+)
+if (urgent.value) showPriorityBadge()</code></pre>
+<p>For several questions or an image, bundle them in one <code>decisionRequest</code>; the photo is only analysed once. Reuse the client and release it with <code>close()</code>.</p>
+
+<h2>Alpha constraints</h2>
+<ul>
+<li>Runs only while your app is in the <strong>foreground</strong>.</li>
+<li>Text and images, on devices that support Gemini Nano 4: check the official device list and plan a fallback (rules or the cloud Gemini API).</li>
+<li>Check <code>checkStatus()</code> and download when needed; handle <code>NOT_AVAILABLE</code>, <code>BUSY</code>, <code>REQUEST_TOO_LARGE</code> and <code>NOT_SUPPORTED</code>.</li>
+<li>Images are downscaled so the shorter edge is at most 768 px.</li>
+</ul>
+
+<p>Google positions it as a local router and filter: for open-ended generation, the same post points to the Prompt API instead, and to the cloud Decisions API when a task involves video or PDFs. Treat it as a gate in front of heavier calls, not as a replacement for them.</p>
+
+<h2>Our advice before adopting</h2>
+<ol>
+<li><strong>Tune thresholds on your own data</strong>: a demo threshold is not a production threshold.</li>
+<li><strong>Keep a human or a hard rule</strong> for anything irreversible, financial or involving sensitive information.</li>
+<li><strong>Ship behind a flag</strong>: it’s an alpha and the API may change.</li>
+<li><strong>Document the processing</strong> in your privacy policy; according to Google, local processing keeps photos on the device.</li>
+</ol>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://developer.android.com/blog/posts/fast-calibrated-on-device-decisions-ml-kit-decisions-api" target="_blank" rel="noopener">Android Developers Blog — ML Kit Decisions API (Dec 8, 2026)</a></li>
+<li><a href="https://developers.google.com/ml-kit/genai/decision/android" target="_blank" rel="noopener">Google — ML Kit Decisions API guide (Android)</a></li>
+<li><a href="https://developer.android.com/ai/gemini-nano" target="_blank" rel="noopener">Android Developers — Gemini Nano</a></li>
+<li><a href="https://developers.google.com/ml-kit/genai" target="_blank" rel="noopener">Google — ML Kit GenAI and device support</a></li>
+<li><a href="https://developers.google.com/ml-kit/genai/aicore-dev-preview" target="_blank" rel="noopener">Google — AICore Developer Preview</a></li>
+</ul>
+
+<h2>Related reading</h2>
+<ul>
+<li><a href="/en/blog/add-llm-to-app/">Add an AI feature to your app</a></li>
+<li><a href="/en/blog/android-cli-ai-agents-skills-compose/">Android CLI and skills: official Android tools for your AI agent</a></li>
+<li><a href="/en/blog/">All blog articles</a></li>
+</ul>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 KallisteSoft inc. · <a href="tel:+14389239562">438-923-9562</a></span>
+    <nav>
+      <a href="/en/brick-shatter/">Brick Shatter</a>
+      <a href="/en/block-daily/">Block Daily</a>
+      <a href="/en/unarrow/">Unarrow</a>
+      <a href="/en/void-raid/">Void Raid</a>
+      <a href="/en/neon-pop/">Neon Pop</a>
+      <a href="/en/neon-snake/">Neon Snake</a>
+      <a href="/en/neon-stack/">Neon Stack</a>
+      <a href="/en/team-audit/">Team audit</a>
+      <a href="/en/privacy/">Privacy</a>
+      <a href="/en/about/">About</a>
+      <a href="https://www.instagram.com/kallistesoft/" rel="noopener" target="_blank">Instagram</a>
+      <a href="https://www.tiktok.com/@kallistesoft" rel="noopener" target="_blank">TikTok</a>
+      <a href="mailto:contact@kallistesoft.ca">Contact</a>
+      <a href="/" hreflang="fr">Français</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
